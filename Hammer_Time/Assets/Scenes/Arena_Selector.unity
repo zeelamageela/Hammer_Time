@@ -35933,7 +35933,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 562.8199, y: -569}
+  m_AnchoredPosition: {x: 562.8199, y: -664}
   m_SizeDelta: {x: 1125, y: 800}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &883814904 stripped
@@ -42784,7 +42784,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 562.8199, y: -758.5221}
+  m_AnchoredPosition: {x: 562.8199, y: -853.5221}
   m_SizeDelta: {x: 1124, y: 800}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1052130293
@@ -59139,14 +59139,1671 @@ MonoBehaviour:
   btnBlk: {r: 0.681, g: 0.65567356, b: 0.62190497, a: 1}
   XPText: {fileID: 1213503449}
   playButton: {fileID: 1675557790}
+  calendar:
+  - title: Week 1 - The Fall Rookie Invitational
+    clubNight: 0
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: The Fall Rookie Invitational
+      id: 0
+      location: St John's, Newfoundland
+      teams: 8
+      prizeMoney: 12000
+      entryFee: 0
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 4
+      crowdDensity: 1
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 72b4b1869a73c4c308673e96736873af, type: 3}
+      introDialogue: {fileID: 11400000, guid: bf733da510b7b40349a8923c6e7840c7, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 2 - The Jim Jumbo Memorial Spiel
+    clubNight: 1
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: The Jim Jumbo Memorial Spiel
+      id: 1
+      location: Victoria, British Columbia
+      teams: 12
+      prizeMoney: 6500
+      entryFee: 50
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 2
+      trophyWon: 0
+      image: {fileID: 21300000, guid: f54650d5d08e043fba8adab150ffd60e, type: 3}
+      introDialogue: {fileID: 11400000, guid: a5ec0c64f3a2443d99d713062ae3beaa, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: Tour Qualifier #1
+      id: 50
+      location: Kirkcaldy, Scotland
+      teams: 8
+      prizeMoney: 2500
+      entryFee: 0
+      format: Top 4
+      championship: 0
+      qualifier: 1
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 2
+      crowdDensity: 3
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 98adda3640e8b4bcd8ba0de524a1201f, type: 3}
+      introDialogue: {fileID: 11400000, guid: c1d46c96dd4324f79829ee92ee3d967d, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 3 - Tony's Pizza Cup
+    clubNight: 1
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: Tony's Pizza Cup
+      id: 6
+      location: Laval, Quebec
+      teams: 12
+      prizeMoney: 6500
+      entryFee: 100
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 3
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 7e6ce9392961d4cfdae852046741f05c, type: 3}
+      introDialogue: {fileID: 11400000, guid: 748fa4b3d202448b6b2f5c7d03b6806c, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: Tour Qualifier #2
+      id: 51
+      location: St Petersburg, Russia
+      teams: 8
+      prizeMoney: 2500
+      entryFee: 0
+      format: Top 4
+      championship: 0
+      qualifier: 1
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 1
+      crowdDensity: 2
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 98adda3640e8b4bcd8ba0de524a1201f, type: 3}
+      introDialogue: {fileID: 11400000, guid: da1ed6a8f23c4794dadb63d6b38c16f9, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 4 - Match Town Trophy
+    clubNight: 1
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: Match Town Trophy
+      id: 5
+      location: Jonkoping, Sweden
+      teams: 16
+      prizeMoney: 10000
+      entryFee: 150
+      format: Single KO
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 1
+      clubNight: 0
+      BG: 4
+      crowdDensity: 4
+      trophyWon: 0
+      image: {fileID: 21300000, guid: b27633245ad274ee4b3c8c4a6ad84e12, type: 3}
+      introDialogue: {fileID: 11400000, guid: 288827670a2334885a41bf9ac886b8ab, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: World Tour - Hokkaido Curling Classic
+      id: 20
+      location: Sapporo, Japan
+      teams: 16
+      prizeMoney: 40000
+      entryFee: 500
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 1
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 3
+      crowdDensity: 4
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 09b0d24f22d8e444eba1c97fe80aeffb, type: 3}
+      introDialogue: {fileID: 11400000, guid: 351b2b1b2d26bfd46a3a1766a4b1e843, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 5 - The LA Open
+    clubNight: 1
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: The LA Open
+      id: 2
+      location: Vernon, California
+      teams: 16
+      prizeMoney: 12000
+      entryFee: 1000
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 2
+      crowdDensity: 6
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 4c09d9b15d3d34f998b847e7cf7e040e, type: 3}
+      introDialogue: {fileID: 11400000, guid: bc1f0c09dabcd43a5ad7bffdae9d8118, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: Tour Qualifier #3
+      id: 52
+      location: Sherwood Park, Alberta
+      teams: 8
+      prizeMoney: 2500
+      entryFee: 0
+      format: Top 4
+      championship: 0
+      qualifier: 1
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 2
+      crowdDensity: 4
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 98adda3640e8b4bcd8ba0de524a1201f, type: 3}
+      introDialogue: {fileID: 11400000, guid: 1a42b319fa785f2418c648b61a545c5f, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 6 - T. Rox Jurassic Classic
+    clubNight: 1
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: T. Rox Jurassic Classic
+      id: 7
+      location: Drumheller, Alberta
+      teams: 12
+      prizeMoney: 15000
+      entryFee: 250
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 1
+      crowdDensity: 5
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 2e1d4969a9b9946c19b0d9c910b7a773, type: 3}
+      introDialogue: {fileID: 11400000, guid: b0322d6180f66214a8b243f362fd439a, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: World Tour - The Swiss Cup
+      id: 21
+      location: Basel, Switzerland
+      teams: 16
+      prizeMoney: 40000
+      entryFee: 500
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 1
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 3
+      crowdDensity: 5
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 15e77c87378ad473db5afb025de146d9, type: 3}
+      introDialogue: {fileID: 11400000, guid: 7881bb3a9b4218f4fa50842265074c6c, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 7 - Federal Bank Challenge
+    clubNight: 1
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: Federal Bank Challenge
+      id: 8
+      location: Swift Current, Saskatchewan
+      teams: 16
+      prizeMoney: 16500
+      entryFee: 1000
+      format: Single KO
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 1
+      clubNight: 0
+      BG: 3
+      crowdDensity: 8
+      trophyWon: 0
+      image: {fileID: 21300000, guid: ce049ef1f65514869af722cb123ba768, type: 3}
+      introDialogue: {fileID: 11400000, guid: 060af75010d80814c8d0075d0102f06e, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: Last Chance Tour Qualifier
+      id: 53
+      location: Karlstad, Sweden
+      teams: 8
+      prizeMoney: 2500
+      entryFee: 0
+      format: Top 4
+      championship: 0
+      qualifier: 1
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 1
+      crowdDensity: 7
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 98adda3640e8b4bcd8ba0de524a1201f, type: 3}
+      introDialogue: {fileID: 11400000, guid: 5d51f1fe976beb84f9c6c3c3eb3c7d7f, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 8 - The Tallinn International Challenger
+    clubNight: 1
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: The Tallinn International Challenger
+      id: 3
+      location: Tallinn, Estonia
+      teams: 16
+      prizeMoney: 50000
+      entryFee: 250
+      format: Single KO
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 1
+      clubNight: 0
+      BG: 1
+      crowdDensity: 2
+      trophyWon: 0
+      image: {fileID: 21300000, guid: d4a80d2e2f9a440ffbdd2ec569681d52, type: 3}
+      introDialogue: {fileID: 11400000, guid: fd48d5dccb957411daa665d5c633d308, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: World Tour - The Prague Classic
+      id: 22
+      location: Prague, Czechia
+      teams: 16
+      prizeMoney: 40000
+      entryFee: 500
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 1
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 3
+      crowdDensity: 4
+      trophyWon: 0
+      image: {fileID: 21300000, guid: d169872e45ba54ec7a4e6fea70c3eab7, type: 3}
+      introDialogue: {fileID: 11400000, guid: 7d15cc2230fe4b34e88e9bac3bffe485, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 9 - The Club Championship
+    clubNight: 0
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: The Club Championship
+      id: 102
+      location: 
+      teams: 4
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 1
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 10 - The Spring Ring
+    clubNight: 1
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: Big Ben's Big Cash $piel
+      id: 4
+      location: Las Vegas, Nevada
+      teams: 16
+      prizeMoney: 160000
+      entryFee: 10000
+      format: Single KO
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 1
+      clubNight: 0
+      BG: 5
+      crowdDensity: 6
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 83597c05776474aa498c7dcb31bfd182, type: 3}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: World Tour - The Hat Classic
+      id: 23
+      location: Medicine Hat, Alberta
+      teams: 16
+      prizeMoney: 40000
+      entryFee: 500
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 1
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 3
+      crowdDensity: 8
+      trophyWon: 0
+      image: {fileID: 21300000, guid: f8db048751b754f4cb5ba6f317000690, type: 3}
+      introDialogue: {fileID: 11400000, guid: 67c3fb17ccb9360449c7053844834a12, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 11 - Big Ben's Big Cash $piel
+    clubNight: 0
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: The Spring Ring
+      id: 9
+      location: Spokane, Washington
+      teams: 16
+      prizeMoney: 27000
+      entryFee: 400
+      format: Single KO
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 1
+      clubNight: 0
+      BG: 3
+      crowdDensity: 8
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 32cf04c85935b466baa61d00e2d08554, type: 3}
+      introDialogue: {fileID: 11400000, guid: bc0f097a9be2b4e47aa2e7cf70cbc130, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: World Tour - The Hat Classic
+      id: 23
+      location: Medicine Hat, Alberta
+      teams: 16
+      prizeMoney: 40000
+      entryFee: 500
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 1
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 3
+      crowdDensity: 8
+      trophyWon: 0
+      image: {fileID: 21300000, guid: f8db048751b754f4cb5ba6f317000690, type: 3}
+      introDialogue: {fileID: 11400000, guid: 67c3fb17ccb9360449c7053844834a12, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 12 - The Easter Spiel
+    clubNight: 1
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: The Easter Spiel
+      id: 10
+      location: Kenora, Ontario
+      teams: 8
+      prizeMoney: 27000
+      entryFee: 400
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 2
+      crowdDensity: 5
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 607156c430dbd4a758813693106e4c57, type: 3}
+      introDialogue: {fileID: 11400000, guid: 66daf1b5dbf805d4687bb401db639ac7, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: World Tour - The US Open
+      id: 24
+      location: Blaine, Minnesota
+      teams: 16
+      prizeMoney: 40000
+      entryFee: 500
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 1
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 3
+      crowdDensity: 5
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 15e1f242e99de4f23b724bd280852357, type: 3}
+      introDialogue: {fileID: 11400000, guid: 3c1ab64b89df02442ba0c66b718cd97c, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 13 - The Festival Cup
+    clubNight: 1
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: The Festival Cup
+      id: 11
+      location: Okinawa, Japan
+      teams: 16
+      prizeMoney: 45000
+      entryFee: 500
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 4
+      crowdDensity: 9
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 88c8027b28f46425db57c8c27fe85a09, type: 3}
+      introDialogue: {fileID: 11400000, guid: ed75ceabcfa09a24f8658e0dd6935c4b, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: World Tour - The Masters
+      id: 25
+      location: Oakville, Ontario
+      teams: 16
+      prizeMoney: 40000
+      entryFee: 500
+      format: Round Robin
+      championship: 0
+      qualifier: 0
+      tour: 1
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 3
+      crowdDensity: 10
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 7970555c681a74e769c97ad31b7bd01b, type: 3}
+      introDialogue: {fileID: 11400000, guid: b6fafc013b25dc340836da47c8f9e880, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 14 - Club night only
+    clubNight: 1
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 15 - The National Championship
+    clubNight: 0
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: The National Championship
+      id: 104
+      location: 
+      teams: 12
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 1
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: Late Season Club Championship
+      id: 103
+      location: 
+      teams: 4
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 1
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 16 - The Tour Championship
+    clubNight: 0
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: The Tour Championship
+      id: 100
+      location: Dumfries, Scotland
+      teams: 6
+      prizeMoney: 250000
+      entryFee: 0
+      format: Round Robin
+      championship: 1
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 3
+      crowdDensity: 11
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 41015e0142a1b411fba68e02a0aad37f, type: 3}
+      introDialogue: {fileID: 11400000, guid: a61e41c59d565453780d58964240464a, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 17 - The Players' Championship
+    clubNight: 0
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: The Players' Championship
+      id: 101
+      location: Toronto, Ontario
+      teams: 16
+      prizeMoney: 150000
+      entryFee: 1500
+      format: Round Robin
+      championship: 1
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 3
+      crowdDensity: 9
+      trophyWon: 0
+      image: {fileID: 21300000, guid: 68a8362e0b33044809af6b49f27c9747, type: 3}
+      introDialogue: {fileID: 11400000, guid: 16f2c0c528326409ab46a6c12bfbfd4f, type: 2}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+  - title: Week 18 - The World Championship
+    clubNight: 0
+    left:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    middle:
+      name: The World Championship
+      id: 105
+      location: 
+      teams: 14
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 1
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
+    right:
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
+      championship: 0
+      qualifier: 0
+      tour: 0
+      complete: 0
+      ko3: 0
+      ko1: 0
+      clubNight: 0
+      BG: 0
+      crowdDensity: 0
+      trophyWon: 0
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
+      topSeedsDialogue: {fileID: 0}
+      bottomSeedsDialogue: {fileID: 0}
+      qfDialogue: {fileID: 0}
+      sfDialogue: {fileID: 0}
+      finalDialogue: {fileID: 0}
+      firstDialogue: {fileID: 0}
+      secondDialogue: {fileID: 0}
+      thirdDialogue: {fileID: 0}
+      notInPlayoffsDialogue: {fileID: 0}
+      loseDialogue: {fileID: 0}
   locals:
-  - name: Out on the Pond
+  - name: Thursday Night League
     id: 50
-    location: Invermere, BC
+    location: 
     teams: 4
-    prizeMoney: 0
-    entryFee: 0
-    format: Cash Game
+    prizeMoney: 1000
+    entryFee: 250
+    format: League Match
     championship: 0
     qualifier: 0
     tour: 0
@@ -59169,13 +60826,13 @@ MonoBehaviour:
     thirdDialogue: {fileID: 0}
     notInPlayoffsDialogue: {fileID: 0}
     loseDialogue: {fileID: 0}
-  - name: Club Night
+  - name: Friday Night Open
     id: 51
-    location: St Thomas, Ontario
+    location: 
     teams: 4
-    prizeMoney: 0
-    entryFee: 0
-    format: Cash Game
+    prizeMoney: 1000
+    entryFee: 250
+    format: League Match
     championship: 0
     qualifier: 0
     tour: 0
@@ -59198,13 +60855,13 @@ MonoBehaviour:
     thirdDialogue: {fileID: 0}
     notInPlayoffsDialogue: {fileID: 0}
     loseDialogue: {fileID: 0}
-  - name: Underground Gambling Den
+  - name: Sunday Funday
     id: 52
-    location: Undisclosed Location
+    location: 
     teams: 4
-    prizeMoney: 0
-    entryFee: 0
-    format: Cash Game
+    prizeMoney: 1000
+    entryFee: 250
+    format: League Match
     championship: 0
     qualifier: 0
     tour: 0
@@ -60163,7 +61820,7 @@ MonoBehaviour:
     notInPlayoffsDialogue: {fileID: 0}
     loseDialogue: {fileID: 0}
   provChampionship:
-    name: The World Championship
+    name: The Players' Championship
     id: 101
     location: Toronto, Ontario
     teams: 16
@@ -60182,6 +61839,126 @@ MonoBehaviour:
     trophyWon: 0
     image: {fileID: 21300000, guid: 68a8362e0b33044809af6b49f27c9747, type: 3}
     introDialogue: {fileID: 11400000, guid: 16f2c0c528326409ab46a6c12bfbfd4f, type: 2}
+    topSeedsDialogue: {fileID: 0}
+    bottomSeedsDialogue: {fileID: 0}
+    qfDialogue: {fileID: 0}
+    sfDialogue: {fileID: 0}
+    finalDialogue: {fileID: 0}
+    firstDialogue: {fileID: 0}
+    secondDialogue: {fileID: 0}
+    thirdDialogue: {fileID: 0}
+    notInPlayoffsDialogue: {fileID: 0}
+    loseDialogue: {fileID: 0}
+  clubChampionship:
+    name: The Club Championship
+    id: 102
+    location: 
+    teams: 4
+    prizeMoney: 0
+    entryFee: 0
+    format: 
+    championship: 1
+    qualifier: 0
+    tour: 0
+    complete: 0
+    ko3: 0
+    ko1: 0
+    clubNight: 0
+    BG: 0
+    crowdDensity: 0
+    trophyWon: 0
+    image: {fileID: 0}
+    introDialogue: {fileID: 0}
+    topSeedsDialogue: {fileID: 0}
+    bottomSeedsDialogue: {fileID: 0}
+    qfDialogue: {fileID: 0}
+    sfDialogue: {fileID: 0}
+    finalDialogue: {fileID: 0}
+    firstDialogue: {fileID: 0}
+    secondDialogue: {fileID: 0}
+    thirdDialogue: {fileID: 0}
+    notInPlayoffsDialogue: {fileID: 0}
+    loseDialogue: {fileID: 0}
+  lateClubChampionship:
+    name: Late Season Club Championship
+    id: 103
+    location: 
+    teams: 4
+    prizeMoney: 0
+    entryFee: 0
+    format: 
+    championship: 1
+    qualifier: 0
+    tour: 0
+    complete: 0
+    ko3: 0
+    ko1: 0
+    clubNight: 0
+    BG: 0
+    crowdDensity: 0
+    trophyWon: 0
+    image: {fileID: 0}
+    introDialogue: {fileID: 0}
+    topSeedsDialogue: {fileID: 0}
+    bottomSeedsDialogue: {fileID: 0}
+    qfDialogue: {fileID: 0}
+    sfDialogue: {fileID: 0}
+    finalDialogue: {fileID: 0}
+    firstDialogue: {fileID: 0}
+    secondDialogue: {fileID: 0}
+    thirdDialogue: {fileID: 0}
+    notInPlayoffsDialogue: {fileID: 0}
+    loseDialogue: {fileID: 0}
+  nationalChampionship:
+    name: The National Championship
+    id: 104
+    location: 
+    teams: 12
+    prizeMoney: 0
+    entryFee: 0
+    format: 
+    championship: 1
+    qualifier: 0
+    tour: 0
+    complete: 0
+    ko3: 0
+    ko1: 0
+    clubNight: 0
+    BG: 0
+    crowdDensity: 0
+    trophyWon: 0
+    image: {fileID: 0}
+    introDialogue: {fileID: 0}
+    topSeedsDialogue: {fileID: 0}
+    bottomSeedsDialogue: {fileID: 0}
+    qfDialogue: {fileID: 0}
+    sfDialogue: {fileID: 0}
+    finalDialogue: {fileID: 0}
+    firstDialogue: {fileID: 0}
+    secondDialogue: {fileID: 0}
+    thirdDialogue: {fileID: 0}
+    notInPlayoffsDialogue: {fileID: 0}
+    loseDialogue: {fileID: 0}
+  worldChampionship:
+    name: The World Championship
+    id: 105
+    location: 
+    teams: 14
+    prizeMoney: 0
+    entryFee: 0
+    format: 
+    championship: 1
+    qualifier: 0
+    tour: 0
+    complete: 0
+    ko3: 0
+    ko1: 0
+    clubNight: 0
+    BG: 0
+    crowdDensity: 0
+    trophyWon: 0
+    image: {fileID: 0}
+    introDialogue: {fileID: 0}
     topSeedsDialogue: {fileID: 0}
     bottomSeedsDialogue: {fileID: 0}
     qfDialogue: {fileID: 0}
@@ -73988,6 +75765,9 @@ MonoBehaviour:
     name: 
     id: 0
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -74014,6 +75794,9 @@ MonoBehaviour:
     name: 
     id: 0
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -74055,6 +75838,9 @@ MonoBehaviour:
     name: 
     id: 0
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -74687,7 +76473,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1881337416
 RectTransform:
   m_ObjectHideFlags: 0
@@ -74703,9 +76489,9 @@ RectTransform:
   - {fileID: 1236789129}
   m_Father: {fileID: 5135489}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 562.8199, y: -409}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1125, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &1881337417
@@ -84778,6 +86564,8 @@ MonoBehaviour:
   seasonLength: 36
   playerName: Lady
   teamName: SaCutie
+  homeCountry: CAN
+  homeClub: Home Club
   teamColour: {r: 0, g: 0, b: 0, a: 0}
   playerTeamIndex: 0
   earnings: 10000
@@ -85216,6 +87004,9 @@ MonoBehaviour:
   - name: Smith
     id: 0
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85239,6 +87030,9 @@ MonoBehaviour:
   - name: Goodelhopper
     id: 1
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85262,6 +87056,9 @@ MonoBehaviour:
   - name: Isgard
     id: 2
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85285,6 +87082,9 @@ MonoBehaviour:
   - name: Lockhart
     id: 3
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85308,6 +87108,9 @@ MonoBehaviour:
   - name: Tubbler
     id: 4
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85331,6 +87134,9 @@ MonoBehaviour:
   - name: Gruber
     id: 5
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85354,6 +87160,9 @@ MonoBehaviour:
   - name: Hoppenberg
     id: 6
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85377,6 +87186,9 @@ MonoBehaviour:
   - name: Crocker
     id: 7
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85400,6 +87212,9 @@ MonoBehaviour:
   - name: Yamaguchi
     id: 8
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85423,6 +87238,9 @@ MonoBehaviour:
   - name: Reid
     id: 9
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85446,6 +87264,9 @@ MonoBehaviour:
   - name: Saint-Pierre
     id: 10
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85469,6 +87290,9 @@ MonoBehaviour:
   - name: O'Leary
     id: 11
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85492,6 +87316,9 @@ MonoBehaviour:
   - name: Hansen
     id: 12
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85515,6 +87342,9 @@ MonoBehaviour:
   - name: Tortellini
     id: 13
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85538,6 +87368,9 @@ MonoBehaviour:
   - name: Dupuis
     id: 14
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85561,6 +87394,9 @@ MonoBehaviour:
   - name: Lacroix
     id: 15
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85584,6 +87420,9 @@ MonoBehaviour:
   - name: Chabonel
     id: 16
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85607,6 +87446,9 @@ MonoBehaviour:
   - name: Tasselborg
     id: 17
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85630,6 +87472,9 @@ MonoBehaviour:
   - name: Nakajima
     id: 18
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85653,6 +87498,9 @@ MonoBehaviour:
   - name: Murphy
     id: 19
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85676,6 +87524,9 @@ MonoBehaviour:
   - name: Koronova
     id: 20
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85699,6 +87550,9 @@ MonoBehaviour:
   - name: Kim
     id: 21
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85722,6 +87576,9 @@ MonoBehaviour:
   - name: Kaiser
     id: 22
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85745,6 +87602,9 @@ MonoBehaviour:
   - name: Fulton
     id: 23
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85768,6 +87628,9 @@ MonoBehaviour:
   - name: Huang
     id: 24
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85791,6 +87654,9 @@ MonoBehaviour:
   - name: Barleywood
     id: 25
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85814,6 +87680,9 @@ MonoBehaviour:
   - name: van Doeffel
     id: 26
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85837,6 +87706,9 @@ MonoBehaviour:
   - name: Kenta
     id: 27
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85860,6 +87732,9 @@ MonoBehaviour:
   - name: Frunkle
     id: 39
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85883,6 +87758,9 @@ MonoBehaviour:
   - name: Tuttleson
     id: 28
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85906,6 +87784,9 @@ MonoBehaviour:
   - name: Kimbler
     id: 29
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85929,6 +87810,9 @@ MonoBehaviour:
   - name: Sokorov
     id: 30
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85952,6 +87836,9 @@ MonoBehaviour:
   - name: LaFayette
     id: 31
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85975,6 +87862,9 @@ MonoBehaviour:
   - name: Devon
     id: 32
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -85998,6 +87888,9 @@ MonoBehaviour:
   - name: Gundellson
     id: 33
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -86021,6 +87914,9 @@ MonoBehaviour:
   - name: Voisine
     id: 34
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -86044,6 +87940,9 @@ MonoBehaviour:
   - name: Crawdad
     id: 35
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -86067,6 +87966,9 @@ MonoBehaviour:
   - name: Russell
     id: 36
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -86090,6 +87992,9 @@ MonoBehaviour:
   - name: Babych
     id: 37
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -86113,6 +88018,9 @@ MonoBehaviour:
   - name: Sandoval
     id: 38
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0
@@ -86142,6 +88050,9 @@ MonoBehaviour:
     name: 
     id: 0
     player: 0
+    country: 
+    club: 
+    onTour: 0
     tournamentWins: 0
     tournamentLosses: 0
     tournamentEarnings: 0

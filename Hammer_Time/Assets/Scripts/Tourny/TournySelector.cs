@@ -46,16 +46,41 @@ public class TournySelector : MonoBehaviour
     public Text XPText;
 
     public GameObject playButton;
+    [Header("Events")]
+    [Tooltip("The season week by week. Build it once with Hammer Time > Build Week Calendar.")]
+    public SeasonWeek[] calendar;
+    [Tooltip("Club night looks and fees, taking turns.")]
     public Tourny[] locals;
-    public Tourny[] tournies;
-    public Tourny[] tourQual;
-    public Tourny[] tour;
-    public Tourny[] provQual;
-    public Tourny[] majors;
-    public Tourny[] singleKOs;
 
-    public Tourny tourChampionship;
-    public Tourny provChampionship;
+    // Read from the calendar when the scene starts (see ReadCalendar). Hidden: edit the calendar instead.
+    [HideInInspector] public Tourny[] tournies;
+    [HideInInspector] public Tourny[] tourQual;
+    [HideInInspector] public Tourny[] tour;
+    [HideInInspector] public Tourny[] provQual;
+    [HideInInspector] public Tourny[] majors;
+    [HideInInspector] public Tourny[] singleKOs;
+    [HideInInspector] public Tourny tourChampionship;
+    [HideInInspector] public Tourny provChampionship;   // the Players' Championship
+
+    // not offered by the game yet
+    [HideInInspector] public Tourny clubChampionship = new Tourny { name = "The Club Championship", id = 102, teams = 4, championship = true };
+    [HideInInspector] public Tourny lateClubChampionship = new Tourny { name = "Late Season Club Championship", id = 103, teams = 4, championship = true };
+    [HideInInspector] public Tourny nationalChampionship = new Tourny { name = "The National Championship", id = 104, teams = 12, championship = true };
+    [HideInInspector] public Tourny worldChampionship = new Tourny { name = "The World Championship", id = 105, teams = 14, championship = true };
+
+    void Awake() => ReadCalendar();
+
+    /// <summary>Fills the event lists from the calendar. Without a calendar the lists saved in the scene are used.</summary>
+    void ReadCalendar()
+    {
+        if (calendar == null || calendar.Length == 0) return;
+        tournies = SeasonCalendar.Regular(calendar);
+        tour = SeasonCalendar.Tour(calendar);
+        provQual = SeasonCalendar.Qualifiers(calendar);
+        singleKOs = System.Array.FindAll(tournies, t => t.ko1);
+        tourChampionship = SeasonCalendar.Championship(calendar, SeasonCalendar.TourChampionshipId) ?? tourChampionship;
+        provChampionship = SeasonCalendar.Championship(calendar, SeasonCalendar.PlayersChampionshipId) ?? provChampionship;
+    }
 
     public Tourny[] panel1Tournies;
     public Tourny[] panel2Tournies;

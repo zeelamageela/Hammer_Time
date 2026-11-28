@@ -36,9 +36,13 @@ Last updated Nov 27 2026. Tick things off here; detail lives in `SESSION_HANDOFF
 - [x] No club night in championship weeks, unless none of the championships is affordable (decided Nov 27).
 - [ ] **Club path** (decided Nov 27): at career start pick a club (or type a hometown) and a nationality. Club wins qualify you for the Club Championship mid-season, then Nationals, then the World Championship.
     - Five championships (confirmed Nov 27): Club (your hometown club), National (best in your country), World (the national champions), Players' (top money from all over), Tour (best after the tour circuit).
-    - Fields (Nov 27): Club 4, National 12, Players' 8, Tour 6, World to confirm (we have 14 countries). Order after the regular season: National, Tour, Players', World; Club is mid-season.
+    - Fields (Nov 27): Club 4, Late Season Club 4 (assumed), National 12 (8 club champions + the next 4 best at home), Players' 8, Tour 6, World 14 (every country).
     - Missing a championship does not end the season: it is played out without the player (needs event simulation). Missing the Club Championship means no Nationals or Worlds that season.
-    - [ ] Set a week-by-week calendar; recycle trophy art for the new championships.
+    - [ ] **Calendar (18 weeks, user's amendments Nov 27).** One pick per week; skipped events are gone; tour stops only once qualified; all events are edited in `calendar` on the `TournySelector` object (built with `Hammer Time > Build Week Calendar`). The game does NOT yet offer events by week; it only reads the event lists from the calendar.
+        1 Fall Rookie | 2 Jim Jumbo, Qualifier 1 | 3 Tony's Pizza, Qualifier 2 | 4 Match Town, Hokkaido | 5 LA Open, Qualifier 3 | 6 T. Rox, Swiss Cup | 7 Federal Bank, Last Chance Qualifier | 8 Tallinn, Prague
+        9 **Club Championship** | 10 Big Ben's | 11 Spring Ring (assumed), Hat Classic | 12 Easter Spiel, US Open | 13 Festival Cup, Masters | 14 club night only
+        15 **National** + **Late Season Club** (week to confirm) | 16 **Tour Championship** | 17 **Players'** | 18 **World**
+        Club nights: weeks 2-8 count toward the Club Championship; none in weeks 9-10; weeks 11-14 count toward the Late Season Club Championship, for club teams not in the Nationals.
     - Your club has 8 other teams. Countries: Canada, United States, Japan, South Korea, Norway, Switzerland, Scotland, Denmark, Sweden, Finland, China, England, Italy, Germany (14). **World Championship: 8 teams** (assumed: you plus the 7 strongest other national teams).
     - Names: `TEAM_NAMES.csv` (118 surnames, approved Nov 27) and `CHARACTERS.csv` (the 40 characters and their countries, reviewed Nov 27). Neither is in the game yet; the renamed characters need swapping in too. Show the user every name list before it is published.
     - Clubmates: 8 characters eligible for the home country (that country's own first); fill the rest with local surnames. There is no "anywhere" group. Characters are the rivals and tour faces. League stays at 32 unless the user asks for 48.

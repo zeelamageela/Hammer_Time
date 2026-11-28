@@ -423,92 +423,26 @@ public class EndMenu : MonoBehaviour
             int currentEndIndex = gsp.endCurrent - 1;
             if (currentEndIndex >= 0 && currentEndIndex < tempScore.Length)
             {
-                // --- Improved realism using actual career stats ---
-
-                // FIXED: Use cm.cStats for player, Team.strength for opponent
-                float redSkill = 5f;
-                float yellowSkill = 5f;
-
-                if (cm != null && gsp.redTeam != null && gsp.yellowTeam != null)
+                // Both sides rated on the same 0-100 shooting scale (see GameSim). The player's rating comes from
+                // the career stats, which include equipment.
+                float Rate(Team team)
                 {
-                    // Determine which team is player and which is opponent
-                    if (gsp.redTeam.player)
-                    {
-                        // Player is red team - use cm.cStats (includes equipment!)
-                        float playerAvg = (cm.cStats.weightAccuracy + cm.cStats.finesseAccuracy + cm.cStats.aimAccuracy) / 3f;
-                        
-                        // Opponent is yellow team - use their team strength
-                        float oppTeamStrength = gsp.yellowTeam.strength;
-                        
-                        redSkill = playerAvg / 10f;  // Normalize to ~1-10 range (stats are 0-100)
-                        yellowSkill = oppTeamStrength / 100f;  // Team strength is typically 100-500
-                        
-                        GameLog.Info($"[SimEnd] Player (red) cStats avg: {playerAvg} ? skill {redSkill:F2}, Opponent (yellow) strength: {oppTeamStrength} ? skill {yellowSkill:F2}");
-                    }
-                    else if (gsp.yellowTeam.player)
-                    {
-                        // Player is yellow team - use cm.cStats (includes equipment!)
-                        float playerAvg = (cm.cStats.weightAccuracy + cm.cStats.finesseAccuracy + cm.cStats.aimAccuracy) / 3f;
-                        
-                        // Opponent is red team - use their team strength
-                        float oppTeamStrength = gsp.redTeam.strength;
-                        
-                        yellowSkill = playerAvg / 10f;
-                        redSkill = oppTeamStrength / 100f;
-                        
-                        GameLog.Info($"[SimEnd] Player (yellow) cStats avg: {playerAvg} ? skill {yellowSkill:F2}, Opponent (red) strength: {oppTeamStrength} ? skill {redSkill:F2}");
-                    }
-                    else
-                    {
-                        // AI vs AI - use team strength for both
-                        redSkill = gsp.redTeam.strength / 100f;
-                        yellowSkill = gsp.yellowTeam.strength / 100f;
-                        GameLog.Info($"[SimEnd] AI vs AI - red strength: {gsp.redTeam.strength} ? {redSkill:F2}, yellow strength: {gsp.yellowTeam.strength} ? {yellowSkill:F2}");
-                    }
-                }
-                else
-                {
-                    // Fallback to team strength if CareerManager not found
-                    redSkill = gsp.redTeam != null ? gsp.redTeam.strength / 100f : 0.5f;
-                    yellowSkill = gsp.yellowTeam != null ? gsp.yellowTeam.strength / 100f : 0.5f;
-                    Debug.LogWarning($"[SimEnd] Using fallback team strength - red: {redSkill:F2}, yellow: {yellowSkill:F2}");
+                    if (team == null) return 40f;
+                    if (team.player && cm != null && cm.cStats != null)
+                        return GameSim.Rating(cm.cStats.weightAccuracy, cm.cStats.aimAccuracy, cm.cStats.finesseAccuracy);
+                    team.UpdateTeamSkillsFromPlayers();
+                    return GameSim.Rating(team.weight, team.aim, team.finesse);
                 }
 
-                // Add a small random factor for upsets
-                float redChance = redSkill + Random.Range(-1f, 1.5f);
-                float yellowChance = yellowSkill + Random.Range(-1f, 1.5f);
+                float redSkill = Rate(gsp.redTeam);
+                float yellowSkill = Rate(gsp.yellowTeam);
 
-                // Hammer advantage: team with hammer gets a bonus
-                if (gsp.redHammer)
-                    redChance += 1.0f;
-                else
-                    yellowChance += 1.0f;
-                
-                GameLog.Info($"[SimEnd] Final chances - Red: {redChance:F2}, Yellow: {yellowChance:F2}");
-                
-                // --- Blank end logic ---
-                if (!lastTwoEnds)
-                {
-                    // Early/mid game: favor blank ends (e.g., 40% chance)
-                    float blankChance = 0.4f;
-                    if (Random.value < blankChance)
-                    {
-                        tempScore[currentEndIndex].x = 0;
-                        tempScore[currentEndIndex].y = 0;
-                        // Hammer is retained - don't change it
-                        GameLog.Info($"[SimEnd] Blank end - hammer retained by {(gsp.redHammer ? "red" : "yellow")}");
-                    }
-                    else
-                    {
-                        // Score points based on chances
-                        SimulateScoringEnd(ref tempScore[currentEndIndex], redChance, yellowChance, lastTwoEnds);
-                    }
-                }
-                else
-                {
-                    // Last two ends: force a score
-                    SimulateScoringEnd(ref tempScore[currentEndIndex], redChance, yellowChance, lastTwoEnds);
-                }
+                Vector2Int result = GameSim.End(redSkill, yellowSkill, gsp.redHammer, lastTwoEnds, () => Random.value);
+                tempScore[currentEndIndex] = result;
+                if (result.x > 0) gsp.redHammer = false;   // the team that scores gives up the hammer
+                if (result.y > 0) gsp.redHammer = true;
+
+                GameLog.Info($"[SimEnd] red {redSkill:F0} v yellow {yellowSkill:F0}: {result.x}-{result.y}");
             }
 
             // Update the score array (already has all previous scores preserved)
@@ -835,60 +769,6 @@ public class EndMenu : MonoBehaviour
         {
             GameLog.Info("[EndMenu.SimEnd] Saving career after simulating end (gameInProgress=false, inEndMenu=true)...");
             cm.SaveCareer();
-        }
-    }
-
-    /// <summary>
-    /// Helper method to simulate scoring an end (not blank)
-    /// </summary>
-    private void SimulateScoringEnd(ref Vector2Int endScore, float redChance, float yellowChance, bool lastTwoEnds)
-    {
-        if (redChance > yellowChance)
-        {
-            // Red scores
-            float r = Random.value;
-            int score = (r < 0.6f) ? 1 : (r < 0.9f) ? 2 : 3;
-            endScore.x = score;
-            endScore.y = 0;
-            gsp.redHammer = false;
-            GameLog.Info($"[SimEnd] Red scores {score}");
-        }
-        else if (yellowChance > redChance)
-        {
-            // Yellow scores
-            float r = Random.value;
-            int score = (r < 0.6f) ? 1 : (r < 0.9f) ? 2 : 3;
-            endScore.y = score;
-            endScore.x = 0;
-            gsp.redHammer = true;
-            GameLog.Info($"[SimEnd] Yellow scores {score}");
-        }
-        else
-        {
-            // Tie - force hammer team to score if last two ends
-            if (lastTwoEnds)
-            {
-                if (gsp.redHammer)
-                {
-                    endScore.x = 1;
-                    endScore.y = 0;
-                    gsp.redHammer = false;
-                }
-                else
-                {
-                    endScore.y = 1;
-                    endScore.x = 0;
-                    gsp.redHammer = true;
-                }
-                GameLog.Info($"[SimEnd] Tie broken - hammer team scores 1");
-            }
-            else
-            {
-                // Blank end
-                endScore.x = 0;
-                endScore.y = 0;
-                GameLog.Info($"[SimEnd] Blank end (tie)");
-            }
         }
     }
 
