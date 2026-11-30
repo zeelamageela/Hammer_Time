@@ -42,6 +42,23 @@ public class ClubNightTests
     }
 
     [Test]
+    public void ClubNightKeepsItsNameAndMovesToTheHometown()
+    {
+        var t = new Tourny { name = "Sunday Funday", format = "League Match", location = "" };
+        ClubNight.Prepare(t);
+        ClubNight.At(t, "Gimli");
+        Assert.AreEqual("Sunday Funday", t.name);
+        Assert.AreEqual("Gimli", t.location);
+        Assert.AreEqual("League Match", t.format);
+
+        var blank = new Tourny { location = "Brandon" };
+        ClubNight.Prepare(blank);
+        ClubNight.At(blank, "");
+        Assert.AreEqual("Brandon", blank.location);
+        Assert.AreEqual(ClubNight.Format, blank.format);
+    }
+
+    [Test]
     public void ClubNightsTakeTurns()
     {
         Assert.AreEqual(1, ClubNight.Pick(4, 3));

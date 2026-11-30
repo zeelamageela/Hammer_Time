@@ -25,9 +25,34 @@ public static class SeasonCalendar
     public const int TourChampionshipId = 100;
     public const int PlayersChampionshipId = 101;
 
+    public const int TourChampionshipPlaces = 6;
+    public const int PlayersChampionshipPlaces = 8;
+
     public static bool Scheduled(Tourny t) => t != null && !string.IsNullOrWhiteSpace(t.name);
 
-    /// <summary>Every event in week order that matches, each once.</summary>
+    /// <summary>
+    /// What the player is offered in a week's three slots (null for nothing): events not yet played; tour stops once
+    /// on the tour and qualifiers until then; a championship only if the player is in it (see Championships).
+    /// </summary>
+    public static Tourny[] Offer(SeasonWeek week, bool onTour, Func<int, bool> inChampionship)
+    {
+        var offered = new Tourny[3];
+        if (week == null) return offered;
+        var slots = week.Slots;
+        for (int i = 0; i < slots.Length; i++)
+        {
+            Tourny t = slots[i];
+            if (!Scheduled(t) || t.complete) continue;
+            bool open = t.championship ? inChampionship(t.id) : t.tour ? onTour : !t.qualifier || !onTour;
+            if (open) offered[i] = t;
+        }
+        return offered;
+    }
+
+    /// <summary>
+    /// Every event that matches, each once, in id order (whatever week it is in). The old schedule picks events by
+    /// position, and the main menu's trophy cabinet shows them in this order.
+    /// </summary>
     public static Tourny[] Events(IEnumerable<SeasonWeek> weeks, Func<Tourny, bool> wanted)
     {
         var found = new List<Tourny>();
@@ -38,6 +63,7 @@ public static class SeasonCalendar
             foreach (var t in week.Slots)
                 if (Scheduled(t) && wanted(t) && ids.Add(t.id)) found.Add(t);
         }
+        found.Sort((a, b) => a.id.CompareTo(b.id));
         return found.ToArray();
     }
 

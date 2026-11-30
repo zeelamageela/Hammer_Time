@@ -26,6 +26,7 @@ public class Tourny
     public int crowdDensity;
 
     public bool trophyWon;
+    [System.NonSerialized] public bool sitOut;   // the card for a championship the player is not in: it passes the week
     public Sprite image;
 
     [Header("Dialogue")]

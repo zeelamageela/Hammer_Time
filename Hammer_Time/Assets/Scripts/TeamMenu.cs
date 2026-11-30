@@ -360,26 +360,32 @@ public class TeamMenu : MonoBehaviour
         }
         else
         {
-            // Week 1: Create independent copies from playerPool
+            // Week 1: Create independent copies of the team the career already has (the pool has been shuffled if
+            // this screen was open before), or of the first players in the pool for a career with none yet
+            bool hasTeam = cm.activePlayers != null && cm.activePlayers.Length >= activePlayers.Length &&
+                           System.Array.TrueForAll(cm.activePlayers, p => p != null);
             for (int i = 0; i < activePlayers.Length; i++)
             {
+                Player source = hasTeam ? cm.activePlayers[i] : cm.playerPool[i];
                 // Clone the player so changes to playerPool don't affect our team
                 activePlayers[i] = new Player
                 {
-                    id = cm.playerPool[i].id,
-                    name = cm.playerPool[i].name,
-                    description = cm.playerPool[i].description,
-                    cost = cm.playerPool[i].cost,
-                    image = cm.playerPool[i].image,
+                    id = source.id,
+                    name = source.name,
+                    description = source.description,
+                    cost = source.cost,
+                    image = source.image,
                     active = true,
-                    view = cm.playerPool[i].view,
-                    weight = cm.playerPool[i].weight,
-                    finesse = cm.playerPool[i].finesse,
-                    aim = cm.playerPool[i].aim,
-                    sweepStrength = cm.playerPool[i].sweepStrength,
-                    sweepEnduro = cm.playerPool[i].sweepEnduro,
-                    sweepCohesion = cm.playerPool[i].sweepCohesion
+                    view = source.view,
+                    weight = source.weight,
+                    finesse = source.finesse,
+                    aim = source.aim,
+                    sweepStrength = source.sweepStrength,
+                    sweepEnduro = source.sweepEnduro,
+                    sweepCohesion = source.sweepCohesion
                 };
+                foreach (var pooled in cm.playerPool)
+                    if (pooled.id == source.id) pooled.active = true;   // not offered as a free agent
             }
 
             Shuffle(cm.playerPool);

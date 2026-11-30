@@ -190,6 +190,9 @@ public class CareerManager : MonoBehaviour
 
     public bool gameOver = false;
 
+    // club night results, championship fields and winners for the season
+    [System.NonSerialized] public ChampionshipBook championshipBook = new ChampionshipBook();
+
     // Which ending (index into GameOverDialogue.endings) the main menu should play. Not saved: gameOver isn't either,
     // so after a relaunch the ending is simply re-detected when the career is continued.
     [System.NonSerialized] public int endScenario = -1;
@@ -233,6 +236,9 @@ public class CareerManager : MonoBehaviour
         }
         else
         {
+            // Switched off at once: Destroy waits until the end of the frame, and until then another object's
+            // Start could find this blank copy and use it instead of the real one.
+            gameObject.SetActive(false);
             Destroy(gameObject);
             return;
         }
@@ -943,6 +949,8 @@ public class CareerManager : MonoBehaviour
             }
         }
         
+        AddChampionshipTrophies(currentTrophyList);
+        
         GameLog.Info($"[CareerManager] Updated trophy list: {currentTrophyList.Count(t => t)}/{currentTrophyList.Count} won");
     }
 
@@ -1256,6 +1264,8 @@ public class CareerManager : MonoBehaviour
         }
 
         gsp.tournyIntroShown = false;  // Reset flag for new tournament
+        Standings.MarkPlayer(playerTeamIndex, teams, tourTeams);
+        teamRecords = new Vector4[0];   // the event sets its teams' histories aside when it starts
         Shuffle(teams);
         currentTournyTeams = new Team[currentTourny.teams];
 
@@ -1271,6 +1281,26 @@ public class CareerManager : MonoBehaviour
             gsp.cashGame = false;
             currentTournyTeams = ClubNight.Field(teams, playerTeamIndex, currentTourny.teams,
                                                  n => UnityEngine.Random.Range(0, n));
+        }
+        else if (currentTourny.championship && championshipBook.Field(currentTourny.id) != null)
+        {
+            // the teams that qualified (see Championships)
+            gsp.KO3 = false;
+            gsp.KO1 = false;
+            gsp.cashGame = false;
+            currentTournyTeams = championshipBook.Field(currentTourny.id)
+                .Select(id => System.Array.Find(teams, t => t != null && t.id == id))
+                .Where(t => t != null).ToArray();
+        }
+        else if (currentTourny.qualifier)
+        {
+            // the player and teams that are not on tour yet
+            gsp.KO3 = false;
+            gsp.KO1 = false;
+            gsp.cashGame = false;
+            currentTournyTeams = teams.Where(t => t.id == playerTeamIndex || !t.onTour)
+                .OrderByDescending(t => t.id == playerTeamIndex)
+                .Take(currentTourny.teams).ToArray();
         }
         else if (currentTourny.tour)
         {
@@ -1444,6 +1474,10 @@ public class CareerManager : MonoBehaviour
                     }
                 }
             }
+            else if (currentTourny.championship && System.Array.IndexOf(Championships.Added, currentTourny.id) >= 0)
+            {
+                marked = true;   // these are remembered by their winner (RecordChampionshipResults)
+            }
             else if (currentTourny.championship && champ != null)
             {
                 for (int i = 0; i < champ.Length; i++)
@@ -1578,40 +1612,7 @@ public class CareerManager : MonoBehaviour
         {
             for (int i = 0; i < currentTournyTeams.Length; i++)
             {
-                switch (currentTournyTeams[i].rank)
-                {
-                    case 1:
-                        currentTournyTeams[i].tourPoints += 25f;
-                        currentTourny.trophyWon = true;
-                        break;
-                    case 2:
-                        currentTournyTeams[i].tourPoints += 18f;
-                        break;
-                    case 3:
-                        currentTournyTeams[i].tourPoints += 15f;
-                        break;
-                    case 4:
-                        currentTournyTeams[i].tourPoints += 12f;
-                        break;
-                    case 5:
-                        currentTournyTeams[i].tourPoints += 10f;
-                        break;
-                    case 6:
-                        currentTournyTeams[i].tourPoints += 8f;
-                        break;
-                    case 7:
-                        currentTournyTeams[i].tourPoints += 6f;
-                        break;
-                    case 9:
-                        currentTournyTeams[i].tourPoints += 4f;
-                        break;
-                    case 11:
-                        currentTournyTeams[i].tourPoints += 2f;
-                        break;
-                    case 13:
-                        currentTournyTeams[i].tourPoints += 1f;
-                        break;
-                }
+                currentTournyTeams[i].tourPoints += LeagueWeek.TourPoints(currentTournyTeams[i].rank);
             }
 
             GameLog.Info("Team Record - " + teams[0].name + " - " + teamRecords[0]);
@@ -1650,6 +1651,7 @@ public class CareerManager : MonoBehaviour
             else
                 currentTrophyList.Add(false);
         }
+        AddChampionshipTrophies(currentTrophyList);
 
         if (currentTourny.tour)
         {
@@ -1732,6 +1734,8 @@ public class CareerManager : MonoBehaviour
                 GameLog.Info($"[CareerManager] Sponsor bonus ${bonus:N0} for finishing {GetPlayerRank()}");
             }
         }
+        RecordChampionshipResults();
+        teamRecords = new Vector4[0];   // added back into the season records
         week++;
         CountDownSponsors();
         RebalanceTeamStrength();
@@ -1849,6 +1853,7 @@ public class CareerManager : MonoBehaviour
         // Reset qualifications
         provQual = false;
         tourQual = false;
+        championshipBook = new ChampionshipBook();
         
         // CRITICAL FIX: Clear pending completion data for new career
         // Without this, old tournament completion data persists across careers
@@ -2024,6 +2029,7 @@ public class CareerManager : MonoBehaviour
 
         provQual = false;
         tourQual = false;
+        championshipBook = new ChampionshipBook();
 
         earnings = 0f;
         teams[0].name = teamName;
@@ -2178,6 +2184,49 @@ public class CareerManager : MonoBehaviour
             teams[i].UpdateTeamSkillsFromPlayers();
             GameLog.Info("Team Strength - " + teams[i].name + " - " + teams[i].strength);
         }
+    }
+
+    /// <summary>Keeps what the championships are decided by: club night results, and who won each championship.</summary>
+    void RecordChampionshipResults()
+    {
+        if (currentTourny == null || currentTournyTeams == null) return;
+
+        // the player's event, so its teams are not entered anywhere else this week
+        var order = currentTournyTeams.Where(t => t != null).OrderBy(t => t.rank <= 0 ? int.MaxValue : t.rank).ToList();
+        championshipBook.AddResult(week, currentTourny, order, LeagueWeek.WinnerShare(currentTourny));
+
+        foreach (var team in currentTournyTeams)
+        {
+            if (team == null) continue;
+            if (currentTourny.championship && team.rank == 1)
+                championshipBook.SetChampion(currentTourny.id, team.id);
+            if (!currentTourny.clubNight || teamRecords == null) continue;
+            foreach (var before in teamRecords)
+            {
+                // the season record now includes this event; what it was before is in teamRecords
+                if ((int)before.w != team.id) continue;
+                championshipBook.RecordNight(week, team.id, team.seasonWins - (int)before.x, team.seasonLosses - (int)before.y);
+                break;
+            }
+        }
+    }
+
+    /// <summary>Passes a championship week the player is not in. Nothing is charged.</summary>
+    public void SitOutWeek()
+    {
+        cashDelta = 0f;
+        RebuildRankLists();
+        week++;
+        CountDownSponsors();
+        RebalanceTeamStrength();
+        SaveCareer();
+    }
+
+    // the championships after the first two take the next places in the trophy list
+    void AddChampionshipTrophies(List<bool> trophies)
+    {
+        foreach (int id in Championships.Added)
+            trophies.Add(championshipBook.Champion(id) == playerTeamIndex);
     }
 
     int GetPlayerRankedTeamId()
@@ -2368,6 +2417,7 @@ public class CareerManager : MonoBehaviour
         // Qualifications
         data.provQual = provQual;
         data.tourQual = tourQual;
+        data.championships = championshipBook;
         
         // Teams
         if (teams != null && teams.Length > 0)
@@ -2809,6 +2859,7 @@ public class CareerManager : MonoBehaviour
         // Qualifications
         provQual = data.provQual;
         tourQual = data.tourQual;
+        championshipBook = data.championships ?? new ChampionshipBook();
         
         // Teams
         teams = new Team[data.teams.Count];
@@ -2823,6 +2874,7 @@ public class CareerManager : MonoBehaviour
             tourTeams[i] = DataToTeam(data.tourTeams[i]);
         }
         Standings.Link(teams, tourTeams);
+        Standings.MarkPlayer(playerTeamIndex, teams, tourTeams);
         RebuildRankLists();
         
         // Team Records
@@ -3389,6 +3441,7 @@ public class CareerManager : MonoBehaviour
             }
             GameLog.Info($"[CareerManager] Restored {restoredPlayoffTeams.Length} playoff bracket teams");
         }
+        Standings.MarkPlayer(playerTeamIndex, currentTournyTeams, restoredPlayoffTeams);
         
         // Restore GameSettingsPersist values
         if (gsp != null)

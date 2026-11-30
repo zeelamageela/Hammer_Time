@@ -518,6 +518,136 @@ public class TournySelector : MonoBehaviour
         }
     }
 
+    // Careers with a built league follow the calendar. Older careers, and the debug circuit modes, keep the old schedule.
+    bool FollowsCalendar()
+    {
+        if (calendar == null || calendar.Length == 0 || cm.teams == null) return false;
+        if (mode == "tour" || mode == "singleKO" || mode == "tournies" || mode == "provQual") return false;
+        return System.Array.Exists(cm.teams, t => t != null && !string.IsNullOrEmpty(t.country));
+    }
+
+    /// <summary>This week's three events from the calendar, or the end of the season after the last week.</summary>
+    void OfferCalendarWeek(int select, StorylineManager slm)
+    {
+        if (cm.week <= 6 && slm != null) slm.FirstFiveTrigger();
+
+        for (int i = 0; i < 3; i++)
+            activeTournies[i] = emptyTourny;
+
+        if (cm.week > calendar.Length)
+        {
+            bool playedPlayers = provChampionship != null && provChampionship.complete;
+            BeginEnding(SeasonEnding(EndingPicker.Qualification(cm.provQual, cm.tourQual, playedPlayers)));
+            return;
+        }
+
+        SeasonWeek week = calendar[Mathf.Max(cm.week, 1) - 1];
+
+        Championships.Season season = SeasonSoFar();
+        System.Func<float> random = () => UnityEngine.Random.value;
+
+        // the rest of the world plays the weeks that have gone by
+        for (int w = 1; w < cm.week; w++)
+        {
+            if (season.book.Played(w)) continue;
+            Tourny night = locals != null && locals.Length > 0 ? locals[ClubNight.Pick(w, locals.Length)] : null;
+            LeagueWeek.Run(season, w, calendar[w - 1], night, random);
+            cm.RebuildRankLists();
+        }
+
+        // championships due this week: draw the fields (National before Late Season, which leaves its teams out) and
+        // play out the ones the player is not in
+        var due = new List<Tourny>();
+        foreach (var slot in week.Slots)
+            if (SeasonCalendar.Scheduled(slot) && slot.championship) due.Add(slot);
+        due.Sort((a, b) => (a.id == Championships.LateClub).CompareTo(b.id == Championships.LateClub));
+
+        bool PlayerIn(int id) => season.book.Champion(id) < 0 && Championships.Field(season, id).Contains(cm.playerTeamIndex);
+        bool playing = false;
+        foreach (var t in due)
+        {
+            if (PlayerIn(t.id))
+            {
+                playing = true;
+                if (t.id == Championships.Tour) cm.tourQual = true;
+            }
+            else if (season.book.Champion(t.id) < 0)
+            {
+                Championships.Simulate(season, t, random, cm.week);
+                cm.RebuildRankLists();
+            }
+        }
+
+        Tourny[] offered = SeasonCalendar.Offer(week, cm.provQual, PlayerIn);
+        bool nothing = true;
+        for (int i = 0; i < 3; i++)
+        {
+            Tourny slot = week.Slots[i];
+            // in none of this week's championships: their cards show who won and pass the week
+            if (!playing && due.Contains(slot)) offered[i] = SitOutCard(slot, season);
+            if (offered[i] == null) continue;
+            activeTournies[i] = offered[i];
+            nothing = false;
+        }
+
+        // a week with nothing to enter, or nothing the player can pay for, still needs something to play, so the
+        // season can move on
+        bool broke = !TournyFees.AnyAffordable(activeTournies, emptyTourny, cm.costPerWeek, cm.cash);
+        if ((week.clubNight || nothing || broke) && locals != null && locals.Length > 0)
+        {
+            int slot = activeTournies[0] == emptyTourny ? 0
+                     : ClubNight.Slot(false, activeTournies[1] == emptyTourny, activeTournies[2] == emptyTourny);
+            activeTournies[slot] = locals[select];
+        }
+
+        if (cm.week > 1 && !TournyFees.AnyAffordable(activeTournies, emptyTourny, cm.costPerWeek, cm.cash))
+            BeginEnding(5);
+    }
+
+    Championships.Season SeasonSoFar()
+    {
+        int WeekOf(int id)
+        {
+            for (int i = 0; i < calendar.Length; i++)
+                if (System.Array.Exists(calendar[i].Slots, t => SeasonCalendar.Scheduled(t) && t.championship && t.id == id))
+                    return i + 1;
+            return calendar.Length + 1;
+        }
+
+        return new Championships.Season
+        {
+            league = cm.teams,
+            tourTeams = cm.tourTeams,
+            book = cm.championshipBook,
+            playerId = cm.playerTeamIndex,
+            tourQualified = cm.provQual,
+            clubWeek = WeekOf(Championships.Club),
+            lateWeek = WeekOf(Championships.LateClub),
+            rating = t =>
+            {
+                t.UpdateTeamSkillsFromPlayers();
+                return GameSim.Rating(t.weight, t.aim, t.finesse);
+            },
+        };
+    }
+
+    static Tourny SitOutCard(Tourny t, Championships.Season season)
+    {
+        Team winner = season.Find(season.book.Champion(t.id));
+        return new Tourny
+        {
+            name = t.name,
+            id = t.id,
+            location = "Sit this one out",
+            format = winner != null ? "Won by " + winner.name : "",
+            teams = t.teams,
+            prizeMoney = t.prizeMoney,
+            championship = true,
+            image = t.image,
+            sitOut = true,
+        };
+    }
+
     /// <summary>A club night at the home club is on offer every week after the first.</summary>
     void OfferClubNight(int select)
     {
@@ -544,6 +674,10 @@ public class TournySelector : MonoBehaviour
             ClubNight.Prepare(club);
             ClubNight.At(club, cm.homeClub);
         }
+        if (calendar != null)
+            foreach (var seasonWeek in calendar)
+                foreach (var slot in seasonWeek.Slots)
+                    Championships.Prepare(slot, cm.homeCountry, cm.homeClub);
         
         // CRITICAL FIX: Use seeded random based on week number
         // This ensures the same week always generates the same tournaments
@@ -659,7 +793,9 @@ public class TournySelector : MonoBehaviour
 
         if (cm.provQual)
             provQualComplete = true;
-        switch (mode)
+        if (FollowsCalendar())
+            OfferCalendarWeek(localSelect, slm);
+        else switch (mode)
         {
             case "cash":
                 #region Cash
@@ -1318,6 +1454,12 @@ public class TournySelector : MonoBehaviour
 
     public void SelectTourny(int button)
     {
+        if (activeTournies[button].sitOut)
+        {
+            cm.SitOutWeek();
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Arena_Selector");
+            return;
+        }
         currentTourny = activeTournies[button];
         GameLog.Info("Button is " + button);
         GameSettingsPersist gsp = FindFirstObjectByType<GameSettingsPersist>();

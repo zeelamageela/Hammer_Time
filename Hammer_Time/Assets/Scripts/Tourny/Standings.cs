@@ -41,6 +41,20 @@ public static class Standings
         return list;
     }
 
+    /// <summary>
+    /// Flags the player's team, and only it. The flag follows the team's id: it must never move with a bracket slot,
+    /// since an event's teams are often the league's own.
+    /// </summary>
+    public static void MarkPlayer(int playerId, params Team[][] lists)
+    {
+        foreach (var list in lists)
+        {
+            if (list == null) continue;
+            foreach (var team in list)
+                if (team != null) team.player = team.id == playerId;
+        }
+    }
+
     /// <summary>Where a team stands, counting from 1; 0 if it is not in the table.</summary>
     public static int Place(IList<Team> table, int teamId)
     {
@@ -68,6 +82,17 @@ public static class Standings
                 break;
             }
         }
+    }
+
+    /// <summary>
+    /// Whether these teams' histories are already set aside, which means their event has started: setting them aside
+    /// again would keep only the event so far and lose the season.
+    /// </summary>
+    public static bool HistoryHeld(Team[] eventTeams, Vector4[] history)
+    {
+        if (eventTeams == null || history == null || eventTeams.Length == 0 || history.Length != eventTeams.Length)
+            return false;
+        return eventTeams.All(team => team != null && history.Any(h => (int)h.w == team.id));
     }
 
     /// <summary>Copies the season figures of the teams that played into the league and the tour list.</summary>

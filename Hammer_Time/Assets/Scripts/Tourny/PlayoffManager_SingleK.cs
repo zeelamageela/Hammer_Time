@@ -383,44 +383,6 @@ public class PlayoffManager_SingleK : MonoBehaviour
     }
 
     /// <summary>
-    /// Updates bracket based on player's match result
-    /// </summary>
-    void ProcessPlayerMatchResult(bool playerWon, int nextRoundStart, int eliminationRank)
-    {
-        if (playerWon)
-        {
-            GameLog.Info($"Player won! Advancing to next round at index {nextRoundStart + playerGame}");
-            
-            // Copy player's team to next round
-            playoffTeams[nextRoundStart + playerGame] = playoffTeams[playerTeam];
-            
-            // CRITICAL FIX: Transfer player flag to new position
-            playoffTeams[nextRoundStart + playerGame].player = true;
-            playoffTeams[playerTeam].player = false;  // Clear from old position
-            
-            // Update stats
-            playoffTeams[nextRoundStart + playerGame].wins++;
-            playoffTeams[oppTeam].loss++;
-            playoffTeams[oppTeam].rank = eliminationRank;
-        }
-        else
-        {
-            GameLog.Info($"Player lost. Opponent advancing to next round at index {nextRoundStart + playerGame}");
-            
-            // Copy opponent's team to next round
-            playoffTeams[nextRoundStart + playerGame] = playoffTeams[oppTeam];
-            
-            // Player flag stays with player team (at their old position - they're eliminated)
-            // Opponent doesn't get player flag
-            
-            // Update stats
-            playoffTeams[oppTeam].wins++;
-            playoffTeams[playerTeam].loss++;
-            playoffTeams[playerTeam].rank = eliminationRank;
-        }
-    }
-
-    /// <summary>
     /// Displays teams for a given round with player highlighting
     /// </summary>
     void DisplayRoundTeams(BracketDisplay[] display, int startIndex, bool highlightPlayer = false)
@@ -549,14 +511,6 @@ public class PlayoffManager_SingleK : MonoBehaviour
 
         GameLog.Info($"[SingleK] Player {(playerWon ? "WON" : "LOST")} - advancing {playoffTeams[winnerIdx].name}");
 
-        // CRITICAL FIX: Set player flag BEFORE copying, since the copy creates a reference
-        // If player won, the Team object needs player=true
-        if (playerWon)
-        {
-            playoffTeams[winnerIdx].player = true;  // Ensure winner team has flag
-            GameLog.Info($"[SingleK] Set player flag on winner team: {playoffTeams[winnerIdx].name}");
-        }
-        
         // Update wins/losses
         playoffTeams[winnerIdx].wins++;
         playoffTeams[loserIdx].loss++;
@@ -565,12 +519,6 @@ public class PlayoffManager_SingleK : MonoBehaviour
         // Copy winner to next round (creates a reference to the same Team object)
         playoffTeams[nextIdx] = playoffTeams[winnerIdx];
         
-        // Clear player flag from loser's team if player lost
-        if (!playerWon)
-        {
-            playoffTeams[playerTeam].player = false;
-        }
-
         GameLog.Info($"[SingleK] Advanced {playoffTeams[nextIdx].name} to index {nextIdx} with {playoffTeams[nextIdx].wins} wins (player={playoffTeams[nextIdx].player})");
 
         // CRITICAL: Save to gsp BEFORE simulating

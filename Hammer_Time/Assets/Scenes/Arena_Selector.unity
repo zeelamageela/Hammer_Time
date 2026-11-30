@@ -59926,7 +59926,7 @@ MonoBehaviour:
       BG: 0
       crowdDensity: 0
       trophyWon: 0
-      image: {fileID: 0}
+      image: {fileID: 21300000, guid: f81f47162c8be4f81aafd8e08ed3dab6, type: 3}
       introDialogue: {fileID: 0}
       topSeedsDialogue: {fileID: 0}
       bottomSeedsDialogue: {fileID: 0}
@@ -59968,8 +59968,8 @@ MonoBehaviour:
       thirdDialogue: {fileID: 0}
       notInPlayoffsDialogue: {fileID: 0}
       loseDialogue: {fileID: 0}
-  - title: Week 10 - The Spring Ring
-    clubNight: 1
+  - title: Week 10 - Big Ben's Big Cash $piel
+    clubNight: 0
     left:
       name: 
       id: 0
@@ -60031,25 +60031,25 @@ MonoBehaviour:
       notInPlayoffsDialogue: {fileID: 0}
       loseDialogue: {fileID: 0}
     right:
-      name: World Tour - The Hat Classic
-      id: 23
-      location: Medicine Hat, Alberta
-      teams: 16
-      prizeMoney: 40000
-      entryFee: 500
-      format: Round Robin
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
       championship: 0
       qualifier: 0
-      tour: 1
+      tour: 0
       complete: 0
       ko3: 0
       ko1: 0
       clubNight: 0
-      BG: 3
-      crowdDensity: 8
+      BG: 0
+      crowdDensity: 0
       trophyWon: 0
-      image: {fileID: 21300000, guid: f8db048751b754f4cb5ba6f317000690, type: 3}
-      introDialogue: {fileID: 11400000, guid: 67c3fb17ccb9360449c7053844834a12, type: 2}
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
       topSeedsDialogue: {fileID: 0}
       bottomSeedsDialogue: {fileID: 0}
       qfDialogue: {fileID: 0}
@@ -60060,8 +60060,8 @@ MonoBehaviour:
       thirdDialogue: {fileID: 0}
       notInPlayoffsDialogue: {fileID: 0}
       loseDialogue: {fileID: 0}
-  - title: Week 11 - Big Ben's Big Cash $piel
-    clubNight: 0
+  - title: Week 11 - The Spring Ring
+    clubNight: 1
     left:
       name: 
       id: 0
@@ -60478,7 +60478,7 @@ MonoBehaviour:
       BG: 0
       crowdDensity: 0
       trophyWon: 0
-      image: {fileID: 0}
+      image: {fileID: 21300000, guid: d215c2b29e20f48cbb5599e375bf4a76, type: 3}
       introDialogue: {fileID: 0}
       topSeedsDialogue: {fileID: 0}
       bottomSeedsDialogue: {fileID: 0}
@@ -60508,7 +60508,7 @@ MonoBehaviour:
       BG: 0
       crowdDensity: 0
       trophyWon: 0
-      image: {fileID: 0}
+      image: {fileID: 21300000, guid: 71f51a081b57e44c898416c9d34a9417, type: 3}
       introDialogue: {fileID: 0}
       topSeedsDialogue: {fileID: 0}
       bottomSeedsDialogue: {fileID: 0}
@@ -60754,7 +60754,7 @@ MonoBehaviour:
       BG: 0
       crowdDensity: 0
       trophyWon: 0
-      image: {fileID: 0}
+      image: {fileID: 21300000, guid: f546c35b2a1984f77a00a2ebd9f2d915, type: 3}
       introDialogue: {fileID: 0}
       topSeedsDialogue: {fileID: 0}
       bottomSeedsDialogue: {fileID: 0}
@@ -60855,7 +60855,7 @@ MonoBehaviour:
     thirdDialogue: {fileID: 0}
     notInPlayoffsDialogue: {fileID: 0}
     loseDialogue: {fileID: 0}
-  - name: Sunday Funday
+  - name: Sunday Brunch Battle
     id: 52
     location: 
     teams: 4

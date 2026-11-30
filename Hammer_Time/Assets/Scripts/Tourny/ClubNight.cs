@@ -7,8 +7,9 @@ using UnityEngine;
 /// Ties on wins go to point difference, then points scored; teams still level share the pot.
 ///
 /// One is on offer every week at the player's own club. The "locals" list on the career's event selector
-/// (Arena_Selector) supplies the look and the fee, taking turns. An entry there only needs a name,
-/// location, entry fee, background, crowd and picture: the rest is set here. A prize of 0 means the pot is the four entry fees.
+/// (Arena_Selector) supplies the name, look and fee, taking turns. An entry there only needs a name,
+/// entry fee, background, crowd and picture: the location is the player's hometown and the rest is set here.
+/// A blank format reads "Club Night". A prize of 0 means the pot is the four entry fees.
 /// </summary>
 public static class ClubNight
 {
@@ -22,7 +23,7 @@ public static class ClubNight
         if (t == null) return;
         t.clubNight = true;
         t.teams = Teams;
-        t.format = Format;
+        if (string.IsNullOrWhiteSpace(t.format)) t.format = Format;
         if (t.prizeMoney <= 0) t.prizeMoney = Teams * Mathf.Max(0, t.entryFee);
         t.championship = t.qualifier = t.tour = t.ko1 = t.ko3 = false;
     }
@@ -69,11 +70,10 @@ public static class ClubNight
         return leftEmpty ? 0 : rightEmpty ? 2 : middleEmpty ? 1 : 2;
     }
 
-    /// <summary>Names the event after the player's club. Careers without one keep the event's own name.</summary>
+    /// <summary>Puts the event in the player's hometown, keeping its name. Careers without one keep the event's own location.</summary>
     public static void At(Tourny t, string club)
     {
         if (t == null || string.IsNullOrWhiteSpace(club)) return;
-        t.name = club + " Club Night";
         t.location = club;
     }
 

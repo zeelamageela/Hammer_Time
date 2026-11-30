@@ -190,14 +190,14 @@ public class TournySettings : MonoBehaviour
             endSlider.value = 4;
         }
 
-        // a knockout and a club night have a set number of games
-        bool clubNight = cm != null && cm.currentTourny != null && cm.currentTourny.clubNight;
-        bool fixedGames = gsp.KO1 || clubNight;
+        // a knockout and a four-team event (club nights, club championships) have a set number of games
+        bool fourTeams = cm != null && cm.currentTourny != null && cm.currentTourny.teams == ClubNight.Teams;
+        bool fixedGames = gsp.KO1 || fourTeams;
         gameText.gameObject.SetActive(!fixedGames);
         gameSlider.gameObject.SetActive(!fixedGames);
         gameSlider.transform.parent.gameObject.SetActive(!fixedGames && !gsp.cashGame);
 
-        if (clubNight)
+        if (fourTeams)
         {
             games = ClubNight.Draws;
             gameSlider.minValue = ClubNight.Draws - 1;

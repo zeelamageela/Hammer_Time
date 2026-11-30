@@ -114,6 +114,9 @@ public class GameSettingsPersist : MonoBehaviour
         }
         else
         {
+            // Switched off at once: Destroy waits until the end of the frame, and until then another object's
+            // Start could find this blank copy and use it instead of the real one.
+            gameObject.SetActive(false);
             Destroy(gameObject);
             return;
         }
@@ -583,6 +586,10 @@ public class GameSettingsPersist : MonoBehaviour
         GameLog.Info($"[GSP.TournySetup] Assigning teams — teams.Length={teams?.Length ?? 0}");
         for (int dbg = 0; dbg < (teams?.Length ?? 0); dbg++)
             GameLog.Info($"[GSP.TournySetup]   teams[{dbg}] = {teams[dbg]?.name ?? "NULL"} (player={teams[dbg]?.player}, nextOpp={teams[dbg]?.nextOpp})");
+
+        // never carry the last game's teams into this one
+        redTeam = null;
+        yellowTeam = null;
 
         if (Random.Range(0f, 1f) < 0.5f)
         {

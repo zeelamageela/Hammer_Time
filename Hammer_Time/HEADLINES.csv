@@ -1,0 +1,64 @@
+type,key,text,longest_length
+headline,Champion,{team} are {title} champions!,39
+headline,Champion,{title} gold goes to {team},37
+headline,Champion,{team} lift the {title} trophy,40
+headline,Champion,{team}: {title} champs!,33
+headline,You qualify,{you} make the {title}!,34
+headline,You qualify,{you} are {title} bound,34
+headline,You qualify,Pack the bags: {you} are in,34
+headline,You qualify,{title} ticket for {you},35
+headline,You miss out,{you} miss the {title},33
+headline,You miss out,No {title} berth for {you},37
+headline,You miss out,{you} will watch the {title},39
+headline,You miss out,"So close, {you}",22
+headline,Wins again,{team} can't stop winning,31
+headline,Wins again,Make it {count} for {team},30
+headline,Wins again,{team} do it again,24
+headline,Wins again,Is anyone going to stop {team}?,37
+headline,Upset,Nobody saw {team} coming,30
+headline,Upset,{team} stun {town},30
+headline,Upset,Shock in {town}: {team} win,39
+headline,Upset,{team} crash the party,28
+headline,New money leader,{team} take over top spot,31
+headline,New money leader,{team} are the new number one,35
+headline,New money leader,There's a new leader: {team},34
+headline,New money leader,{team} jump to the top,28
+headline,Big climb,{team} are on the move,28
+headline,Big climb,{team} surge up the list,30
+headline,Big climb,Watch out for {team},26
+headline,Big climb,{team} climb {count} places,31
+headline,Deadline,Last chance to make the {title},35
+headline,Deadline,One week left in the {title} race,37
+headline,Deadline,{title} spots close next week,33
+headline,Nothing special,{team} take the {event},34
+headline,Nothing special,{team} win it in {town},35
+headline,Nothing special,A good week for {team},28
+headline,Nothing special,{event} title to {team},34
+short name,0,Fall Rookie,11
+short name,1,Jim Jumbo,9
+short name,2,LA Open,7
+short name,3,Tallinn,7
+short name,4,Big Ben's,9
+short name,5,Match Town,10
+short name,6,Pizza Cup,9
+short name,7,T. Rox,6
+short name,8,Federal Bank,12
+short name,9,Spring Ring,11
+short name,10,Easter Spiel,12
+short name,11,Festival Cup,12
+short name,20,Hokkaido,8
+short name,21,Swiss Cup,9
+short name,22,Prague,6
+short name,23,Hat Classic,11
+short name,24,US Open,7
+short name,25,Masters,7
+short name,50,Qualifier 1,11
+short name,51,Qualifier 2,11
+short name,52,Qualifier 3,11
+short name,53,Last Chance,11
+short name,100,Tour,4
+short name,101,Players',8
+short name,102,Club,4
+short name,103,Late Season,11
+short name,104,National,8
+short name,105,World,5

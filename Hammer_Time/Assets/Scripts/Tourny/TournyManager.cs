@@ -428,7 +428,24 @@ public class TournyManager : MonoBehaviour
 			GameLog.Info($"[TournyManager.SetupStandings] NEW tourny — teams.Length={teams.Length}, row.Length={row.Length}, standDisplay.Length={standDisplay.Length}");
 			if (teams.Length != row.Length)
 				Debug.LogWarning($"[TournyManager.SetupStandings] MISMATCH: teams({teams.Length}) != row({row.Length}) — extra rows will be hidden");
-			cm.teamRecords = new Vector4[teams.Length];
+			// A knockout comes through here again after every game (it has no draw count). Its teams' histories are
+			// set aside only the first time; after that their records are the event so far.
+			bool started = Standings.HistoryHeld(teams, cm.teamRecords);
+			if (!started)
+				cm.teamRecords = new Vector4[teams.Length];
+			else if (gsp.playoffTeams != null)
+			{
+				// after a reload the bracket holds its own copies: use those, so results land on one set of teams
+				for (int i = 0; i < teams.Length; i++)
+				{
+					foreach (var inBracket in gsp.playoffTeams)
+					{
+						if (inBracket == null || inBracket.id != teams[i].id || inBracket.name != teams[i].name) continue;
+						teams[i] = inBracket;
+						break;
+					}
+				}
+			}
 			
 			// Ensure gsp.games is valid before handing it to DrawSelector.
 			// If LoadTournySettings wasn't reached (e.g. cm null crash), games stays 0 and
@@ -460,7 +477,7 @@ public class TournyManager : MonoBehaviour
 			drawFormat = dfList.currentFormat;
 			GameLog.Info($"[TournyManager.SetupStandings] drawFormat.Length={drawFormat?.Length ?? 0}");
 
-			for (int i = 0; i < teams.Length; i++)
+			for (int i = 0; !started && i < teams.Length; i++)
 			{
 				cm.teamRecords[i].x = teams[i].wins;
 				cm.teamRecords[i].y = teams[i].loss;
@@ -974,6 +991,8 @@ public class TournyManager : MonoBehaviour
 			else if (cm.currentTourny != null && cm.currentTourny.qualifier)
 			{
 				vsTitle.text = "Results";
+				foreach (var team in teams)   // the top four's money, for the standings (set: this screen can be loaded again)
+					if (team.rank >= 1 && team.rank <= 4) team.earnings = gsp.prize * 0.25f;
 				if (teams[playerTeam].rank <= 4)
 				{
 					heading.text = "Qualified!";

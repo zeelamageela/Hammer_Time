@@ -42,6 +42,7 @@ public class CareerSaveData
         // Qualifications
         public bool provQual;
         public bool tourQual;
+        public ChampionshipBook championships;
         
         // Teams
         public List<TeamData> teams;
