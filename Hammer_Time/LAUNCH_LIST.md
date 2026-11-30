@@ -1,10 +1,10 @@
 # Hammer Time: launch list
 
-Last updated Nov 29 2026. Tick things off here; detail lives in `SESSION_HANDOFF.md`, `AUDIT.md` and the design docs.
+Last updated Nov 30 2026. Tick things off here; detail lives in `SESSION_HANDOFF.md`, `AUDIT.md` and the design docs.
 
 ## 0. Blockers to decide or fix first
 
-- [ ] **Ice features only exist in development builds.** Venue Ice, Adjustable Line (the ICE button) and AI Reads Ice sit behind tester checkboxes. A release build has none of them. Decide which ship, and move those into the game proper.
+- [ ] **Ice features only exist in development builds.** Decided Nov 30: Venue Ice ships. Venue Ice, Adjustable Line (the ICE button) and AI Reads Ice sit behind tester checkboxes. A release build has none of them. Decide which ship, and move those into the game proper.
 - [ ] **Win-loss records and standings are trustworthy** (section 1).
 
 ## 1. Career truth: records, standings, fields
@@ -29,11 +29,11 @@ Last updated Nov 29 2026. Tick things off here; detail lives in `SESSION_HANDOFF
 - [ ] **Entry requirements** (under discussion): some events open only to teams above an earnings or rank mark; the same rule picks the opponents.
 - [ ] Team strength grows sensibly across a season and matches event level.
 - [ ] **ACCURATE STANDINGS (user priority).** Built Nov 29 (`LeagueWeek.cs`), play test: after each week every other team enters at most one event, results and money are saved, no fees. Still to do: how AI teams earn tour places; how teams improve over the season.
-- [ ] **Weekly roundup** (built Nov 29, check it; restyle the `RoundupCard` object in Arena_Selector): shown on the first visit to the hub each week; winners, money-list movers, up to two headlines from `Assets/Resources/Headlines.csv`; a Roundup button on the standings screen reopens past weeks. The final week's results have no card before the season ends.
+- [ ] **Weekly roundup** (built Nov 29, check it; restyle the `RoundupCard` object in Arena_Selector): shown on the first visit to the hub each week; one headline (title case, the player's name coloured) and the tournament winners (Nov 30; the user resized and renamed it Ring Round-Up), from `Assets/Resources/Headlines.csv`; a Roundup button on the standings screen reopens past weeks. The final week's results have no card before the season ends.
 
 ## 2. Features to build
 
-- [ ] **Club nights** (built, uncommitted): play test, add the user's list, decide on the three existing ones. Remove the unused cash-game code and `Tourny_Home_2` afterwards.
+- [ ] **Club nights** (built): play test, add the user's list, decide on the three existing ones. Remove the unused cash-game code and `Tourny_Home_2` afterwards.
 - [ ] **A club night every week** at your club (built Nov 27, play test): you and 3 clubmates, from week 2. When a week has three other events, the third is held over.
 - [x] No club night in championship weeks, unless none of the championships is affordable (decided Nov 27).
 - [ ] **Club path** (decided Nov 27): at career start pick a club (or type a hometown) and a nationality. Club wins qualify you for the Club Championship mid-season, then Nationals, then the World Championship.
@@ -61,21 +61,28 @@ Last updated Nov 29 2026. Tick things off here; detail lives in `SESSION_HANDOFF
     - [ ] Early money: a new career starts with $1,000 and $300 weekly costs; one automated career was broke after four weeks.
     - [ ] Calendar questions (audit, Nov 28): Qualifier 2 is in Russia; LA Open fee $1,000; Tallinn purse $50,000; Big Ben's has no dialogue.
     - [ ] Endings 0 and 2 say the team ran out of money when it did not; ending 12 says World Champion for a Players' win.
-    - [ ] **Championship rules** (built Nov 29, play test; `Championships.cs`). Club: best share of club night games weeks 2-8, at least 2 nights. Late Season: same for weeks 11-14, not in Nationals. National: 8 club champions + next 4 on money. World: national champion + best of each other country. Tour: top 6 points with a qualifier. Players': top 8 money. Missed ones are played out and shown on a card that passes the week.
-    - [ ] Show the player their club night record and the qualifying places.
+    - [ ] **Championship rules** (built Nov 29, play test; `Championships.cs`). Club: best three club nights of weeks 2-8 at 2 points a win, ties on point difference. Late Season: the same for weeks 11-17, played in week 18, not for World teams (Nov 30). National: 8 club champions + next 4 on money. World: national champion + best of each other country. Tour: top 6 points with a qualifier. Players': top 8 money. Missed ones are played out and shown on a card that passes the week.
+    - [ ] Club night record and qualifying places: shown on the club night screen (Nov 29); decide whether the hub needs them too.
     - [ ] Season endings do not mention the National or World titles (needs dialogue).
     - [ ] Main menu trophy cabinet: all 24 cups added and matched to the events (Nov 29); check Row3 fits on a phone.
     - [ ] Check the new championship purses (defaults: 5,000 / 3,000 / 60,000 / 200,000) and set a World location.
     - [ ] Remove the old schedule code: the game is unlaunched, so old careers need no support.
     - [ ] **Trophies** (audited Nov 28): the 24 events have their own cups, matching the cabinet (Nov 29). Play test that winning each lights the right one. Cups lit during earlier testing may be wrong.
-- [ ] **Practice session** before an event: optional, about four rocks, ICE button after each.
+- [ ] **Practice stones** (user, Nov 30): at the start of a tournament ask "Do you want to throw some practice stones?", up to four. Show the last read of the ice, plus general tuning guidance with the right training. The read defaults to last time (replaces use-notes/start-fresh). Computer teams learn from four too. Coach prompts if the read stays well off. Ice board of measured throws.
 - [ ] **Daily puzzle:** set situations, one shot first, aim line with hit arrows by default, per-puzzle requirements, solvability check, attempts and streak.
 - [ ] **Career intro:** alternate takes the injured skip's two rocks in last year's final; a miss still moves on; skippable. Remove the old tutorial. Teach guards and sweeping with tips in the first event.
 - [ ] **Main menu:** Career, Daily Puzzle, Options.
 - [ ] **Skins games** on the calendar: hammer needs two, the other team steals, otherwise carry over.
 - [ ] **Game Center awards:** pick them, create them in App Store Connect, add the code.
 - [ ] **Menu notification dots** (user, Nov 29): a small blue circle on the top right of a menu button when there is something to do (new sponsors, new teammates, affordable training and the like).
-- [ ] **Club night screen** (user, Nov 29): point difference beside each team; use the empty space below for standings.
+- [ ] **Club night screen** (built Nov 29, check it; restyle the `ClubRace` object in Tourny_Home_1): +/- in place of the next opponent, and the club championship race under tonight's standings, drawn with the same rows (Nov 30).
+- [ ] **No skipped weeks** (built Nov 30, play test): Tallinn moved beside the Club Championship (week 9); Late Season Championship moved to week 18; club nights in weeks 15-18 for anyone without a championship that week. Sit-out cards removed.
+- [ ] **Match saving fixes** (Nov 30, check by hand): single knockout games now save between ends; a tie no longer lengthens later games; clubmates in a championship skip your club night.
+    - [ ] Extra end shown as a tie after being won (user, Swiss Cup): safeguard added, cause not found. Look for `[Ends]` warnings in the log.
+- [ ] **End of draws** (built Nov 30): pools show +/-, the lower panel shows your place and Playoffs or Eliminated.
+- [ ] **S key** (built Nov 30, editor and development builds): sims the rest of an event from its screen.
+- [ ] **Coach pop-up** (user, Nov 30): after the round-up, every once in a while, the coach tells the player what is going on.
+- [ ] **Club race scoring** (built Nov 30): best three nights; count more if players keep missing (`Championships.NightsCounted`). Nothing on screen explains it: coach pop-up.
 
 ## 3. Ice
 

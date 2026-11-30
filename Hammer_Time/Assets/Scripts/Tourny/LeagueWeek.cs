@@ -57,7 +57,8 @@ public static class LeagueWeek
         if (events == null || s.book.Played(week)) return;
 
         var mine = s.book.results.Where(r => r.week == week && r.teams.Contains(s.playerId)).ToList();
-        var busy = new HashSet<int>(mine.SelectMany(r => r.teams)) { s.playerId };
+        // nobody plays twice: the player's event, and any championship already played this week
+        var busy = new HashSet<int>(s.book.results.Where(r => r.week == week).SelectMany(r => r.teams)) { s.playerId };
 
         var open = events.Slots
             .Where(t => SeasonCalendar.Scheduled(t) && !t.championship && !mine.Any(r => !r.clubNight && r.eventId == t.id))
@@ -134,17 +135,23 @@ public static class LeagueWeek
             if (group.Count < 2) continue;
             var wins = group.ToDictionary(t => t, t => 0);
             var losses = group.ToDictionary(t => t, t => 0);
+            var difference = group.ToDictionary(t => t, t => 0);
             for (int a = 0; a < group.Count; a++)
                 for (int b = a + 1; b < group.Count; b++)
                 {
                     Team winner = Championships.Game(s, group[a], group[b], random);
                     wins[winner]++;
-                    losses[winner == group[a] ? group[b] : group[a]]++;
+                    Team loser = winner == group[a] ? group[b] : group[a];
+                    losses[loser]++;
+                    int margin = 1 + (int)(random() * random() * 6f);     // mostly close games
+                    difference[winner] += margin;
+                    difference[loser] -= margin;
                 }
-            var order = group.OrderByDescending(t => wins[t]).ThenByDescending(t => s.rating(t)).ToList();
+            var order = group.OrderByDescending(t => wins[t]).ThenByDescending(t => difference[t])
+                             .ThenByDescending(t => s.rating(t)).ToList();
             float pot = clubNight != null ? clubNight.prizeMoney : 0f;
             order[0].seasonEarnings += pot;
-            foreach (var t in group) s.book.RecordNight(week, t.id, wins[t], losses[t]);
+            foreach (var t in group) s.book.RecordNight(week, t.id, wins[t], losses[t], difference[t]);
             if (clubNight != null) s.book.AddResult(week, clubNight, order, pot);
         }
     }

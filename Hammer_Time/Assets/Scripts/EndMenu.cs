@@ -52,6 +52,7 @@ public class EndMenu : MonoBehaviour
         {
             gsp.loadGame = false;
             ends = gsp.ends;
+            Debug.Log($"[Ends] between ends: {gsp.endCurrent} played of {ends} (event length {gsp.eventEnds})");
             
             // ? CRITICAL FIX: DON'T recreate score array if it already exists!
             // GameManager already saved the scores - just validate it exists
@@ -841,21 +842,9 @@ public class EndMenu : MonoBehaviour
 
         if (gsp.tourny)
         {
-            // CRITICAL FIX: Only call LoadFromEndMenu for PLAYOFFS
-            // Regular tournaments handle wins/losses in TournyManager.ProcessPlayerMatchResult()
-            // The page playoff records the result itself (PlayoffManager), so adding it here as well counted it twice.
-            if (gsp.playoffRound > 0 && gsp.KO1)
-            {
-                // Single knockout playoffs: update team records in GSP
-                gsp.LoadFromEndMenu();
-                GameLog.Info("[EndMenu] Playoff game - updated team records via LoadFromEndMenu");
-            }
-            else
-            {
-                // Regular tournament: Don't update here - TournyManager will handle it
-                GameLog.Info("[EndMenu] Regular tournament - TournyManager will process player match result");
-            }
-            
+            // Results are recorded by whoever runs the event (TournyManager or a playoff manager), so not here:
+            // adding them here as well counted them twice.
+
             // CRITICAL FIX: Don't simulate other games here!
             // For regular tournaments, TournyManager.SimRestDraw() handles ALL AI game simulation
             // For playoffs, there are no "other games" to simulate (single-elimination bracket)

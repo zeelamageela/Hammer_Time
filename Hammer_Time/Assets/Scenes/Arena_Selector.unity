@@ -2321,8 +2321,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 10.6, y: 7}
+  m_SizeDelta: {x: -21.1, y: -14.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &60598328
 MonoBehaviour:
@@ -2337,7 +2337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.14117648, g: 0.15686275, b: 0.16862746, a: 1}
+  m_Color: {r: 0.9254902, g: 0.9098039, b: 0.8627451, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2345,17 +2345,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 1974cb7998d7228409aae5fce58a391b, type: 3}
+    m_Font: {fileID: 12800000, guid: bb00f233eb12f43b48f1fb2bd33ce771, type: 3}
     m_FontSize: 54
     m_FontStyle: 0
-    m_BestFit: 0
+    m_BestFit: 1
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 300
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: '>'
 --- !u!222 &60598329
@@ -6627,7 +6627,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 42
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -9468,8 +9468,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.03, y: 0.92}
   m_AnchorMax: {x: 0.97, y: 0.99}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -48.1}
+  m_SizeDelta: {x: 0, y: 96.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &224971550
 GameObject:
@@ -10515,10 +10515,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 546306850}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 466.0149, y: -297.44785}
+  m_SizeDelta: {x: 932.0298, y: 47.142178}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &265355347
 MonoBehaviour:
@@ -10546,7 +10546,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 54
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -18745,10 +18745,10 @@ RectTransform:
   - {fileID: 1537721429}
   m_Father: {fileID: 2068072259}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.05, y: 0.025}
-  m_AnchorMax: {x: 0.2, y: 0.095}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -388.5, y: -341}
+  m_SizeDelta: {x: 155, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &495034756
 MonoBehaviour:
@@ -18814,8 +18814,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 8f7afaf15f0904657b354889085435c2, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -21149,8 +21149,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -0.000030517578}
+  m_SizeDelta: {x: 0, y: 321.01895}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &546306851
 MonoBehaviour:
@@ -25396,8 +25396,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 8.200012, y: 7}
+  m_SizeDelta: {x: -16.4, y: -14.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &629602437
 MonoBehaviour:
@@ -25412,7 +25412,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.14117648, g: 0.15686275, b: 0.16862746, a: 1}
+  m_Color: {r: 0.9254902, g: 0.9098039, b: 0.8627451, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -25420,17 +25420,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 1974cb7998d7228409aae5fce58a391b, type: 3}
+    m_Font: {fileID: 12800000, guid: bb00f233eb12f43b48f1fb2bd33ce771, type: 3}
     m_FontSize: 54
     m_FontStyle: 0
-    m_BestFit: 0
+    m_BestFit: 1
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 300
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: CONTINUE
 --- !u!222 &629602438
@@ -26742,10 +26742,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 546306850}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 466.0149, y: -26.938387}
+  m_SizeDelta: {x: 932.0298, y: 53.876774}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &668709893
 MonoBehaviour:
@@ -26768,19 +26768,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 1974cb7998d7228409aae5fce58a391b, type: 3}
+    m_Font: {fileID: 12800000, guid: 496279b5219ee5446ad1927dca11497f, type: 3}
     m_FontSize: 54
-    m_FontStyle: 0
+    m_FontStyle: 3
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: AUTOBOT MAKE THE CLUB!
+  m_Text: Autobot Makes the Club!
 --- !u!222 &668709894
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -38090,10 +38090,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 546306850}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 466.0149, y: -126.87677}
+  m_SizeDelta: {x: 932.0298, y: 130}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &927375066
 MonoBehaviour:
@@ -38141,7 +38141,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 54
     m_Alignment: 6
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -38998,7 +38998,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.03, y: 0.875}
   m_AnchorMax: {x: 0.97, y: 0.92}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -73}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &946186108
@@ -42046,10 +42046,10 @@ RectTransform:
   - {fileID: 629602436}
   m_Father: {fileID: 2068072259}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.24, y: 0.025}
-  m_AnchorMax: {x: 0.76, y: 0.095}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -341}
+  m_SizeDelta: {x: 538, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1025251035
 MonoBehaviour:
@@ -42115,8 +42115,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 8f7afaf15f0904657b354889085435c2, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -45676,8 +45676,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.05, y: 0.12}
   m_AnchorMax: {x: 0.95, y: 0.865}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -13.6}
+  m_SizeDelta: {x: 0, y: -211}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1097163147
 MonoBehaviour:
@@ -46302,7 +46302,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -52337,10 +52337,10 @@ RectTransform:
   - {fileID: 60598327}
   m_Father: {fileID: 2068072259}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.8, y: 0.025}
-  m_AnchorMax: {x: 0.95, y: 0.095}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 388.5, y: -341}
+  m_SizeDelta: {x: 155, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1292992062
 MonoBehaviour:
@@ -52406,8 +52406,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 8f7afaf15f0904657b354889085435c2, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -55349,10 +55349,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 546306850}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 466.0149, y: -232.87677}
+  m_SizeDelta: {x: 932.0298, y: 66}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1378252206
 MonoBehaviour:
@@ -61218,7 +61218,7 @@ MonoBehaviour:
       thirdDialogue: {fileID: 0}
       notInPlayoffsDialogue: {fileID: 0}
       loseDialogue: {fileID: 0}
-  - title: Week 8 - The Tallinn International Challenger
+  - title: Week 8 - Club night only
     clubNight: 1
     left:
       name: 
@@ -61251,25 +61251,25 @@ MonoBehaviour:
       notInPlayoffsDialogue: {fileID: 0}
       loseDialogue: {fileID: 0}
     middle:
-      name: The Tallinn International Challenger
-      id: 3
-      location: Tallinn, Estonia
-      teams: 16
-      prizeMoney: 50000
-      entryFee: 250
-      format: Single KO
+      name: 
+      id: 0
+      location: 
+      teams: 0
+      prizeMoney: 0
+      entryFee: 0
+      format: 
       championship: 0
       qualifier: 0
       tour: 0
       complete: 0
       ko3: 0
-      ko1: 1
+      ko1: 0
       clubNight: 0
-      BG: 1
-      crowdDensity: 2
+      BG: 0
+      crowdDensity: 0
       trophyWon: 0
-      image: {fileID: 21300000, guid: d4a80d2e2f9a440ffbdd2ec569681d52, type: 3}
-      introDialogue: {fileID: 11400000, guid: fd48d5dccb957411daa665d5c633d308, type: 2}
+      image: {fileID: 0}
+      introDialogue: {fileID: 0}
       topSeedsDialogue: {fileID: 0}
       bottomSeedsDialogue: {fileID: 0}
       qfDialogue: {fileID: 0}
@@ -61373,25 +61373,25 @@ MonoBehaviour:
       notInPlayoffsDialogue: {fileID: 0}
       loseDialogue: {fileID: 0}
     right:
-      name: 
-      id: 0
-      location: 
-      teams: 0
-      prizeMoney: 0
-      entryFee: 0
-      format: 
+      name: The Tallinn International Challenger
+      id: 3
+      location: Tallinn, Estonia
+      teams: 16
+      prizeMoney: 50000
+      entryFee: 250
+      format: Single KO
       championship: 0
       qualifier: 0
       tour: 0
       complete: 0
       ko3: 0
-      ko1: 0
+      ko1: 1
       clubNight: 0
-      BG: 0
-      crowdDensity: 0
+      BG: 1
+      crowdDensity: 2
       trophyWon: 0
-      image: {fileID: 0}
-      introDialogue: {fileID: 0}
+      image: {fileID: 21300000, guid: d4a80d2e2f9a440ffbdd2ec569681d52, type: 3}
+      introDialogue: {fileID: 11400000, guid: fd48d5dccb957411daa665d5c633d308, type: 2}
       topSeedsDialogue: {fileID: 0}
       bottomSeedsDialogue: {fileID: 0}
       qfDialogue: {fileID: 0}
@@ -61863,7 +61863,7 @@ MonoBehaviour:
       notInPlayoffsDialogue: {fileID: 0}
       loseDialogue: {fileID: 0}
   - title: Week 15 - The National Championship
-    clubNight: 0
+    clubNight: 1
     left:
       name: 
       id: 0
@@ -61925,14 +61925,14 @@ MonoBehaviour:
       notInPlayoffsDialogue: {fileID: 0}
       loseDialogue: {fileID: 0}
     right:
-      name: Late Season Club Championship
-      id: 103
+      name: 
+      id: 0
       location: 
-      teams: 4
+      teams: 0
       prizeMoney: 0
       entryFee: 0
       format: 
-      championship: 1
+      championship: 0
       qualifier: 0
       tour: 0
       complete: 0
@@ -61942,7 +61942,7 @@ MonoBehaviour:
       BG: 0
       crowdDensity: 0
       trophyWon: 0
-      image: {fileID: 21300000, guid: 71f51a081b57e44c898416c9d34a9417, type: 3}
+      image: {fileID: 0}
       introDialogue: {fileID: 0}
       topSeedsDialogue: {fileID: 0}
       bottomSeedsDialogue: {fileID: 0}
@@ -61955,7 +61955,7 @@ MonoBehaviour:
       notInPlayoffsDialogue: {fileID: 0}
       loseDialogue: {fileID: 0}
   - title: Week 16 - The Tour Championship
-    clubNight: 0
+    clubNight: 1
     left:
       name: 
       id: 0
@@ -62047,7 +62047,7 @@ MonoBehaviour:
       notInPlayoffsDialogue: {fileID: 0}
       loseDialogue: {fileID: 0}
   - title: Week 17 - The Players' Championship
-    clubNight: 0
+    clubNight: 1
     left:
       name: 
       id: 0
@@ -62139,7 +62139,7 @@ MonoBehaviour:
       notInPlayoffsDialogue: {fileID: 0}
       loseDialogue: {fileID: 0}
   - title: Week 18 - The World Championship
-    clubNight: 0
+    clubNight: 1
     left:
       name: 
       id: 0
@@ -62201,14 +62201,14 @@ MonoBehaviour:
       notInPlayoffsDialogue: {fileID: 0}
       loseDialogue: {fileID: 0}
     right:
-      name: 
-      id: 0
+      name: Late Season Club Championship
+      id: 103
       location: 
-      teams: 0
+      teams: 4
       prizeMoney: 0
       entryFee: 0
       format: 
-      championship: 0
+      championship: 1
       qualifier: 0
       tour: 0
       complete: 0
@@ -62218,7 +62218,7 @@ MonoBehaviour:
       BG: 0
       crowdDensity: 0
       trophyWon: 0
-      image: {fileID: 0}
+      image: {fileID: 21300000, guid: 71f51a081b57e44c898416c9d34a9417, type: 3}
       introDialogue: {fileID: 0}
       topSeedsDialogue: {fileID: 0}
       bottomSeedsDialogue: {fileID: 0}
@@ -65106,8 +65106,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 10.6, y: 7}
+  m_SizeDelta: {x: -21.1, y: -14.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1537721430
 MonoBehaviour:
@@ -65122,7 +65122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.14117648, g: 0.15686275, b: 0.16862746, a: 1}
+  m_Color: {r: 0.9254902, g: 0.9098039, b: 0.8627451, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -65130,17 +65130,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 1974cb7998d7228409aae5fce58a391b, type: 3}
+    m_Font: {fileID: 12800000, guid: bb00f233eb12f43b48f1fb2bd33ce771, type: 3}
     m_FontSize: 54
     m_FontStyle: 0
-    m_BestFit: 0
+    m_BestFit: 1
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 300
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: <
 --- !u!222 &1537721431
@@ -72664,19 +72664,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 1974cb7998d7228409aae5fce58a391b, type: 3}
+    m_Font: {fileID: 12800000, guid: bb00f233eb12f43b48f1fb2bd33ce771, type: 3}
     m_FontSize: 58
     m_FontStyle: 0
-    m_BestFit: 0
+    m_BestFit: 1
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 300
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: AROUND THE CURLING WORLD
+  m_Text: Ring Round-Up
 --- !u!222 &1734277665
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -73591,8 +73591,6 @@ MonoBehaviour:
   resultLine: {fileID: 265355347}
   weekWords: Week {0}
   winnersHeading: WINNERS
-  moversHeading: MOVERS ON THE MONEY LIST
-  leadersHeading: MONEY LEADERS
   playerColour: {r: 0.8392157, g: 0.7921569, b: 0.47843137, a: 1}
 --- !u!114 &1774824109
 MonoBehaviour:
@@ -87021,8 +87019,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.04, y: 0.05}
   m_AnchorMax: {x: 0.96, y: 0.95}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 550}
+  m_SizeDelta: {x: 0, y: -1300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2068072260
 MonoBehaviour:
@@ -87036,7 +87034,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.3764706, g: 0.4, b: 0.76862746, a: 1}
+  m_EffectColor: {r: 0.8392157, g: 0.7921569, b: 0.47843137, a: 1}
   m_EffectDistance: {x: 6, y: -6}
   m_UseGraphicAlpha: 1
 --- !u!114 &2068072261

@@ -20,7 +20,7 @@ public class LeagueWeekTests
             book = new ChampionshipBook(),
             playerId = 0,
             clubWeek = 9,
-            lateWeek = 15,
+            lateWeek = 18,
             rating = t => entries[t.id].strength,
         };
     }
@@ -79,6 +79,26 @@ public class LeagueWeekTests
         Assert.AreEqual(1, s.book.results.Count(r => r.eventId == 1 && !r.clubNight));
         var elsewhere = s.book.results.Skip(1).SelectMany(r => r.teams);
         CollectionAssert.IsEmpty(elsewhere.Intersect(mine.Select(t => t.id)));
+    }
+
+    [Test]
+    public void TeamsInAChampionshipPlayNothingElseThatWeek()
+    {
+        var s = NewSeason(6);
+        var championship = new Tourny { name = "Champs", id = 100, teams = 6, championship = true };
+        s.book.AddResult(16, championship, s.league.Skip(1).Take(6).ToList(), 100);
+        LeagueWeek.Run(s, 16, Week(), Night(), Random(6));
+        CollectionAssert.AllItemsAreUnique(s.book.results.SelectMany(r => r.teams));
+    }
+
+    [Test]
+    public void ChampionshipTeamsAreAwayThatWeekOnly()
+    {
+        var book = new ChampionshipBook();
+        book.AddResult(17, new Tourny { id = 101, championship = true }, new List<Team> { new Team { id = 4 } }, 1);
+        book.AddResult(17, Make(1, 8), new List<Team> { new Team { id = 9 } }, 1);
+        CollectionAssert.AreEquivalent(new[] { 4 }, book.InChampionship(17));
+        Assert.IsEmpty(book.InChampionship(16));
     }
 
     [Test]

@@ -241,8 +241,7 @@ public class GameManager : MonoBehaviour
         rocksPerTeam = gsp.rocks;
         GameLog.Info($"[GameManager] After load/setup: rocksPerTeam={rocksPerTeam}, gsp.rocks={gsp.rocks}, rockCurrent={rockCurrent}, gsp.ends={gsp.ends}");
         redHammer = gsp.redHammer;
-        endTotal = gsp.ends;
-        GameLog.Info($"[GameManager] endTotal set to {endTotal} from gsp.ends");
+        SetGameLength();
         //rockTotal = 16;
         aiTeamYellow = gsp.aiYellow;
         aiTeamRed = gsp.aiRed;
@@ -1616,6 +1615,7 @@ public class GameManager : MonoBehaviour
         // Wait for player to acknowledge scoring before continuing to next end
         yield return StartCoroutine(WaitForClick());
 
+        Debug.Log($"[Ends] end {endCurrent + 1} of {endTotal} scored (settings say {gsp.ends}), score {redScore}-{yellowScore}");
         if (endCurrent < endTotal)
         {
             gHUD.ScoreboardOff();
@@ -1729,6 +1729,22 @@ public class GameManager : MonoBehaviour
         StartCoroutine(Scoring());
     }
 
+    /// <summary>
+    /// The number of ends in this game. The end about to be played is always part of it: a game that thought otherwise
+    /// finished itself as an unplayed tie, so a setting that falls short is corrected and reported.
+    /// </summary>
+    void SetGameLength()
+    {
+        if (gsp.ends <= gsp.endCurrent)
+        {
+            Debug.LogWarning($"[Ends] playing end {gsp.endCurrent + 1} but the game was set to {gsp.ends} ends " +
+                             $"(event length {gsp.eventEnds}, tournament {gsp.tournyInProgress}): using {gsp.endCurrent + 1}");
+            gsp.ends = gsp.endCurrent + 1;
+        }
+        endTotal = gsp.ends;
+        Debug.Log($"[Ends] starting end {gsp.endCurrent + 1} of {endTotal}, rock {gsp.rockCurrent}, saved game {gsp.loadGame}");
+    }
+
     void SaveGame()
     {
         gsp.AutoSave();
@@ -1739,8 +1755,8 @@ public class GameManager : MonoBehaviour
         GameLog.Info("Loading Game!!!!!!!");
         
         redHammer = gsp.redHammer;
-        endTotal = gsp.ends;
         endCurrent = gsp.endCurrent;
+        SetGameLength();
         rockCurrent = gsp.rockCurrent;
         //rockTotal = myFile.GetInt("Rocks Per Team") * 2;
         aiTeamRed = gsp.aiRed;

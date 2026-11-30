@@ -26,11 +26,11 @@ public class RoundupCard : MonoBehaviour
     [Header("Words")]
     public string weekWords = "Week {0}";
     public string winnersHeading = "WINNERS";
-    public string moversHeading = "MOVERS ON THE MONEY LIST";
-    public string leadersHeading = "MONEY LEADERS";
 
     [Tooltip("The colour of a result line about the player")]
     public Color playerColour = new Color32(214, 202, 122, 255);
+    [Tooltip("The colour of the player's team name inside a headline")]
+    public Color headlineNameColour = new Color32(126, 134, 232, 255);
 
     public Roundup.Card Current { get; private set; }
     public bool IsOpen => gameObject.activeSelf;
@@ -89,24 +89,14 @@ public class RoundupCard : MonoBehaviour
         lines.Clear();
 
         foreach (var headline in Current.headlines)
-            Line(headlineLine, headline.ToUpperInvariant());
+            Line(headlineLine, Roundup.Highlight(Roundup.TitleCase(headline), Current.playerName,
+                                                 ColorUtility.ToHtmlStringRGB(headlineNameColour)));
 
         Line(sectionLine, winnersHeading);
         foreach (var w in Current.winners)
         {
             Line(eventLine, w.title.ToUpperInvariant());
             Line(resultLine, w.winners + (w.prize > 0f ? "   $" + w.prize.ToString("n0") : ""), w.player);
-        }
-
-        if (Current.movers.Count > 0)
-        {
-            Line(sectionLine, Current.first ? leadersHeading : moversHeading);
-            foreach (var m in Current.movers)
-            {
-                string change = Current.first ? "" : m.gained > 0 ? "   up " + m.gained :
-                                m.gained < 0 ? "   down " + -m.gained : "   no change";
-                Line(resultLine, Roundup.Ordinal(m.place) + "  " + m.name + change, m.player);
-            }
         }
 
         scroll.verticalNormalizedPosition = 1f;

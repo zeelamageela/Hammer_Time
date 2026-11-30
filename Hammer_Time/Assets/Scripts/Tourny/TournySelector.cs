@@ -587,17 +587,15 @@ public class TournySelector : MonoBehaviour
         for (int i = 0; i < 3; i++)
         {
             Tourny slot = week.Slots[i];
-            // in none of this week's championships: their cards show who won and pass the week
-            if (!playing && due.Contains(slot)) offered[i] = SitOutCard(slot, season);
             if (offered[i] == null) continue;
             activeTournies[i] = offered[i];
             nothing = false;
         }
 
-        // a week with nothing to enter, or nothing the player can pay for, still needs something to play, so the
-        // season can move on
+        // club night weeks have one unless the player has a championship that week; and a week with nothing to enter,
+        // or nothing the player can pay for, still needs something to play, so the season can move on
         bool broke = !TournyFees.AnyAffordable(activeTournies, emptyTourny, cm.costPerWeek, cm.cash);
-        if ((week.clubNight || nothing || broke) && locals != null && locals.Length > 0)
+        if (((week.clubNight && !playing) || nothing || broke) && locals != null && locals.Length > 0)
         {
             int slot = activeTournies[0] == emptyTourny ? 0
                      : ClubNight.Slot(false, activeTournies[1] == emptyTourny, activeTournies[2] == emptyTourny);
@@ -691,7 +689,7 @@ public class TournySelector : MonoBehaviour
                     ahead.inContention = facts.book.nights.Exists(n => n.team == cm.playerTeamIndex && n.week < season.clubWeek);
                     break;
                 case Championships.LateClub:
-                    ahead.inContention = !InField(Championships.National) && facts.book.nights.Exists(
+                    ahead.inContention = !InField(Championships.World) && facts.book.nights.Exists(
                         n => n.team == cm.playerTeamIndex && n.week > season.clubWeek && n.week < season.lateWeek);
                     break;
                 case Championships.National:
@@ -738,6 +736,10 @@ public class TournySelector : MonoBehaviour
             return calendar.Length + 1;
         }
 
+        // the event screens have no calendar: leave them the championship weeks
+        cm.championshipBook.clubWeek = WeekOf(Championships.Club);
+        cm.championshipBook.lateWeek = WeekOf(Championships.LateClub);
+
         return new Championships.Season
         {
             league = cm.teams,
@@ -745,30 +747,9 @@ public class TournySelector : MonoBehaviour
             book = cm.championshipBook,
             playerId = cm.playerTeamIndex,
             tourQualified = cm.provQual,
-            clubWeek = WeekOf(Championships.Club),
-            lateWeek = WeekOf(Championships.LateClub),
-            rating = t =>
-            {
-                t.UpdateTeamSkillsFromPlayers();
-                return GameSim.Rating(t.weight, t.aim, t.finesse);
-            },
-        };
-    }
-
-    static Tourny SitOutCard(Tourny t, Championships.Season season)
-    {
-        Team winner = season.Find(season.book.Champion(t.id));
-        return new Tourny
-        {
-            name = t.name,
-            id = t.id,
-            location = "Sit this one out",
-            format = winner != null ? "Won by " + winner.name : "",
-            teams = t.teams,
-            prizeMoney = t.prizeMoney,
-            championship = true,
-            image = t.image,
-            sitOut = true,
+            clubWeek = cm.championshipBook.clubWeek,
+            lateWeek = cm.championshipBook.lateWeek,
+            rating = Championships.TeamRating,
         };
     }
 
@@ -1578,12 +1559,6 @@ public class TournySelector : MonoBehaviour
 
     public void SelectTourny(int button)
     {
-        if (activeTournies[button].sitOut)
-        {
-            cm.SitOutWeek();
-            UnityEngine.SceneManagement.SceneManager.LoadScene("Arena_Selector");
-            return;
-        }
         currentTourny = activeTournies[button];
         GameLog.Info("Button is " + button);
         GameSettingsPersist gsp = FindFirstObjectByType<GameSettingsPersist>();

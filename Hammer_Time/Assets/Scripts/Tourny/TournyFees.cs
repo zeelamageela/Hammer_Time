@@ -31,6 +31,6 @@ public static class TournyFees
     /// <summary>True if the career can pay <see cref="Total"/> without going below zero.</summary>
     public static bool CanAfford(Tourny t, float costPerWeek, float cash)
     {
-        return (t != null && t.sitOut) || cash >= Total(t, costPerWeek);
+        return cash >= Total(t, costPerWeek);
     }
 }

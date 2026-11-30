@@ -391,6 +391,7 @@ public class CareerSaveData
         public int playoffRound;
         public int games;  // CRITICAL: Number of games in weight format
         public int ends;   // CRITICAL: Number of ends per game
+        public int eventEnds;   // the length games start at; ends is longer during extra ends
         public int rocks;  // CRITICAL: Number of rocks per team
         public bool KO1;   // CRITICAL: Single-elimination playoff flag
         public bool KO3;   // CRITICAL: Triple-knockout playoff flag

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -21,6 +22,8 @@ public class TournyManager : MonoBehaviour
 	public DrawFormatList dfList;
 	CareerManager cm;
 	public bool cashGame;
+	[Header("Club night")]
+	public ClubNightView clubNightView;
 
 	public GameObject[] standDisplayTest;
 	public GameObject standings;
@@ -180,6 +183,7 @@ public class TournyManager : MonoBehaviour
 
 	IEnumerator SetupStandings()
     {
+        if (clubNightView != null) clubNightView.gameObject.SetActive(false);   // it may be left showing in the scene
         isStandingsReady = false;
         cm = FindFirstObjectByType<CareerManager>();
 		//yield return new WaitUntil(() => teams.Length >= numberOfTeams);
@@ -584,6 +588,13 @@ public class TournyManager : MonoBehaviour
 			displayTeams[i].team.rank = i + 1;
 		}
 
+		// point difference settles ties on a club night (where the next game is shown below) and in the pools once
+		// the draws are over, when there is no next game to show
+		bool showDifference = IsClubNight ? clubNightView != null
+			: isTwoPoolTournament && drawFormat != null && draw >= drawFormat.Length;
+		if (showDifference && clubNightView != null && clubNightView.standingsHeader != null)
+			clubNightView.standingsHeader.text = clubNightView.standingsHeaderWords;
+
 		// Display teams — cap at available display slots to avoid index-out-of-bounds
 		int showCount = Mathf.Min(displayTeams.Count, standDisplay.Length, row.Length);
 		if (showCount < displayTeams.Count)
@@ -594,7 +605,15 @@ public class TournyManager : MonoBehaviour
 			standDisplay[i].name.text = displayTeams[i].team.name;
 			standDisplay[i].wins.text = displayTeams[i].team.wins.ToString();
 			standDisplay[i].loss.text = displayTeams[i].team.loss.ToString();
-			standDisplay[i].nextOpp.text = displayTeams[i].team.nextOpp;
+			standDisplay[i].nextOpp.text = showDifference
+				? ClubNightView.PlusMinus(displayTeams[i].team.pointDifferential)
+				: displayTeams[i].team.nextOpp;
+		}
+
+		if (clubNightView != null)
+		{
+			if (IsClubNight) clubNightView.Show(cm, teams);
+			else clubNightView.gameObject.SetActive(false);
 		}
 
 		// Hide unused display rows (always, not just for two-pool)
@@ -1038,6 +1057,7 @@ public class TournyManager : MonoBehaviour
 				
 				playButton.gameObject.SetActive(false);
 				simButton.gameObject.SetActive(false);
+				ShowPlayoffPlace();
 			}
 
 			playButton.gameObject.SetActive(false);
@@ -1048,6 +1068,37 @@ public class TournyManager : MonoBehaviour
 
 	}
 	#endregion
+
+	/// <summary>With the draws over and playoffs to come, the lower panel says whether the player is in them.</summary>
+	public void ShowPlayoffPlace()
+	{
+		Team me = teams[playerTeam];
+		// the page playoff takes the top two of each pool, or the top four of a single table
+		List<Team_List> table = teamList.Where(t => !isTwoPoolTournament || t.team.poolId == me.poolId).ToList();
+		table.Sort();
+		int place = table.FindIndex(t => t.team == me) + 1;
+		bool through = place > 0 && place <= (isTwoPoolTournament ? 2 : 4);
+
+		if (nextGameWords == null) nextGameWords = new[] { vsTitle.text, vsVS.text };
+		vs.SetActive(true);
+		vsTitle.text = "Results";
+		vsVS.text = "-";
+		vsDisplay[0].name.text = me.name;
+		vsDisplay[0].rank.text = place > 0 ? place.ToString() : "-";
+		vsDisplay[1].name.text = through ? "Playoffs" : "Eliminated";
+		vsDisplay[1].rank.gameObject.SetActive(false);
+	}
+
+	string[] nextGameWords;     // the lower panel's own words, while it shows a result instead
+
+	/// <summary>Puts the lower panel back to two teams, for the playoffs.</summary>
+	public void ResetVsPanel()
+	{
+		if (nextGameWords == null) return;
+		vsTitle.text = nextGameWords[0];
+		vsVS.text = nextGameWords[1];
+		vsDisplay[1].rank.gameObject.SetActive(true);
+	}
 
 	bool IsClubNight { get { return cm != null && cm.currentTourny != null && cm.currentTourny.clubNight; } }
 

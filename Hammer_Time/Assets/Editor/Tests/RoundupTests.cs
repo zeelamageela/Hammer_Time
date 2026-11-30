@@ -129,37 +129,26 @@ public class RoundupTests
     }
 
     [Test]
-    public void HeadlinesFollowThePriorityAndStopAtTwo()
+    public void OnlyTheTopStoryIsAHeadline()
     {
         var f = Facts();
         Won(f, 3, 100, new[] { 6, 7 }, 100, championship: true);
         f.ahead.Add(new Roundup.Ahead { id = Championships.Club, inField = true });
         f.closing.Add(Championships.Tour);
         var card = Roundup.Build(f);
-        Assert.AreEqual(2, card.headlines.Count);
+        Assert.AreEqual(1, card.headlines.Count);
         StringAssert.Contains("T6", card.headlines[0]);
-        StringAssert.Contains("Club", card.headlines[1]);
     }
 
     [Test]
-    public void ASecondWinAndAnUpsetMakeNews()
+    public void ASecondWinMakesNewsAheadOfAnUpset()
     {
         var f = Facts();
         Won(f, 2, 1, new[] { 11, 2 });
         Won(f, 3, 2, new[] { 11, 2 });
         Won(f, 3, 21, new[] { 1, 5, 6, 7, 8, 9 }, 50);
         var card = Roundup.Build(f);
-        StringAssert.Contains("T11", card.headlines[0]);
-        Assert.IsTrue(card.headlines[1].Contains("T1") || card.headlines[1].Contains("Basel"));
-    }
-
-    [Test]
-    public void OneTeamGetsOneHeadline()
-    {
-        var f = Facts();
-        Won(f, 2, 1, new[] { 1, 2 });
-        Won(f, 3, 21, new[] { 1, 5, 6, 7, 8, 9 });
-        Assert.AreEqual(1, Roundup.Build(f).headlines.Count(h => h.Contains("T1") || h.Contains("Basel")));
+        StringAssert.Contains("T11", card.headlines.Single());
     }
 
     [Test]
@@ -179,6 +168,25 @@ public class RoundupTests
         Assert.IsEmpty(Roundup.Build(f).headlines);
         f.ahead[0].inContention = true;
         Assert.AreEqual(1, Roundup.Build(f).headlines.Count);
+    }
+
+    [Test]
+    public void HeadlinesAreCapitalisedLikeANewspaper()
+    {
+        Assert.AreEqual("Autobot Makes the Club!", Roundup.TitleCase("Autobot makes the Club!"));
+        Assert.AreEqual("There's a New Sheriff in Town: The Pas", Roundup.TitleCase("There's a new sheriff in town: the Pas"));
+        Assert.AreEqual("Dupuis Says \"Who's Next?\"", Roundup.TitleCase("Dupuis says \"Who's next?\""));
+        Assert.AreEqual("Here Comes McKay With an Upset LA Open Victory",
+            Roundup.TitleCase("Here comes McKay with an upset LA Open victory"));
+    }
+
+    [Test]
+    public void OnlyThePlayersOwnNameIsHighlighted()
+    {
+        Assert.AreEqual("So Close, <color=#FF0000>Park</color>", Roundup.Highlight("So Close, Park", "Park", "FF0000"));
+        Assert.AreEqual("Parker Wins", Roundup.Highlight("Parker Wins", "Park", "FF0000"));
+        Assert.AreEqual("<color=#FF0000>Park</color>'s Week", Roundup.Highlight("Park's Week", "Park", "FF0000"));
+        Assert.AreEqual("Parker Wins", Roundup.Highlight("Parker Wins", "", "FF0000"));
     }
 
     [Test]

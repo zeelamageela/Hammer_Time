@@ -106,17 +106,17 @@ public static class SeasonCalendar
             W(5, true, R(2), Q(52)),
             W(6, true, R(7), T(21)),
             W(7, true, R(8), Q(53)),
-            W(8, true, R(3), T(22)),
-            W(9, false, club),
+            W(8, true, null, T(22)),
+            W(9, false, club, R(3)),
             W(10, false, R(4)),
             W(11, true, R(9), T(23)),
             W(12, true, R(10), T(24)),
             W(13, true, R(11), T(25)),
             W(14, true, null),
-            W(15, false, national, lateClub),
-            W(16, false, tourChampionship),
-            W(17, false, players),
-            W(18, false, world),
+            W(15, true, national),
+            W(16, true, tourChampionship),
+            W(17, true, players),
+            W(18, true, world, lateClub),
         };
     }
 }

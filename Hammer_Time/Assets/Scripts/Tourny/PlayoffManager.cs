@@ -39,6 +39,8 @@ public class PlayoffManager : MonoBehaviour
 		cm = FindFirstObjectByType<CareerManager>();
 
         playoffs.SetActive(true);
+		tm.ResetVsPanel();
+		if (tm.poolUIParent != null) tm.poolUIParent.SetActive(false);     // the pools are done
 
 		careerEarnings = tm.careerEarnings;
 		careerRecord = tm.careerRecord;
@@ -226,7 +228,7 @@ public class PlayoffManager : MonoBehaviour
         
         if (playerTeamData == null)
         {
-            Debug.LogWarning("[PlayoffManager] Player team not found in playoff teams");
+            tm.ShowPlayoffPlace();     // not in the playoffs: where they finished, not a next game
             return false;
         }
         

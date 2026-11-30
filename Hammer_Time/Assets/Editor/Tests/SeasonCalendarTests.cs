@@ -32,7 +32,9 @@ public class SeasonCalendarTests
         CollectionAssert.AreEqual(new[] { -1, -1, -1 }, Ids(SeasonCalendar.Offer(weeks[15], true, In(false, true))));
         CollectionAssert.AreEqual(new[] { -1, 100, -1 }, Ids(SeasonCalendar.Offer(weeks[15], true, In(true, false))));
         CollectionAssert.AreEqual(new[] { -1, 101, -1 }, Ids(SeasonCalendar.Offer(weeks[16], false, In(false, true))));
-        foreach (int week in new[] { 9, 15, 18 })
+        CollectionAssert.AreEqual(new[] { -1, -1, 3 }, Ids(SeasonCalendar.Offer(weeks[8], true, In(true, true))),
+            "the Club Championship week has another event");
+        foreach (int week in new[] { 15, 18 })
             CollectionAssert.AreEqual(new[] { -1, -1, -1 }, Ids(SeasonCalendar.Offer(weeks[week - 1], true, In(true, true))));
     }
 
@@ -69,9 +71,9 @@ public class SeasonCalendarTests
     }
 
     [Test]
-    public void ClubNightsSkipTheOpenerAndChampionshipWeeks()
+    public void ClubNightsSkipTheOpenerAndTheMidSeasonBreak()
     {
         var club = Built().Select((w, i) => (w.clubNight, week: i + 1)).Where(w => w.clubNight).Select(w => w.week);
-        CollectionAssert.AreEqual(new[] { 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14 }, club);
+        CollectionAssert.AreEqual(new[] { 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18 }, club);
     }
 }

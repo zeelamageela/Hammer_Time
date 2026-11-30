@@ -1279,8 +1279,9 @@ public class CareerManager : MonoBehaviour
             gsp.KO3 = false;
             gsp.KO1 = false;
             gsp.cashGame = false;
-            currentTournyTeams = ClubNight.Field(teams, playerTeamIndex, currentTourny.teams,
-                                                 n => UnityEngine.Random.Range(0, n));
+            var away = championshipBook.InChampionship(week);      // clubmates playing for a title tonight
+            currentTournyTeams = ClubNight.Field(teams.Where(t => t != null && !away.Contains(t.id)).ToList(),
+                                                 playerTeamIndex, currentTourny.teams, n => UnityEngine.Random.Range(0, n));
         }
         else if (currentTourny.championship && championshipBook.Field(currentTourny.id) != null)
         {
@@ -1422,6 +1423,7 @@ public class CareerManager : MonoBehaviour
 
         if (gsp.ends <= 0)
             gsp.ends = 8;
+        gsp.eventEnds = gsp.ends;
         if (gsp.rocks <= 0)
             gsp.rocks = 8;
 
@@ -2205,21 +2207,11 @@ public class CareerManager : MonoBehaviour
             {
                 // the season record now includes this event; what it was before is in teamRecords
                 if ((int)before.w != team.id) continue;
-                championshipBook.RecordNight(week, team.id, team.seasonWins - (int)before.x, team.seasonLosses - (int)before.y);
+                championshipBook.RecordNight(week, team.id, team.seasonWins - (int)before.x, team.seasonLosses - (int)before.y,
+                    team.pointDifferential);
                 break;
             }
         }
-    }
-
-    /// <summary>Passes a championship week the player is not in. Nothing is charged.</summary>
-    public void SitOutWeek()
-    {
-        cashDelta = 0f;
-        RebuildRankLists();
-        week++;
-        CountDownSponsors();
-        RebalanceTeamStrength();
-        SaveCareer();
     }
 
     // the championships after the first two take the next places in the trophy list
@@ -3386,6 +3378,8 @@ public class CareerManager : MonoBehaviour
             GameLog.Info($"[CareerManager] No tournament manager found - saved from gsp: games={gsp.games}, ends={gsp.ends}, rocks={gsp.rocks}, KO1={gsp.KO1}, KO3={gsp.KO3}");
         }
         
+        if (gsp != null) tournamentState.eventEnds = gsp.eventEnds;
+
         GameLog.Info($"[CareerManager] Captured tournament state: {tournamentState.managerType}, {tournamentState.teams.Count} teams");
         
         return tournamentState;
@@ -3452,6 +3446,7 @@ public class CareerManager : MonoBehaviour
             gsp.playoffRound = tournamentState.playoffRound;
             gsp.games = tournamentState.games;  // CRITICAL: Restore games parameter!
             gsp.ends = tournamentState.ends;    // CRITICAL: Restore ends for tournament!
+            gsp.eventEnds = tournamentState.eventEnds;
             gsp.rocks = tournamentState.rocks;  // CRITICAL: Restore rocks for tournament!
             gsp.teams = currentTournyTeams;
             gsp.playoffTeams = restoredPlayoffTeams;  // CRITICAL: Restore playoff bracket!

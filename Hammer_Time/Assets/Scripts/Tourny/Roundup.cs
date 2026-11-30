@@ -82,12 +82,11 @@ public class Headlines
 }
 
 /// <summary>
-/// What happened in a week: who won each event, who moved on the money list, and a headline or two picked from what
-/// stands out (the order of the checks in Headline is their priority).
+/// What happened in a week: who won each event, and a headline picked from what stands out (the order of the checks in Headline is their priority).
 /// </summary>
 public static class Roundup
 {
-    public const int MostHeadlines = 2;
+    public const int MostHeadlines = 1;
     public const int Movers = 3;
     public const int Climb = 5;          // places gained that make news
     public const int NarrowMiss = 2;     // places short that count as close
@@ -112,6 +111,7 @@ public static class Roundup
     public class Card
     {
         public int week;
+        public string playerName;
         public List<string> headlines = new List<string>();
         public List<Winner> winners = new List<Winner>();
         public List<Mover> movers = new List<Mover>();
@@ -162,7 +162,7 @@ public static class Roundup
 
     public static Card Build(Facts f)
     {
-        var card = new Card { week = f.week };
+        var card = new Card { week = f.week, playerName = f.Name(f.playerId) };
         var results = f.book.results.Where(r => r.week == f.week && r.winner >= 0).ToList();
 
         foreach (var r in results.Where(r => !r.clubNight).OrderBy(Rank).ThenByDescending(r => r.prize))
@@ -312,6 +312,39 @@ public static class Roundup
     {
         string[] words = { "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten" };
         return n >= 0 && n < words.Length ? words[n] : n.ToString();
+    }
+
+    static readonly HashSet<string> SmallWords = new HashSet<string>
+        { "a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or", "the", "to", "vs" };
+
+    /// <summary>
+    /// A headline's capitals: every word but the little ones, which still get one at the start, the end and after a
+    /// colon. Letters are only ever raised, so names and "LA" stay as written.
+    /// </summary>
+    public static string TitleCase(string line)
+    {
+        var words = (line ?? "").Split(' ');
+        for (int i = 0; i < words.Length; i++)
+        {
+            bool edge = i == 0 || i == words.Length - 1 || words[i - 1].EndsWith(":", StringComparison.Ordinal);
+            if (!edge && SmallWords.Contains(words[i].TrimEnd(',', '.', '!', '?', ':'))) continue;
+            int first = 0;
+            while (first < words[i].Length && !char.IsLetterOrDigit(words[i][first])) first++;
+            if (first < words[i].Length)
+                words[i] = words[i].Substring(0, first) + char.ToUpperInvariant(words[i][first]) +
+                           words[i].Substring(first + 1);
+        }
+        return string.Join(" ", words);
+    }
+
+    /// <summary>The line with the name, wherever it stands on its own, wrapped in a rich text colour.</summary>
+    public static string Highlight(string line, string name, string colour)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return line;
+        return System.Text.RegularExpressions.Regex.Replace(line,
+            @"(?<!\w)" + System.Text.RegularExpressions.Regex.Escape(name) + @"(?!\w)",
+            found => "<color=#" + colour + ">" + found.Value + "</color>",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
     }
 
     public static string Ordinal(int n)

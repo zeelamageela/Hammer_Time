@@ -19,6 +19,7 @@ public class GameSettingsPersist : MonoBehaviour
 
     public bool redHammer;
     public int ends;
+    public int eventEnds;   // the event's game length: ends grows when a tied game goes to extra ends
     public int rocks;
     public float volume;
     public bool tutorial;
@@ -254,61 +255,6 @@ public class GameSettingsPersist : MonoBehaviour
         }
     }
 
-    public void LoadFromEndMenu()
-    {
-        GameLog.Info("Load From EM  GSP");
-
-        GameLog.Info("Loading to GSP");
-        //Debug.Log("Ends is " + myFile.GetInt("End Total"));
-        
-        //third = gm.target;
-        //skip = gm.target;
-
-        //score[endCurrent] = new Vector2Int(redScore, yellowScore);
-        //redScore = myFile.GetInt("Red Score");
-        //yellowScore = myFile.GetInt("Yellow Score");
-        if (ends <= endCurrent)
-        {
-            if (redScore > yellowScore)
-            {
-                for (int i = 0; i < teams.Length; i++)
-                {
-                    if (teams[i].name == redTeamName)
-                    {
-                        teams[i].wins++;
-                        if (KO3)
-                            teams[i].tourRecord.x++;
-                    }
-                    if (teams[i].name == yellowTeamName)
-                    {
-                        teams[i].loss++;
-                        if (KO3)
-                            teams[i].tourRecord.y++;
-                    }
-                }
-            }
-            else
-            {
-                for (int i = 0; i < teams.Length; i++)
-                {
-                    if (teams[i].name == yellowTeamName)
-                    {
-                        teams[i].wins++;
-                        if (KO3)
-                            teams[i].tourRecord.x++;
-                    }
-                    if (teams[i].name == redTeamName)
-                    {
-                        teams[i].loss++;
-                        if (KO3)
-                            teams[i].tourRecord.y++;
-                    }
-                }
-            }
-        }
-
-    }
-
     public void LoadFromTournySelector()
     {
         TournySelector ts = FindFirstObjectByType<TournySelector>();
@@ -373,6 +319,7 @@ public class GameSettingsPersist : MonoBehaviour
             ends = 1;
         else
             ends = ts.ends;
+        eventEnds = ends;
         endCurrent = 0;
         inEndMenu = false;  // Clear end menu flag - starting new tournament
         rocks = ts.rocks;
@@ -440,6 +387,8 @@ public class GameSettingsPersist : MonoBehaviour
             redScore = 0;
             yellowScore = 0;
             inEndMenu = false;  // Clear end menu flag - only save file should set this
+            if (eventEnds > 0 && cg == null)
+                ends = eventEnds;    // the last game's extra ends are not this game's
             
             // CRITICAL: Also clear the score array for the new game!
             // This ensures old scores don't leak into the new game
@@ -535,9 +484,9 @@ public class GameSettingsPersist : MonoBehaviour
         }
         else
         {
+            tourny = true;      // whatever the format: the end menu only saves tournament games
             if (pm != null)
             {
-                tourny = true;
                 draw = tm.draw;
                 playoffRound = pm.playoffRound;
 
@@ -571,10 +520,11 @@ public class GameSettingsPersist : MonoBehaviour
             //playerGO = tm.playerGO;
             if (pm != null)
             {
-                if (draw >= tm.drawFormat.Length)
+                // the playoff manager has no bracket until it has started
+                if (draw >= tm.drawFormat.Length && pm.playoffTeams != null && pm.playoffTeams.Length > 0)
                 {
                     playoffTeams = new Team[9];
-                    for (int i = 0; i < playoffTeams.Length; i++)
+                    for (int i = 0; i < Mathf.Min(playoffTeams.Length, pm.playoffTeams.Length); i++)
                     {
                         playoffTeams[i] = pm.playoffTeams[i];
                     }

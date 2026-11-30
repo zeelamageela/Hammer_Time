@@ -13,6 +13,7 @@ public class ChampionshipBook
         public int team;
         public int wins;
         public int losses;
+        public int difference;      // points for less points against
     }
 
     [Serializable]
@@ -53,6 +54,8 @@ public class ChampionshipBook
         public List<string> headlines = new List<string>();
     }
 
+    public int clubWeek;      // the week of the Club Championship, noted from the calendar for the screens that lack it
+    public int lateWeek;      // and of the Late Season one
     public List<News> news = new List<News>();
     public List<Night> nights = new List<Night>();      // home club night results
     public List<Entry> entries = new List<Entry>();
@@ -76,12 +79,16 @@ public class ChampionshipBook
         });
     }
 
+    /// <summary>The teams in a championship played that week: they are not free for anything else.</summary>
+    public HashSet<int> InChampionship(int week) =>
+        new HashSet<int>(results.Where(r => r.week == week && r.championship).SelectMany(r => r.teams));
+
     public bool HasNight(int week, int team) => nights.Exists(n => n.week == week && n.team == team);
 
-    public void RecordNight(int week, int team, int wins, int losses)
+    public void RecordNight(int week, int team, int wins, int losses, int difference = 0)
     {
         if (HasNight(week, team)) return;
-        nights.Add(new Night { week = week, team = team, wins = wins, losses = losses });
+        nights.Add(new Night { week = week, team = team, wins = wins, losses = losses, difference = difference });
     }
 
     Entry Find(int championship) => entries.Find(e => e.championship == championship);
@@ -120,10 +127,12 @@ public class ChampionshipBook
 /// <summary>
 /// Who gets into each championship, and how one is played out without the player.
 ///
-/// Club: the four best club night records at the home club before it. Late Season: the same from the nights after it,
-/// leaving out the National field. National: the eight club champions and the next four at home on money; the player
-/// must have been in the Club Championship. World: the home National champion and the best team of every other country.
-/// Tour: the top six on tour points (the player only with a tour qualifier). Players': the top eight on money.
+/// Club: the four best club night records at the home club before it, counting each team's best three nights at two
+/// points a win, level teams split on point difference. Late Season: the same from the nights after it, played in the
+/// last week and leaving out the World field. National: the eight club champions and the next four at home on money;
+/// the player must have been in the Club Championship. World: the home National champion and the best team of every
+/// other country. Tour: the top six on tour points (the player only with a tour qualifier). Players': the top eight on
+/// money.
 /// </summary>
 public static class Championships
 {
@@ -137,7 +146,8 @@ public static class Championships
     /// <summary>The championships added after the first two, in the order their trophies are listed.</summary>
     public static readonly int[] Added = { Club, LateClub, National, World };
 
-    public const int NightsToQualify = 2;
+    public const int NightsCounted = 3;     // a team's best nights are the ones that count toward a club championship
+    public const int PointsPerWin = 2;
     public const int NationalAtLarge = 4;
 
     public static int Size(int id)
@@ -215,8 +225,8 @@ public static class Championships
                 field = ByClubRecord(s, s.ClubTeams(), 0, s.clubWeek);
                 break;
             case LateClub:
-                var nationals = Field(s, National);
-                field = ByClubRecord(s, s.ClubTeams().Where(t => !nationals.Contains(t.id)), s.clubWeek, s.lateWeek);
+                var worlds = Field(s, World);       // played the same week
+                field = ByClubRecord(s, s.ClubTeams().Where(t => !worlds.Contains(t.id)), s.clubWeek, s.lateWeek);
                 break;
             case National:
                 field = NationalField(s);
@@ -237,24 +247,77 @@ public static class Championships
         return s.book.Field(id) ?? new List<int>();
     }
 
+    /// <summary>One team's club night record over a stretch of weeks.</summary>
+    public class ClubRow
+    {
+        public Team team;
+        public int nights;          // played
+        public int points;          // from the nights that count
+        public int difference;      // point difference over the same nights
+        public bool qualifies;      // holds one of the places as things stand
+    }
+
     /// <summary>
-    /// The best four club night records (share of games won) over the weeks between the two given, neither included.
-    /// Teams with the minimum number of nights come first; places left over go to the next best, never to the player.
+    /// The club night table over the weeks between the two given, neither included: each team's best nights at two
+    /// points a win, level teams split on point difference. Places nobody has earned go to the next best, but never to
+    /// the player without a point.
     /// </summary>
-    static List<Team> ByClubRecord(Season s, IEnumerable<Team> teams, int after, int before)
+    public static List<ClubRow> ClubTable(Season s, IEnumerable<Team> teams, int after, int before,
+        IEnumerable<ChampionshipBook.Night> played)
     {
         var table = teams.Select(t =>
         {
-            var nights = s.book.nights.Where(n => n.team == t.id && n.week > after && n.week < before).ToList();
-            int wins = nights.Sum(n => n.wins);
-            int games = wins + nights.Sum(n => n.losses);
-            return new { team = t, nights = nights.Count, wins, share = games > 0 ? (float)wins / games : 0f };
-        });
-        return table.Where(r => r.team.id != s.playerId || r.nights >= NightsToQualify)
-                    .OrderByDescending(r => r.nights >= NightsToQualify)
-                    .ThenByDescending(r => r.share).ThenByDescending(r => r.wins)
-                    .ThenByDescending(r => s.rating(r.team))
-                    .Take(ClubNight.Teams).Select(r => r.team).ToList();
+            var nights = played.Where(n => n.team == t.id && n.week > after && n.week < before).ToList();
+            var best = nights.OrderByDescending(n => n.wins).ThenByDescending(n => n.difference)
+                             .Take(NightsCounted).ToList();
+            return new ClubRow
+            {
+                team = t, nights = nights.Count,
+                points = PointsPerWin * best.Sum(n => n.wins), difference = best.Sum(n => n.difference),
+            };
+        })
+        .OrderByDescending(r => r.points).ThenByDescending(r => r.difference)
+        .ThenByDescending(r => s.rating(r.team))
+        .ToList();
+
+        foreach (var row in table.Where(r => r.team.id != s.playerId || r.points > 0).Take(ClubNight.Teams))
+            row.qualifies = true;
+        return table;
+    }
+
+    static List<Team> ByClubRecord(Season s, IEnumerable<Team> teams, int after, int before) =>
+        ClubTable(s, teams, after, before, s.book.nights).Where(r => r.qualifies).Select(r => r.team).ToList();
+
+    /// <summary>A race for a club championship while its club nights are being played.</summary>
+    public class ClubRace
+    {
+        public int championship;    // Club or LateClub
+        public int lastWeek;        // the last week that counts
+        public List<ClubRow> table;
+    }
+
+    /// <summary>
+    /// The race the club nights of a week count toward, or null when they count toward none. "tonight" holds results
+    /// not yet in the book.
+    /// </summary>
+    public static ClubRace RaceAt(Season s, int week, IEnumerable<ChampionshipBook.Night> tonight = null)
+    {
+        int after, before, id;
+        if (week < s.clubWeek) { id = Club; after = 0; before = s.clubWeek; }
+        else if (week > s.clubWeek && week < s.lateWeek) { id = LateClub; after = s.clubWeek; before = s.lateWeek; }
+        else return null;
+
+        var played = s.book.nights.ToList();
+        if (tonight != null)
+            played.AddRange(tonight.Where(n => !played.Any(p => p.week == n.week && p.team == n.team)));
+        return new ClubRace { championship = id, lastWeek = before - 1, table = ClubTable(s, s.ClubTeams(), after, before, played) };
+    }
+
+    /// <summary>How strong a team is when a result is simulated.</summary>
+    public static float TeamRating(Team t)
+    {
+        t.UpdateTeamSkillsFromPlayers();
+        return GameSim.Rating(t.weight, t.aim, t.finesse);
     }
 
     static List<Team> NationalField(Season s)
