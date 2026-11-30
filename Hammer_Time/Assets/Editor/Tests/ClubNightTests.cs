@@ -48,7 +48,10 @@ public class ClubNightTests
         ClubNight.Prepare(t);
         ClubNight.At(t, "Gimli");
         Assert.AreEqual("Sunday Funday", t.name);
-        Assert.AreEqual("Gimli", t.location);
+        Assert.AreEqual("Gimli Curling Club", t.location);
+        ClubNight.At(t, "Gimli");
+        Assert.AreEqual("Gimli Curling Club", t.location, "putting it there again changes nothing");
+        Assert.AreEqual("Gimli Curling Club", ClubNight.Venue("Gimli Curling Club"));
         Assert.AreEqual("League Match", t.format);
 
         var blank = new Tourny { location = "Brandon" };

@@ -45,6 +45,15 @@ public class ChampionshipBook
         public List<int> money = new List<int>();
     }
 
+    /// <summary>A week's headlines, kept so an old roundup reads as it first did.</summary>
+    [Serializable]
+    public class News
+    {
+        public int week;
+        public List<string> headlines = new List<string>();
+    }
+
+    public List<News> news = new List<News>();
     public List<Night> nights = new List<Night>();      // home club night results
     public List<Entry> entries = new List<Entry>();
     public List<Result> results = new List<Result>();
@@ -104,6 +113,7 @@ public class ChampionshipBook
         entries.Clear();
         results.Clear();
         tables.Clear();
+        news.Clear();
     }
 }
 
@@ -162,11 +172,8 @@ public static class Championships
         t.teams = Size(t.id);
         if (string.IsNullOrWhiteSpace(t.format)) t.format = "Round Robin";
         if (t.prizeMoney <= 0) t.prizeMoney = DefaultPrize(t.id);
-        if (string.IsNullOrWhiteSpace(t.location))
-        {
-            if (t.id == Club || t.id == LateClub) t.location = homeClub;
-            else if (t.id == National) t.location = League.CountryName(homeCountry);
-        }
+        if (t.id == Club || t.id == LateClub) ClubNight.At(t, homeClub);
+        else if (t.id == National && string.IsNullOrWhiteSpace(t.location)) t.location = League.CountryName(homeCountry);
     }
 
     public class Season

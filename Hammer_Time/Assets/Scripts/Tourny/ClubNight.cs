@@ -8,7 +8,7 @@ using UnityEngine;
 ///
 /// One is on offer every week at the player's own club. The "locals" list on the career's event selector
 /// (Arena_Selector) supplies the name, look and fee, taking turns. An entry there only needs a name,
-/// entry fee, background, crowd and picture: the location is the player's hometown and the rest is set here.
+/// entry fee, background, crowd and picture: the location is the player's hometown curling club and the rest is set here.
 /// A blank format reads "Club Night". A prize of 0 means the pot is the four entry fees.
 /// </summary>
 public static class ClubNight
@@ -70,11 +70,20 @@ public static class ClubNight
         return leftEmpty ? 0 : rightEmpty ? 2 : middleEmpty ? 1 : 2;
     }
 
-    /// <summary>Puts the event in the player's hometown, keeping its name. Careers without one keep the event's own location.</summary>
-    public static void At(Tourny t, string club)
+    const string House = "Curling Club";
+
+    /// <summary>The name of the club in a town: "Gimli Curling Club".</summary>
+    public static string Venue(string town)
     {
-        if (t == null || string.IsNullOrWhiteSpace(club)) return;
-        t.location = club;
+        town = town.Trim();
+        return town.EndsWith(House, StringComparison.OrdinalIgnoreCase) ? town : town + " " + House;
+    }
+
+    /// <summary>Puts the event at the player's hometown club, keeping its name. Careers without a hometown keep the event's own location.</summary>
+    public static void At(Tourny t, string town)
+    {
+        if (t == null || string.IsNullOrWhiteSpace(town)) return;
+        t.location = Venue(town);
     }
 
     /// <summary>Which club night is on offer in a week: they take turns, in list order.</summary>

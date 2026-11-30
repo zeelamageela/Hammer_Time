@@ -29,8 +29,7 @@ Last updated Nov 29 2026. Tick things off here; detail lives in `SESSION_HANDOFF
 - [ ] **Entry requirements** (under discussion): some events open only to teams above an earnings or rank mark; the same rule picks the opponents.
 - [ ] Team strength grows sensibly across a season and matches event level.
 - [ ] **ACCURATE STANDINGS (user priority).** Built Nov 29 (`LeagueWeek.cs`), play test: after each week every other team enters at most one event, results and money are saved, no fees. Still to do: how AI teams earn tour places; how teams improve over the season.
-- [ ] **Weekly roundup** (agreed Nov 29): a card on return to the hub every week with each event's winner, the movers on the money list and plain wording, plus generated headlines when something happens; past weeks reopen from Standings. Not built yet.
-    - [ ] Headline lines drafted in `HEADLINES.csv` (Nov 29), waiting for the user's edits.
+- [ ] **Weekly roundup** (built Nov 29, check it; restyle the `RoundupCard` object in Arena_Selector): shown on the first visit to the hub each week; winners, money-list movers, up to two headlines from `Assets/Resources/Headlines.csv`; a Roundup button on the standings screen reopens past weeks. The final week's results have no card before the season ends.
 
 ## 2. Features to build
 
@@ -65,10 +64,10 @@ Last updated Nov 29 2026. Tick things off here; detail lives in `SESSION_HANDOFF
     - [ ] **Championship rules** (built Nov 29, play test; `Championships.cs`). Club: best share of club night games weeks 2-8, at least 2 nights. Late Season: same for weeks 11-14, not in Nationals. National: 8 club champions + next 4 on money. World: national champion + best of each other country. Tour: top 6 points with a qualifier. Players': top 8 money. Missed ones are played out and shown on a card that passes the week.
     - [ ] Show the player their club night record and the qualifying places.
     - [ ] Season endings do not mention the National or World titles (needs dialogue).
-    - [ ] Main menu trophy cabinet: add 4 images, in order Club, Late Season, National, World.
+    - [ ] Main menu trophy cabinet: all 24 cups added and matched to the events (Nov 29); check Row3 fits on a phone.
     - [ ] Check the new championship purses (defaults: 5,000 / 3,000 / 60,000 / 200,000) and set a World location.
     - [ ] Remove the old schedule code: the game is unlaunched, so old careers need no support.
-    - [ ] **Trophies** (audited Nov 28): the 20 cabinet trophies are distinct. Club, Late Season, National and World have stand-in art (Nov 28, user to replace) but no cabinet slot and are not saved. Fixed, play test: cabinet cups follow event id again; a tour trophy only goes to the winner. Cups lit during earlier testing may be wrong.
+    - [ ] **Trophies** (audited Nov 28): the 24 events have their own cups, matching the cabinet (Nov 29). Play test that winning each lights the right one. Cups lit during earlier testing may be wrong.
 - [ ] **Practice session** before an event: optional, about four rocks, ICE button after each.
 - [ ] **Daily puzzle:** set situations, one shot first, aim line with hit arrows by default, per-puzzle requirements, solvability check, attempts and streak.
 - [ ] **Career intro:** alternate takes the injured skip's two rocks in last year's final; a miss still moves on; skippable. Remove the old tutorial. Teach guards and sweeping with tips in the first event.

@@ -68,7 +68,11 @@ public class TournySelector : MonoBehaviour
     [HideInInspector] public Tourny nationalChampionship = new Tourny { name = "The National Championship", id = 104, teams = 12, championship = true };
     [HideInInspector] public Tourny worldChampionship = new Tourny { name = "The World Championship", id = 105, teams = 14, championship = true };
 
-    void Awake() => ReadCalendar();
+    void Awake()
+    {
+        ReadCalendar();
+        if (roundupCard != null) roundupCard.Close();   // it may be left showing in the scene
+    }
 
     /// <summary>Fills the event lists from the calendar. Without a calendar the lists saved in the scene are used.</summary>
     void ReadCalendar()
@@ -602,6 +606,126 @@ public class TournySelector : MonoBehaviour
 
         if (cm.week > 1 && !TournyFees.AnyAffordable(activeTournies, emptyTourny, cm.costPerWeek, cm.cash))
             BeginEnding(5);
+        else
+            WeeklyRoundup(season);
+    }
+
+    Headlines headlines;
+
+    [Header("Weekly roundup")]
+    public RoundupCard roundupCard;
+    public Button roundupButton;        // on the standings screen
+
+    /// <summary>
+    /// Shows last week's roundup the first time the new week is seen, and puts a button for it on the standings screen.
+    /// </summary>
+    void WeeklyRoundup(Championships.Season season)
+    {
+        int last = cm.week - 1;
+        if (roundupButton != null) roundupButton.gameObject.SetActive(roundupCard != null && last >= 1);
+        if (roundupCard == null || last < 1) return;
+        if (headlines == null)
+        {
+            var file = Resources.Load<TextAsset>(Headlines.File);
+            headlines = Headlines.Parse(file != null ? file.text : "");
+        }
+
+        var book = cm.championshipBook;
+        if (!book.news.Exists(n => n.week == last))
+        {
+            var fresh = Roundup.Build(RoundupFacts(season, last));
+            book.news.Add(new ChampionshipBook.News { week = last, headlines = fresh.headlines });
+            ShowRoundup(season, last);
+        }
+
+        if (roundupButton != null)
+        {
+            roundupButton.onClick.RemoveAllListeners();
+            roundupButton.onClick.AddListener(() => ShowRoundup(SeasonSoFar(), cm.week - 1));
+        }
+    }
+
+    void ShowRoundup(Championships.Season season, int week)
+    {
+        if (roundupCard == null || week < 1) return;
+        roundupCard.Show(w =>
+        {
+            var facts = RoundupFacts(season, w);
+            var card = Roundup.Build(facts);
+            var kept = facts.book.news.Find(n => n.week == w);
+            if (kept != null) card.headlines = kept.headlines;
+            return card;
+        }, 1, week);
+    }
+
+    Roundup.Facts RoundupFacts(Championships.Season season, int week)
+    {
+        var facts = new Roundup.Facts
+        {
+            week = week,
+            league = cm.teams,
+            playerId = cm.playerTeamIndex,
+            book = cm.championshipBook,
+            headlines = headlines,
+            rating = season.rating,
+            events = id =>
+            {
+                foreach (var seasonWeek in calendar)
+                    foreach (var slot in seasonWeek.Slots)
+                        if (SeasonCalendar.Scheduled(slot) && slot.id == id) return slot;
+                return null;
+            },
+        };
+
+        // what the headlines say about the weeks ahead only makes sense for the week just gone
+        if (week != cm.week - 1) return facts;
+
+        bool InField(int id) => facts.book.Field(id)?.Contains(cm.playerTeamIndex) ?? false;
+        foreach (var slot in WeekSlots(cm.week))
+        {
+            if (!slot.championship) continue;
+            var ahead = new Roundup.Ahead { id = slot.id, inField = InField(slot.id) };
+            switch (slot.id)
+            {
+                case Championships.Club:
+                    ahead.inContention = facts.book.nights.Exists(n => n.team == cm.playerTeamIndex && n.week < season.clubWeek);
+                    break;
+                case Championships.LateClub:
+                    ahead.inContention = !InField(Championships.National) && facts.book.nights.Exists(
+                        n => n.team == cm.playerTeamIndex && n.week > season.clubWeek && n.week < season.lateWeek);
+                    break;
+                case Championships.National:
+                    ahead.inContention = InField(Championships.Club);
+                    break;
+                case Championships.World:
+                    ahead.inContention = InField(Championships.National);
+                    break;
+                case Championships.Tour:
+                    ahead.inContention = cm.provQual;
+                    ahead.placesShort = global::Standings.Place(global::Standings.Tour(cm.tourTeams), cm.playerTeamIndex)
+                                        - Championships.Size(slot.id);
+                    break;
+                case Championships.Players:
+                    int place = global::Standings.Place(global::Standings.Money(cm.teams), cm.playerTeamIndex);
+                    ahead.inContention = place <= 2 * Championships.Size(slot.id);
+                    ahead.placesShort = place - Championships.Size(slot.id);
+                    break;
+            }
+            facts.ahead.Add(ahead);
+        }
+
+        foreach (var slot in WeekSlots(cm.week + 1))
+            if (slot.championship && (slot.id == Championships.Club || slot.id == Championships.LateClub ||
+                                      slot.id == Championships.Tour || slot.id == Championships.Players))
+                facts.closing.Add(slot.id);
+        return facts;
+    }
+
+    IEnumerable<Tourny> WeekSlots(int week)
+    {
+        if (week < 1 || week > calendar.Length) yield break;
+        foreach (var slot in calendar[week - 1].Slots)
+            if (SeasonCalendar.Scheduled(slot)) yield return slot;
     }
 
     Championships.Season SeasonSoFar()

@@ -1,39 +1,51 @@
 type,key,text,longest_length
 headline,Champion,{team} are {title} champions!,39
 headline,Champion,{title} gold goes to {team},37
-headline,Champion,{team} lift the {title} trophy,40
+headline,Champion,{team} lifts the {title} trophy,40
 headline,Champion,{team}: {title} champs!,33
-headline,You qualify,{you} make the {title}!,34
+headline,Champion,{team} are crowned {title} champs!
+headline,Champion,{town} celebrates {team}'s {title} victory,42 
+headline,You qualify,{you} makes the {title}!,34
 headline,You qualify,{you} are {title} bound,34
-headline,You qualify,Pack the bags: {you} are in,34
-headline,You qualify,{title} ticket for {you},35
+headline,You qualify,Pack your bags: {you} are in the {title},34
+headline,You qualify,{title} ticket punched for {you},35
+headline,You qualify,{you} are headed to the {title} stage,
 headline,You miss out,{you} miss the {title},33
 headline,You miss out,No {title} berth for {you},37
 headline,You miss out,{you} will watch the {title},39
 headline,You miss out,"So close, {you}",22
+headline,You miss out,"Heartbreak as {you} falls short of {title}",22
 headline,Wins again,{team} can't stop winning,31
 headline,Wins again,Make it {count} for {team},30
 headline,Wins again,{team} do it again,24
 headline,Wins again,Is anyone going to stop {team}?,37
+headline,Wins again,"{team} says ""Who's Next?""",30
+headline,Wins again,Chalk another one up for {team},30
+headline,Wins again,Another week - another win for {team},30
 headline,Upset,Nobody saw {team} coming,30
-headline,Upset,{team} stun {town},30
-headline,Upset,Shock in {town}: {team} win,39
+headline,Upset,{team} stuns {town},30
+headline,Upset,Shock in {town}: {team} wins,39
 headline,Upset,{team} crash the party,28
-headline,New money leader,{team} take over top spot,31
-headline,New money leader,{team} are the new number one,35
-headline,New money leader,There's a new leader: {team},34
-headline,New money leader,{team} jump to the top,28
+headline,Upset,Here comes {team} with an upset {event} victory,30
+headline,Upset,{team} upsets the {event} favorites,30
+headline,Upset,{team} rewrites the script for a {event} victory,30
+headline,New money leader,{team} takes over top spot on the money list,31
+headline,New money leader,{team} are the new Money Leaders,35
+headline,New money leader,There's a new highest earner: {team},34
+headline,New money leader,{team} jumps to the top of the money list,28
+headline,New money leader,There's a new sheriff in town: {team},36
 headline,Big climb,{team} are on the move,28
-headline,Big climb,{team} surge up the list,30
+headline,Big climb,{team} surges up the list,30
 headline,Big climb,Watch out for {team},26
-headline,Big climb,{team} climb {count} places,31
+headline,Big climb,{team} climbs {count} places,31
 headline,Deadline,Last chance to make the {title},35
 headline,Deadline,One week left in the {title} race,37
 headline,Deadline,{title} spots close next week,33
-headline,Nothing special,{team} take the {event},34
-headline,Nothing special,{team} win it in {town},35
+headline,Nothing special,{team} takes the {event},34
+headline,Nothing special,{team} wins it in {town},35
 headline,Nothing special,A good week for {team},28
 headline,Nothing special,{event} title to {team},34
+headline,Nothing special,{team} with a convincing win at the {event},35
 short name,0,Fall Rookie,11
 short name,1,Jim Jumbo,9
 short name,2,LA Open,7

@@ -164,7 +164,7 @@ public class ChampionshipsTests
     {
         var club = Event(Championships.Club);
         Assert.AreEqual(4, club.teams);
-        Assert.AreEqual("Gimli", club.location);
+        Assert.AreEqual("Gimli Curling Club", club.location);
         Assert.AreEqual(5000, club.prizeMoney);
         Assert.AreEqual("Canada", Event(Championships.National).location);
 
