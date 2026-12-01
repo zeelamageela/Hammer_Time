@@ -68,13 +68,15 @@ Last updated Nov 30 2026. Tick things off here; detail lives in `SESSION_HANDOFF
     - [ ] Check the new championship purses (defaults: 5,000 / 3,000 / 60,000 / 200,000) and set a World location.
     - [ ] Remove the old schedule code: the game is unlaunched, so old careers need no support.
     - [ ] **Trophies** (audited Nov 28): the 24 events have their own cups, matching the cabinet (Nov 29). Play test that winning each lights the right one. Cups lit during earlier testing may be wrong.
-- [ ] **Practice stones** (user, Nov 30): at the start of a tournament ask "Do you want to throw some practice stones?", up to four. Show the last read of the ice, plus general tuning guidance with the right training. The read defaults to last time (replaces use-notes/start-fresh). Computer teams learn from four too. Coach prompts if the read stays well off. Ice board of measured throws.
+- [ ] **Practice stones** (built Nov 30, play test; tick **Practice Stones** in the pause menu, which also ticks Venue Ice and Adjustable Line): a **Practice stones** button on the event's home screen until your first shot of the event, up to four, with the ice board, then back to the event (`PracticeSession`). The read defaults to last time. **Ice Read** pips set what the team can tell you (+1 first stone at a venue, +1 a whole event there, +1 each for On-Ice Training 2 and 4; `IceKnowledge`), shown on the practice window (whose subtitle says how to earn the next one), ice board and ICE panel. **Team Read** checkbox: team consistency and cohesion start the aim line up to 60% of the way to the real ice. Coach prompt when the read stays well off. Computer teams count four practice rocks. Still to do: restyle (button and window: the Practice Offer prefab; readout: `Assets/Resources/Ice Readout.prefab`; ice board: `PracticeStones.Build`), and ship it with Venue Ice and Adjustable Line in release builds.
 - [ ] **Daily puzzle:** set situations, one shot first, aim line with hit arrows by default, per-puzzle requirements, solvability check, attempts and streak.
 - [ ] **Career intro:** alternate takes the injured skip's two rocks in last year's final; a miss still moves on; skippable. Remove the old tutorial. Teach guards and sweeping with tips in the first event.
+- [ ] **Story mode, expanded** (user, Nov 30): beyond the intro, story beats through the career (suggested: first week, first club night, qualifying for each championship, season end), tied into the coach pop-up. Outline to agree first; the user approves names and lines.
 - [ ] **Main menu:** Career, Daily Puzzle, Options.
 - [ ] **Skins games** on the calendar: hammer needs two, the other team steals, otherwise carry over.
 - [ ] **Game Center awards:** pick them, create them in App Store Connect, add the code.
-- [ ] **Menu notification dots** (user, Nov 29): a small blue circle on the top right of a menu button when there is something to do (new sponsors, new teammates, affordable training and the like).
+- [ ] **Menu notification dots** (built Dec 1, play test): a blue dot on Team, Equipment, Training and Sponsors. It clears when the screen is opened and returns only for something new: a newly affordable training level, a better free agent or piece of gear within reach, a new sponsor or an ended contract (`MenuDot`, `MenuDotRules`; style `Menu Dot.prefab`). Decide whether unspent skill points get one too.
+    - [x] The starter Wooden Handle gave -40 sweep strength and endurance; set to zero (Dec 1).
 - [ ] **Club night screen** (built Nov 29, check it; restyle the `ClubRace` object in Tourny_Home_1): +/- in place of the next opponent, and the club championship race under tonight's standings, drawn with the same rows (Nov 30).
 - [ ] **No skipped weeks** (built Nov 30, play test): Tallinn moved beside the Club Championship (week 9); Late Season Championship moved to week 18; club nights in weeks 15-18 for anyone without a championship that week. Sit-out cards removed.
 - [ ] **Match saving fixes** (Nov 30, check by hand): single knockout games now save between ends; a tie no longer lengthens later games; clubmates in a championship skip your club night.
@@ -87,7 +89,7 @@ Last updated Nov 30 2026. Tick things off here; detail lives in `SESSION_HANDOFF
 ## 3. Ice
 
 - [ ] ICE button shows when it should on a phone: after your shot, before it, during the other team's turn; never blocks a throw or a sweep.
-- [ ] The menu and "last time here" dialog fit every screen size.
+- [ ] The ICE menu, practice offer, ice board and coach prompt fit every screen size.
 - [ ] Reads carry across ends, games, seasons and quit-and-resume.
 - [ ] AI Reads Ice play test: it should miss early and settle down.
 - [ ] Decide: how much ice reading matters; sliders or one-tap "faster / slower, more / less curl" after a shot.
