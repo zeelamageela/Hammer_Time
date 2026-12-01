@@ -39,6 +39,9 @@ public static class TrainingAids
 
     public static bool DotsUnlocked { get { return levels == null || TrainingCatalog.DotsUnlocked(levels); } }
 
+    /// <summary>Ice Read pips from training (all of them when ungated).</summary>
+    public static int IceReadPips { get { return levels == null ? 2 : TrainingCatalog.IceReadPips(levels); } }
+
     public static bool TimingUnlocked { get { return levels == null || TrainingCatalog.TimingUnlocked(levels); } }
 
     /// <summary>How many points of a path (which runs up the sheet) lie at or below y = reachY; at least 2 if the path has them (a line needs two).</summary>

@@ -359,6 +359,17 @@ public class GameManager : MonoBehaviour
 
             yield return new WaitUntil(() => rockList.Count == 16);
 
+            // practice from the event's home screen: the rocks are set out, thrown, and the sheet is left
+            if (PracticeSession.Active)
+            {
+                rockBar.ResetBar(redHammer);
+                rockBar.EndUpdate(yellowScore, redScore);
+                yield return new WaitUntil(() => rockBar.rockListUI.Count == 16);
+                cm.HouseView();
+                yield return PracticeStones.Practice(this);
+                yield break;
+            }
+
             // TUTORIAL HOOK: Replace simulation loop with pre-configured rock placement
             TutorialGameManager tutorialGM = TutorialGameManager.Instance;
             if (tutorialGM != null && tutorialGM.isTutorialGame)
@@ -635,6 +646,18 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
+    #region Practice Stones
+    /// <summary>A practice rock has stopped: put away the aim and the shooter, and look at the house.</summary>
+    public void EndPracticeThrow()
+    {
+        TrajectoryLine line = FindAnyObjectByType<TrajectoryLine>();
+        if (line != null) line.HideTrajectoryLine();
+        if (shooterGO != null) Destroy(shooterGO);
+        state = GameState.CHECKSCORE;
+        cm.HouseView();
+    }
+    #endregion
+
     #region Turns
     public void OnRedTurn()
     {
@@ -809,6 +832,8 @@ public class GameManager : MonoBehaviour
         rm.GetComponent<Sweep>().ExitSweepZone();
 
         GameLog.Info("redRock at Rest");
+
+        if (PracticeStones.Throwing) { PracticeStones.ThrowDone(); yield break; }
         
         // Hide trajectory line at end of turn (will be redrawn when next player turn starts)
         TrajectoryLine trajectoryLine = FindAnyObjectByType<TrajectoryLine>();
@@ -1017,6 +1042,8 @@ public class GameManager : MonoBehaviour
         }
 
         rm.GetComponent<Sweep>().ExitSweepZone();
+
+        if (PracticeStones.Throwing) { PracticeStones.ThrowDone(); yield break; }
 
         // Hide trajectory line at end of turn (will be redrawn when next player turn starts)
         TrajectoryLine trajectoryLine = FindAnyObjectByType<TrajectoryLine>();

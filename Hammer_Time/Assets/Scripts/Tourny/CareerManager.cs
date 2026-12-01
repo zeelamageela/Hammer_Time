@@ -985,6 +985,13 @@ public class CareerManager : MonoBehaviour
             return;
         }
 
+        // practice stones play on borrowed game settings (see PracticeSession): the save must not see them
+        if (PracticeSession.Active)
+        {
+            GameLog.Info("[CareerManager] SaveCareer skipped: practice stones");
+            return;
+        }
+
         // A quick test (Q) borrows the career's stats and training: never write those into the save
         if (QuickTestGame.SessionActive)
         {
@@ -1435,6 +1442,7 @@ public class CareerManager : MonoBehaviour
     {
         GameLog.Info("Tourny Results in CM");
         GameSettingsPersist gsp = FindFirstObjectByType<GameSettingsPersist>();
+        IceKnowledge.NoteEventFinished();   // while currentTourny still names the event
         TournyManager tm = FindFirstObjectByType<TournyManager>();
         
         // CRITICAL FIX: Mark tournament as complete in CM arrays IMMEDIATELY

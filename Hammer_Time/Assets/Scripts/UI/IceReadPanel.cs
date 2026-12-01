@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// The player's ice menu (see PlayerRead): an ICE button, there whenever the sheet is quiet (after a shot as much as before one),
-/// that opens speed and curl settings, and the question about last visit's notes. Built in code so no scene has to contain it; move things by the numbers in Build.
+/// that opens speed and curl settings. Built in code so no scene has to contain it; move things by the numbers in Build.
 /// </summary>
 public class IceReadPanel : MonoBehaviour
 {
@@ -15,14 +15,17 @@ public class IceReadPanel : MonoBehaviour
     static readonly Color Ink = new Color(0.95f, 0.91f, 0.87f, 1f);
 
     GameManager gm;
-    TMP_FontAsset font;
-    RectTransform openButton, panel, dialog;
+    static TMP_FontAsset font;
+    RectTransform openButton, panel;
     Slider speedSlider, curlSlider;
-    TMP_Text speedText, curlText, notesText;
+    TMP_Text speedText, curlText;
+    RectTransform iceBox;
+    IceReadout readout;
 
     /// <summary>Called as each turn starts.</summary>
     public static void OnTurn(GameManager game)
     {
+        PracticeStones.OnTurn();
         if (!PlayerRead.Active) return;
         PlayerRead.Prepare();
         if (instance == null)
@@ -36,10 +39,16 @@ public class IceReadPanel : MonoBehaviour
     /// <summary>Whether a touch here belongs to this menu, so it must not pick up the rock.</summary>
     public static bool Blocks(Vector2 screen)
     {
+        if (PracticeStones.Blocks(screen)) return true;
         if (instance == null) return false;
-        if (instance.dialog.gameObject.activeInHierarchy) return true;
-        return Over(instance.openButton, screen) || Over(instance.panel, screen);
+        return Over(instance.openButton, screen) || Over(instance.panel, screen) || Over(instance.iceBox, screen);
     }
+
+    /// <summary>Whether the settings are open.</summary>
+    public static bool IsOpen { get { return instance != null && instance.panel.gameObject.activeSelf; } }
+
+    /// <summary>Opens the settings, if there is a game they can open over.</summary>
+    public static void OpenNow() { if (instance != null && instance.Playing()) instance.Open(); }
 
     static bool Over(RectTransform rect, Vector2 screen)
     {
@@ -89,23 +98,10 @@ public class IceReadPanel : MonoBehaviour
         bool playing = Playing();
         bool inHand = playing && InHand();
         bool offered = playing && Offered(gm.state, inHand, RockMoving());
-        // the notes are asked about before the player's own shot, and until then there is nothing to adjust
-        bool asking = offered && PlayersTurn() && PlayerRead.NotesWaiting;
-        if (asking && !dialog.gameObject.activeSelf)
-        {
-            var note = PlayerRead.LastNotes;
-            notesText.text = IceConditions.Describe(note.speed, note.curl) + "\n" + Weight(IceUnits.Seconds(note.speed)) + "    "
-                + Bend(IceUnits.Feet(note.curl));
-        }
-        dialog.gameObject.SetActive(asking);
         // once open it stays open through the other team's shot, until Done or the player picks up their rock
-        if (!playing || inHand || asking) panel.gameObject.SetActive(false);
-        openButton.gameObject.SetActive(offered && !PlayerRead.NotesWaiting && !panel.gameObject.activeSelf);
+        if (!playing || inHand) panel.gameObject.SetActive(false);
+        openButton.gameObject.SetActive(offered && !panel.gameObject.activeSelf && !PracticeStones.DialogOpen);
     }
-
-    static string Weight(float seconds) { return "weight " + seconds.ToString("0.0") + " s"; }
-
-    static string Bend(float feet) { return "curl " + feet.ToString("0.0") + " ft"; }
 
     void Open()
     {
@@ -113,6 +109,7 @@ public class IceReadPanel : MonoBehaviour
         speedSlider.SetValueWithoutNotify(Mathf.Round(IceUnits.Seconds(PlayerRead.Speed) * 10f));
         curlSlider.SetValueWithoutNotify(Mathf.Round(IceUnits.Feet(PlayerRead.Curl) * 10f));
         Relabel();
+        readout.ShowNow();
         panel.gameObject.SetActive(true);
         openButton.gameObject.SetActive(false);
     }
@@ -137,10 +134,16 @@ public class IceReadPanel : MonoBehaviour
 
     // ---- building ----
 
+    /// <summary>The game's font, as the timing panel has it.</summary>
+    internal static void FindFont()
+    {
+        var timing = Resources.Load<TimingPanel>(TimingPanel.ResourceName);
+        if (timing != null && timing.weightName != null) font = timing.weightName.font;
+    }
+
     void Build()
     {
-        var timing = Resources.Load<TimingPanel>(TimingPanel.ResourceName);   // the game's font, as the timing panel has it
-        if (timing != null && timing.weightName != null) font = timing.weightName.font;
+        FindFont();
 
         var canvas = gameObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -161,21 +164,26 @@ public class IceReadPanel : MonoBehaviour
         Words(panel, "button draw: hog to hog seconds, and feet of curl", new Vector2(0f, 207f), new Vector2(860f, 45f), 34f);
         speedText = Row(panel, 100f, IceUnits.MinSeconds, IceUnits.MaxSeconds, out speedSlider);
         curlText = Row(panel, -80f, IceUnits.MinFeet, IceUnits.MaxFeet, out curlSlider);
-        Press(panel, "Venue average", middle, new Vector2(-215f, -235f), new Vector2(400f, 100f), ResetToAverage);
+        Press(panel, TeamRead.Enabled ? "Team's guess" : "Venue average", middle, new Vector2(-215f, -235f), new Vector2(400f, 100f), ResetToAverage);
         Press(panel, "Done", middle, new Vector2(215f, -235f), new Vector2(400f, 100f), () => panel.gameObject.SetActive(false));
 
-        // the whole screen, so nothing else can be touched until it is answered
-        dialog = Box(transform, "Notes", middle, Vector2.zero, new Vector2(4000f, 4000f));
-        dialog.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.6f);
-        var card = Box(dialog, "Card", middle, new Vector2(0f, 200f), new Vector2(920f, 560f));
-        Words(card, "LAST TIME HERE", new Vector2(0f, 190f), new Vector2(860f, 90f), 64f);
-        notesText = Words(card, "", new Vector2(0f, 40f), new Vector2(860f, 170f), 50f);
-        Press(card, "Use these notes", middle, new Vector2(-215f, -170f), new Vector2(400f, 120f), PlayerRead.UseNotes);
-        Press(card, "Start fresh", middle, new Vector2(215f, -170f), new Vector2(400f, 120f), PlayerRead.StartFresh);
+        // what the team can tell about this ice, above the settings (it opens and closes with them)
+        iceBox = Box(panel, "Ice", middle, new Vector2(0f, 435f), new Vector2(920f, 240f));
+        readout = Readout(iceBox, Vector2.zero, 0.65f);
 
         openButton.gameObject.SetActive(false);
         panel.gameObject.SetActive(false);
-        dialog.gameObject.SetActive(false);
+    }
+
+    /// <summary>A copy of the Ice Readout prefab, shrunk to fit.</summary>
+    internal static IceReadout Readout(Transform parent, Vector2 at, float scale)
+    {
+        IceReadout made = Instantiate(Resources.Load<IceReadout>(IceReadout.ResourceName), parent, false);
+        var rect = (RectTransform)made.transform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = at;
+        rect.localScale = new Vector3(scale, scale, 1f);
+        return made;
     }
 
     /// <summary>A label over a slider with a one-step button at each end.</summary>
@@ -201,7 +209,7 @@ public class IceReadPanel : MonoBehaviour
         return label;
     }
 
-    static void Place(RectTransform rect, Transform parent, Vector2 anchor, Vector2 at, Vector2 size)
+    internal static void Place(RectTransform rect, Transform parent, Vector2 anchor, Vector2 at, Vector2 size)
     {
         rect.SetParent(parent, false);
         rect.anchorMin = rect.anchorMax = anchor;
@@ -209,7 +217,7 @@ public class IceReadPanel : MonoBehaviour
         rect.sizeDelta = size;
     }
 
-    static RectTransform Box(Transform parent, string name, Vector2 anchor, Vector2 at, Vector2 size)
+    internal static RectTransform Box(Transform parent, string name, Vector2 anchor, Vector2 at, Vector2 size)
     {
         var go = new GameObject(name, typeof(RectTransform), typeof(Image));
         Place((RectTransform)go.transform, parent, anchor, at, size);
@@ -217,7 +225,7 @@ public class IceReadPanel : MonoBehaviour
         return (RectTransform)go.transform;
     }
 
-    RectTransform Press(Transform parent, string text, Vector2 anchor, Vector2 at, Vector2 size, UnityEngine.Events.UnityAction action)
+    internal static RectTransform Press(Transform parent, string text, Vector2 anchor, Vector2 at, Vector2 size, UnityEngine.Events.UnityAction action)
     {
         var box = Box(parent, text, anchor, at, size);
         box.GetComponent<Image>().color = ButtonColour;
@@ -226,7 +234,7 @@ public class IceReadPanel : MonoBehaviour
         return box;
     }
 
-    TMP_Text Words(Transform parent, string text, Vector2 at, Vector2 size, float fontSize)
+    internal static TMP_Text Words(Transform parent, string text, Vector2 at, Vector2 size, float fontSize)
     {
         var go = new GameObject("Text", typeof(RectTransform));
         Place((RectTransform)go.transform, parent, new Vector2(0.5f, 0.5f), at, size);

@@ -1110,6 +1110,7 @@ public class TrajectoryLine : MonoBehaviour
         lr.startWidth = 0.075f;
         lr.endWidth = 0.075f;
         if (Reading && aimed) GradeRead();
+        if (!aiTurn && aimed) PracticeStones.NoteThrow(launcher.transform.position, aimedThrow, aimedInTurn);
         aimed = false;
         
         // KEEP trajectory dots visible during rock movement

@@ -186,6 +186,9 @@ public static class TrainingCatalog
     /// <summary>The split and hog-to-hog timing ranges come with On-Ice Training level 2.</summary>
     public static bool TimingUnlocked(int[] owned) { return Owned(owned, TrainingTrack.OnIce) >= 2; }
 
+    /// <summary>Ice Read pips (see IceKnowledge): one at On-Ice Training level 2, another at level 4.</summary>
+    public static int IceReadPips(int[] owned) { int level = Owned(owned, TrainingTrack.OnIce); return (level >= 2 ? 1 : 0) + (level >= 4 ? 1 : 0); }
+
     /// <summary>The y the trajectory line is drawn up to (infinity = the full line).</summary>
     public static float LineReachY(int[] owned) { return LineReaches[Owned(owned, TrainingTrack.OnIce)]; }
 

@@ -53,7 +53,8 @@ public static class AiRead
         // thrown half of them
         int perEnd = gm.rocksPerTeam * 2;
         int thrown = Mathf.Max(0, gm.endCurrent) * perEnd + Mathf.Max(0, rockCurrent - (16 - perEnd));
-        float seen = thrown * 0.5f * (1f + 0.5f);
+        // its practice rocks before the game count as its own
+        float seen = thrown * 0.5f * (1f + 0.5f) + PracticeStones.ComputerRocks(gm);
 
         string team = gm.rockList[rockCurrent].rockInfo.teamName ?? "";
         int lean = 17;

@@ -62,8 +62,12 @@ public class AudioManager : MonoBehaviour
         hm.maxVol = maxVol;
     }
 
+    /// <summary>The background mix last asked for.</summary>
+    public int CurrentBG { get; private set; }
+
     public void PlayBG(int scenario)
     {
+        CurrentBG = scenario;
         hm = GetComponent<HammerMixer>();
 
         //Debug.Log("BG Scenario is " + scenario);

@@ -5,8 +5,8 @@ using UnityEngine;
 /// weight call and expected times). The rock itself, and the computer's shots, stay on the real ice (RockPhysicsSettings), so a
 /// wrong read misses the same way every time until it is corrected.
 ///
-/// With Venue Ice on, a read is kept for each event: it carries across ends and games, and on a later visit the player is asked
-/// whether to start from those notes. It starts at the average for that kind of venue.
+/// With Venue Ice on, a read is kept for each event: it carries across ends and games, and a later visit starts from it. The first
+/// visit starts at the average for that kind of venue, moved toward the real ice by a skilled team (see TeamRead).
 ///
 /// A tester option for now (pause menu: Adjustable Line).
 /// </summary>
@@ -36,16 +36,16 @@ public static class PlayerRead
     public static float Speed { get; private set; } = 1f;
     public static float Curl { get; private set; } = 1f;
 
-    /// <summary>The average for the kind of venue: where a read starts.</summary>
+    /// <summary>Where a read starts: the average for the kind of venue, or the team's better guess.</summary>
     public static float StartSpeed { get; private set; } = 1f;
     public static float StartCurl { get; private set; } = 1f;
 
-    /// <summary>Notes from an earlier visit are waiting for the player to take or leave.</summary>
-    public static bool NotesWaiting { get; private set; }
-    public static Note LastNotes { get; private set; }
+    /// <summary>The read is still the one carried over from notes made at this event.</summary>
+    public static bool Remembered { get; private set; }
 
     static string place;     // where the read belongs: null = nowhere (not remembered)
     static int visit;
+    static float teamShare;
     static bool prepared;
 
     /// <summary>Settles which read applies to the game being played. Cheap to call every turn.</summary>
@@ -53,25 +53,34 @@ public static class PlayerRead
     {
         string here = null;
         int now = 0;
-        float speed = 1f, curl = 1f;
+        float speed = 1f, curl = 1f, share = 0f;
         if (VenueIce.Enabled)
         {
             VenueIce.Identify(out int background, out int seed, out int venue, out now);
             here = "IceRead_" + seed + "_" + venue;
             VenueIce.KindIce(background, out speed, out curl);
+            share = TeamRead.ShareNow();
+            if (share > 0f)
+            {
+                VenueIce.Current(out float realSpeed, out float realCurl);
+                speed = Mathf.Lerp(speed, realSpeed, share);
+                curl = Mathf.Lerp(curl, realCurl, share);
+            }
         }
-        if (prepared && here == place && now == visit) return;
+        if (prepared && here == place && now == visit && Mathf.Approximately(share, teamShare)) return;
 
         prepared = true;
         place = here;
         visit = now;
+        teamShare = share;
         StartSpeed = Speed = speed;
         StartCurl = Curl = curl;
-        NotesWaiting = false;
+        Remembered = false;
 
         if (here == null || !TryUnpack(Load(here), out Note note)) return;
-        if (note.visit == now) { Speed = note.speed; Curl = note.curl; }
-        else { LastNotes = note; NotesWaiting = true; }
+        Speed = note.speed;
+        Curl = note.curl;
+        Remembered = true;
     }
 
     /// <summary>The player's new read; remembered for this event.</summary>
@@ -79,7 +88,7 @@ public static class PlayerRead
     {
         Speed = Mathf.Clamp(speed, MinSpeed, MaxSpeed);
         Curl = Mathf.Clamp(curl, MinCurl, MaxCurl);
-        NotesWaiting = false;
+        Remembered = false;
         if (place == null) return;
         try
         {
@@ -88,8 +97,6 @@ public static class PlayerRead
         }
         catch { }
     }
-
-    public static void UseNotes() { Set(LastNotes.speed, LastNotes.curl); }
 
     public static void StartFresh() { Set(StartSpeed, StartCurl); }
 

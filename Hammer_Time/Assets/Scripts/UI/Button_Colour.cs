@@ -26,6 +26,12 @@ public class Button_Colour : MonoBehaviour
     public float waitTime;
     public int orderNo;
     public bool writeOn;
+    [Tooltip("Leave the label's own colour alone (for a solid button, where a label tinted to match would vanish).")]
+    public bool keepLabelColour;
+    [Tooltip("Go back to the resting look when the button is hidden (for a button that is hidden by its own click).")]
+    public bool resetWhenHidden;
+
+    bool started, waiting;
 
     private void Awake()
     {
@@ -62,10 +68,41 @@ public class Button_Colour : MonoBehaviour
     {
         am = FindObjectOfType<AudioManager>();
         button.image.color = colour1;
+        started = true;
+        shadowPos = new Vector2(-15f, -15f);
+        if (main == null) return;
 
         mainPos1 = main.rectTransform.anchoredPosition;
         mainPos2 = new Vector2(main.rectTransform.anchoredPosition.x - 15f, main.rectTransform.anchoredPosition.y - 15f);
-        shadowPos = new Vector2(-15f, -15f);
+        // such a button keeps the shadow it was given in the editor
+        if (resetWhenHidden && main.TryGetComponent(out Shadow drop)) shadowPos = drop.effectDistance;
+    }
+
+    void OnDisable()
+    {
+        // hiding the button stops the wait below before it can unlock the button again
+        if (waiting)
+        {
+            waiting = false;
+            button.interactable = true;
+        }
+        if (!resetWhenHidden || !started) return;
+        button.image.color = colour1;
+        Label(mainPos1, shadowPos);
+        Tint(colour1);
+    }
+
+    // the label and its shadow are both optional
+    void Label(Vector2 position, Vector2 shadow)
+    {
+        if (main == null) return;
+        main.rectTransform.anchoredPosition = position;
+        if (main.TryGetComponent(out Shadow drop)) drop.effectDistance = shadow;
+    }
+
+    void Tint(Color colour)
+    {
+        if (main != null && !keepLabelColour) main.color = colour;
     }
 
     private void Update()
@@ -82,22 +119,19 @@ public class Button_Colour : MonoBehaviour
             case 0:
                 //Normal Selection State
                 button.image.color = colour1;
-                main.rectTransform.anchoredPosition = mainPos1;
-                main.color = colour1;
-                main.gameObject.GetComponent<Shadow>().effectDistance = shadowPos;
+                Label(mainPos1, shadowPos);
+                Tint(colour1);
                 break;
             case 1:
                 //Highlighted Selection State
                 button.image.color = colour1;
-                main.rectTransform.anchoredPosition = mainPos1;
-                main.gameObject.GetComponent<Shadow>().effectDistance = shadowPos;
+                Label(mainPos1, shadowPos);
                 break;
             case 2:
                 //Pressed Selection State
                 button.image.color = colour2;
-                main.rectTransform.anchoredPosition = mainPos2;
-                main.color = colour2;
-                main.gameObject.GetComponent<Shadow>().effectDistance = Vector2.zero;
+                Label(mainPos2, Vector2.zero);
+                Tint(colour2);
                 HapticPatterns.PlayPreset(HapticPatterns.PresetType.Selection);
                 if (am != null)
                     am.Play("Button");
@@ -105,14 +139,12 @@ public class Button_Colour : MonoBehaviour
             case 3:
                 //Selected Selection State
                 button.image.color = colour2;
-                main.rectTransform.anchoredPosition = mainPos1;
-                main.gameObject.GetComponent<Shadow>().effectDistance = shadowPos;
+                Label(mainPos1, shadowPos);
                 break;
             case 4:
                 //Disabled Selection State
                 button.image.color = colour3;
-                main.rectTransform.anchoredPosition = mainPos1;
-                main.gameObject.GetComponent<Shadow>().effectDistance = shadowPos;
+                Label(mainPos1, shadowPos);
                 break;
         }
 
@@ -123,7 +155,9 @@ public class Button_Colour : MonoBehaviour
     IEnumerator EnableButtonAfterDelay(float delay)
     {
         button.interactable = false;
+        waiting = true;
         yield return new WaitForSeconds(delay);
+        waiting = false;
         button.interactable = true;
     }
 
@@ -133,24 +167,28 @@ public class Button_Colour : MonoBehaviour
         if (button.image.color == colour1)
         {
             button.image.color = colour2;
-            main.rectTransform.anchoredPosition = mainPos2;
-            main.color = colour2;
-            main.gameObject.GetComponent<Shadow>().effectDistance = Vector2.zero;
+            Label(mainPos2, Vector2.zero);
+            Tint(colour2);
         }
 
         //if (!button.isActiveAndEnabled)
         //    button.gameObject.SetActive(true);
         button.interactable = false;
+        waiting = true;
 
         if (button.isActiveAndEnabled)
             StartCoroutine(ButtonWait());
         else
+        {
+            waiting = false;
             button.interactable = true;
+        }
     }
 
     IEnumerator ButtonWait()
     {
         yield return new WaitForSeconds(waitTime);
+        waiting = false;
         button.interactable = true;
     }
 

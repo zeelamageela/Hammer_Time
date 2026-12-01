@@ -13,7 +13,7 @@ public static class ReadGrade
     public static readonly Color Yellow = new Color(0.98f, 0.78f, 0.05f);
     public static readonly Color Red = new Color(0.90f, 0.12f, 0.12f);
 
-    const float BackOfHouseY = 8.5f;
+    public const float BackOfHouseY = 8.5f;
 
     /// <param name="weightVelocity">The throw as aimed (weight units).</param>
     public static float MissFeet(Vector2 launcher, Vector2 weightVelocity, bool inTurn, RockPhysicsProfile read, RockPhysicsProfile real)
@@ -30,7 +30,7 @@ public static class ReadGrade
     }
 
     /// <summary>Where the throw ends up: at rest, or where it crosses the back of the house.</summary>
-    static Vector2 Finish(Vector2 launcher, Vector2 weightVelocity, bool inTurn, RockPhysicsProfile p)
+    public static Vector2 Finish(Vector2 launcher, Vector2 weightVelocity, bool inTurn, RockPhysicsProfile p)
     {
         const float dt = 0.02f;
         RockState rock = RockPhysics.Launch(launcher, p.LaunchVelocityFromWeightVelocity(weightVelocity), p);

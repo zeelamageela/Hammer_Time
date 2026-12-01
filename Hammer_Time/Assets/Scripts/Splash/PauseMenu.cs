@@ -52,6 +52,27 @@ public class PauseMenu : MonoBehaviour
             RefreshExperimentLabels();
         });
         BuildExperimentToggle("AI Read Toggle", () => "AI Reads Ice", () => AiRead.Enabled, on => { AiRead.Enabled = on; });
+        BuildExperimentToggle("Team Read Toggle", () => "Team Read", () => TeamRead.Enabled, on =>
+        {
+            TeamRead.Enabled = on;
+            if (on)   // it needs a venue to guess at and a line to show it
+            {
+                VenueIce.Enabled = true;
+                PlayerRead.Enabled = true;
+            }
+            PlayerRead.Prepare();
+            RefreshExperimentLabels();
+        });
+        BuildExperimentToggle("Practice Stones Toggle", () => "Practice Stones", () => PracticeStones.Enabled, on =>
+        {
+            PracticeStones.Enabled = on;
+            if (!on) return;
+            // practising is for reading the venue's ice: switch those on with it (their boxes show it next time the game loads)
+            VenueIce.Enabled = true;
+            PlayerRead.Enabled = true;
+            IceReadPanel.OnTurn(FindFirstObjectByType<GameManager>());
+            RefreshExperimentLabels();
+        });
         TidyMenu();
     }
 
