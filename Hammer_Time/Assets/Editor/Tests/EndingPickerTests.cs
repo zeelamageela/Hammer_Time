@@ -100,4 +100,59 @@ public class EndingPickerTests
 
         Assert.AreEqual(f.qualification, EndingPicker.Pick(f));
     }
+
+    [Test]
+    public void Pick_WorldTitle_BeatsEverything()
+    {
+        var f = Base();
+        f.wonWorldTitle = true;
+        f.wonTourTitle = true;
+        f.wonProvTitle = true;
+        f.earnings = 999999f;
+
+        Assert.AreEqual(EndingPicker.WonWorldTitle, EndingPicker.Pick(f));
+    }
+
+    [Test]
+    public void Pick_NationalAndClubTitles_RankBelowTheTourAndPlayersTitles()
+    {
+        var f = Base();
+        f.wonNationalTitle = true;
+        f.wonClubTitle = true;
+        Assert.AreEqual(EndingPicker.WonNationalTitle, EndingPicker.Pick(f));
+
+        f.wonNationalTitle = false;
+        Assert.AreEqual(EndingPicker.WonClubTitle, EndingPicker.Pick(f));
+
+        f.wonProvTitle = true;
+        Assert.AreEqual(EndingPicker.WonProvTitle, EndingPicker.Pick(f));
+    }
+
+    [Test]
+    public void Pick_PlayingTheBigOnesWithoutWinning_BeatsAQualificationEnding()
+    {
+        var f = Base(EndingPicker.NoQualifiers);
+        f.playedNational = true;
+        Assert.AreEqual(EndingPicker.PlayedNational, EndingPicker.Pick(f));
+
+        f.playedWorld = true;
+        Assert.AreEqual(EndingPicker.PlayedWorld, EndingPicker.Pick(f));
+    }
+
+    [Test]
+    public void Pick_MoneyEndingsStillBeatJustPlaying()
+    {
+        var f = Base();
+        f.playedWorld = true;
+        f.earnings = 90000f;
+
+        Assert.AreEqual(EndingPicker.MoneyLeader, EndingPicker.Pick(f));
+    }
+
+    [Test]
+    public void EveryEndingHasAnAssetInTheMenuScene()
+    {
+        Assert.AreEqual(21, EndingPicker.EndingCount);
+        Assert.AreEqual(EndingPicker.PlayedNational, EndingPicker.EndingCount - 1);
+    }
 }

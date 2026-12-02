@@ -15,7 +15,7 @@ MonoBehaviour:
   characterName: Coach
   dialogueLines:
   - Now THAT'S a season, {PLAYER_NAME}.  This is what all the hard work was for!
-  - Team {TEAM_NAME} has made {EARNINGS} and finshed with a {CAREER_RECORD} record.
+  - Team {TEAM_NAME} has made {EARNINGS} and finished with a {CAREER_RECORD} record.
   - Congrats on both championships!  Can you do it again?
   pauseGame: 0
   autoAdvanceDelay: 0

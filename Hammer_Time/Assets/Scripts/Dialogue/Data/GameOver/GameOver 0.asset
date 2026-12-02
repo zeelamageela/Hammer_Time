@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   characterName: Coach
   dialogueLines:
-  - We couldn't pay, {PLAYER_NAME}, so that's the end of this season.
-  - Team {TEAM_NAME} only made {EARNINGS} and finished with a {CAREER_RECORD} record.
-  - Only way is up from here!
+  - 'That''s the season, {PLAYER_NAME}. We never found our way into a qualifier.'
+  - Team {TEAM_NAME} made {EARNINGS} and finished with a {CAREER_RECORD} record.
+  - Every skip starts somewhere. Let's get back out there and fix it.
   pauseGame: 0
   autoAdvanceDelay: 0
   useTextReplacement: 1

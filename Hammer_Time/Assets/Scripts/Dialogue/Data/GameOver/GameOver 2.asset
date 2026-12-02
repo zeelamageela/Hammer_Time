@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   characterName: Coach
   dialogueLines:
-  - We ran out of money, {PLAYER_NAME}.  We're gonna have to do better!
-  - Team {TEAM_NAME} only made {EARNINGS} and finished with a {CAREER_RECORD} record.
-  - Only way is up from here!
+  - 'We made the Tour Championship, {PLAYER_NAME}. That''s not nothing.'
+  - Team {TEAM_NAME} made {EARNINGS} and finished with a {CAREER_RECORD} record.
+  - We didn't bring the trophy home. Next year, we do.
   pauseGame: 0
   autoAdvanceDelay: 0
   useTextReplacement: 1

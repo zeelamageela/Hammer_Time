@@ -60,10 +60,10 @@ Last updated Nov 30 2026. Tick things off here; detail lives in `SESSION_HANDOFF
     - [x] **Quit and Continue** (fixed Nov 29, confirmed by automated play): the career screen read a blank duplicate of the game settings, so Continue could go to the hub; and week 1 re-picked the team whenever the hub loaded.
     - [ ] Early money: a new career starts with $1,000 and $300 weekly costs; one automated career was broke after four weeks.
     - [ ] Calendar questions (audit, Nov 28): Qualifier 2 is in Russia; LA Open fee $1,000; Tallinn purse $50,000; Big Ben's has no dialogue.
-    - [ ] Endings 0 and 2 say the team ran out of money when it did not; ending 12 says World Champion for a Players' win.
+    - [x] Endings 0 and 2 said the team ran out of money when it did not; ending 12 said World Champion for a Players' win (fixed Dec 2).
     - [ ] **Championship rules** (built Nov 29, play test; `Championships.cs`). Club: best three club nights of weeks 2-8 at 2 points a win, ties on point difference. Late Season: the same for weeks 11-17, played in week 18, not for World teams (Nov 30). National: 8 club champions + next 4 on money. World: national champion + best of each other country. Tour: top 6 points with a qualifier. Players': top 8 money. Missed ones are played out and shown on a card that passes the week.
     - [ ] Club night record and qualifying places: shown on the club night screen (Nov 29); decide whether the hub needs them too.
-    - [ ] Season endings do not mention the National or World titles (needs dialogue).
+    - [x] Season endings now cover the Club, National and World titles and playing the National and World finals: endings 16-20, picked in `EndingPicker` (Dec 2, all 21 endings shown by automated play). The game-over dialogue was also being hidden by the dialogue system's own start-up; it now waits a frame.
     - [ ] Main menu trophy cabinet: all 24 cups added and matched to the events (Nov 29); check Row3 fits on a phone.
     - [ ] Check the new championship purses (defaults: 5,000 / 3,000 / 60,000 / 200,000) and set a World location.
     - [ ] Remove the old schedule code: the game is unlaunched, so old careers need no support.

@@ -3,6 +3,7 @@ using System;
 /// <summary>
 /// Chooses which game-over ending (index into GameOverDialogue.endings) a finished season gets.
 /// Numbers 0-5 are the original endings and 6-9 belong to the debug-only circuit modes, so the newer tiers start at 10.
+/// 16-20 are the Club, National and World championship endings.
 /// </summary>
 public static class EndingPicker
 {
@@ -22,7 +23,14 @@ public static class EndingPicker
     public const int MoneyLeader = 14;      // career earnings top every other team in the league
     public const int BigMoney = 15;         // career earnings reached BigMoneyEarnings
 
-    public const int EndingCount = 16;
+    // Titles and rounds of the added championships.
+    public const int WonWorldTitle = 16;
+    public const int WonNationalTitle = 17;
+    public const int WonClubTitle = 18;     // the Club or the Late Season Club Championship
+    public const int PlayedWorld = 19;      // was in the World Championship field and did not win it
+    public const int PlayedNational = 20;   // was in the National Championship field and did not win it
+
+    public const int EndingCount = 21;
 
     // Tuning knob: "made a lot of money" for the BigMoney ending.
     public const float BigMoneyEarnings = 250000f;
@@ -32,6 +40,11 @@ public static class EndingPicker
         public int qualification;       // result of Qualification(...)
         public bool wonTourTitle;
         public bool wonProvTitle;
+        public bool wonWorldTitle;
+        public bool wonNationalTitle;
+        public bool wonClubTitle;
+        public bool playedWorld;
+        public bool playedNational;
         public float earnings;          // the player's career earnings
         public float bestLeagueRival;   // highest earnings among the other teams in the league
         public float bestRecord;        // highest career earnings on the leaderboard before this career (0 if none)
@@ -50,12 +63,17 @@ public static class EndingPicker
     // qualification ending, so the original endings stay as the floor.
     public static int Pick(Facts f)
     {
+        if (f.wonWorldTitle) return WonWorldTitle;
         if (f.wonTourTitle && f.wonProvTitle) return WonBothTitles;
         if (f.bestRecord > 0f && f.earnings > f.bestRecord) return MoneyRecord;
         if (f.wonTourTitle) return WonTourTitle;
         if (f.wonProvTitle) return WonProvTitle;
+        if (f.wonNationalTitle) return WonNationalTitle;
+        if (f.wonClubTitle) return WonClubTitle;
         if (f.earnings > f.bestLeagueRival && f.earnings > 0f) return MoneyLeader;
         if (f.earnings >= BigMoneyEarnings) return BigMoney;
+        if (f.playedWorld) return PlayedWorld;
+        if (f.playedNational) return PlayedNational;
         return f.qualification;
     }
 }

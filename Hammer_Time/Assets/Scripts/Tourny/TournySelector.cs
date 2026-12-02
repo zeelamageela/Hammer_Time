@@ -602,6 +602,7 @@ public class TournySelector : MonoBehaviour
             activeTournies[slot] = locals[select];
         }
 
+        Debug.Log("[Ending] week " + cm.week + " offer check: cash " + cm.cash + ", weekly cost " + cm.costPerWeek + ", offered " + string.Join(", ", System.Array.ConvertAll(activeTournies, t => t == null ? "none" : t == emptyTourny ? "empty" : t.name + " $" + t.entryFee)));
         if (cm.week > 1 && !TournyFees.AnyAffordable(activeTournies, emptyTourny, cm.costPerWeek, cm.cash))
             BeginEnding(5);
         else
@@ -1406,6 +1407,7 @@ public class TournySelector : MonoBehaviour
     {
         if (endingStarted) return;
         endingStarted = true;
+        Debug.Log("[Ending] begins: ending " + ending + ", week " + cm.week + ", cash " + cm.cash);
 
         StorylineManager slm = FindFirstObjectByType<StorylineManager>();
         if (slm != null) slm.EndOfGame(ending);
@@ -1437,11 +1439,19 @@ public class TournySelector : MonoBehaviour
                 record = e.earnings;
         }
 
+        ChampionshipBook book = cm.championshipBook ?? new ChampionshipBook();
+        int me = cm.playerTeamIndex;
+
         return EndingPicker.Pick(new EndingPicker.Facts
         {
             qualification = qualification,
             wonTourTitle = tourChampionship != null && tourChampionship.trophyWon,
             wonProvTitle = provChampionship != null && provChampionship.trophyWon,
+            wonWorldTitle = book.Champion(Championships.World) == me,
+            wonNationalTitle = book.Champion(Championships.National) == me,
+            wonClubTitle = book.Champion(Championships.Club) == me || book.Champion(Championships.LateClub) == me,
+            playedWorld = book.Field(Championships.World)?.Contains(me) == true,
+            playedNational = book.Field(Championships.National)?.Contains(me) == true,
             earnings = cm.earnings,
             bestLeagueRival = rival,
             bestRecord = record,
@@ -1454,6 +1464,7 @@ public class TournySelector : MonoBehaviour
         yield return null;
 
         cm.EndCareer();
+        Debug.Log("[Ending] career ended, loading SplashMenu (endScenario " + cm.endScenario + ")");
         SceneManager.LoadScene("SplashMenu");
     }
 

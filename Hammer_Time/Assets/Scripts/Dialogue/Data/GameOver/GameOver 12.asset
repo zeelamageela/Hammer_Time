@@ -14,11 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   characterName: Coach
   dialogueLines:
-  - How does it feel to be World Champion, {PLAYER_NAME}!  Congratulations!!
-  - Team {TEAM_NAME} has earned {EARNINGS} and finished the year with a {CAREER_RECORD}
-    record.
-  - What a fantastic season, it's not everyday you win the World Championship - enjoy
-    it!
+  - 'Players'' Champion! How does that feel, {PLAYER_NAME}? Congratulations!'
+  - Team {TEAM_NAME} earned {EARNINGS} and finished with a {CAREER_RECORD} record.
+  - Not every skip gets their name on that trophy. Enjoy it!
   pauseGame: 0
   autoAdvanceDelay: 0
   useTextReplacement: 1

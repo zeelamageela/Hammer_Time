@@ -972,6 +972,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: caaa117740520844c8730677aeab5b59, type: 2}
   - {fileID: 11400000, guid: 964608080265b1c46a404c3d274ab01c, type: 2}
   - {fileID: 11400000, guid: a22fed8bbfd8dcd4cb93ad4c6aab4fe9, type: 2}
+  - {fileID: 11400000, guid: fd87388007ed408c99fec3ac03fb78f0, type: 2}
+  - {fileID: 11400000, guid: 5085aaa651d84321baa846108346a802, type: 2}
+  - {fileID: 11400000, guid: 174e4d4f5c0f4046b0f07bec6da07729, type: 2}
+  - {fileID: 11400000, guid: 0e801ca2834142ef97973ebbb19808cd, type: 2}
+  - {fileID: 11400000, guid: dfb4d92d4a0448e28c8a7258e42ccd8b, type: 2}
   fallback: {fileID: 11400000, guid: cfa644d0b41a06d458ac1d35008a6508, type: 2}
 --- !u!4 &112212349
 Transform:

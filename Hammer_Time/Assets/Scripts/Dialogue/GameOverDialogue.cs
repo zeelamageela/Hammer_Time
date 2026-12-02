@@ -21,10 +21,14 @@ public class GameOverDialogue : MonoBehaviour
 
     // CareerManager survives scene loads, so when the game sends the player back here after a game over it is
     // still around with the ending recorded. A fresh launch has no CareerManager yet, so nothing plays.
-    void Start()
+    // Waits a frame: DialogueController hides its canvas in its own Start, and which Start runs first is not defined.
+    // Shown from here too early, the dialogue was switched off again before it could be seen.
+    System.Collections.IEnumerator Start()
     {
+        yield return null;
         CareerManager cm = FindAnyObjectByType<CareerManager>();
-        if (cm == null || !cm.gameOver || cm.endScenario < 0) return;
+        Debug.Log("[Ending] menu loaded: career " + (cm != null) + ", gameOver " + (cm != null && cm.gameOver) + ", endScenario " + (cm != null ? cm.endScenario : -2));
+        if (cm == null || !cm.gameOver || cm.endScenario < 0) yield break;
         Show(cm);
     }
 
