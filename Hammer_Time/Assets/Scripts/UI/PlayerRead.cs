@@ -5,14 +5,11 @@ using UnityEngine;
 /// weight call and expected times). The rock itself, and the computer's shots, stay on the real ice (RockPhysicsSettings), so a
 /// wrong read misses the same way every time until it is corrected.
 ///
-/// With Venue Ice on, a read is kept for each event: it carries across ends and games, and a later visit starts from it. The first
+/// A read is kept for each event: it carries across ends and games, and a later visit starts from it. The first
 /// visit starts at the average for that kind of venue, moved toward the real ice by a skilled team (see TeamRead).
-///
-/// A tester option for now (pause menu: Adjustable Line).
 /// </summary>
 public static class PlayerRead
 {
-    const string Key = "AdjustableLine";
     public static float MinSpeed { get { return IceUnits.SpeedFromSeconds(IceUnits.MinSeconds); } }
     public static float MaxSpeed { get { return IceUnits.SpeedFromSeconds(IceUnits.MaxSeconds); } }
     public static float MinCurl { get { return IceUnits.CurlFromFeet(IceUnits.MinFeet); } }
@@ -24,14 +21,8 @@ public static class PlayerRead
         public int visit;
     }
 
-    public static bool Enabled
-    {
-        get { try { return PlayerPrefs.GetInt(Key, 0) == 1; } catch { return false; } }
-        set { try { PlayerPrefs.SetInt(Key, value ? 1 : 0); PlayerPrefs.Save(); } catch { } }
-    }
-
     /// <summary>Whether the aim line is drawn from the read right now.</summary>
-    public static bool Active { get { return Enabled && IceConditions.Allowed; } }
+    public static bool Active { get { return IceConditions.Allowed; } }
 
     public static float Speed { get; private set; } = 1f;
     public static float Curl { get; private set; } = 1f;
@@ -51,21 +42,15 @@ public static class PlayerRead
     /// <summary>Settles which read applies to the game being played. Cheap to call every turn.</summary>
     public static void Prepare()
     {
-        string here = null;
-        int now = 0;
-        float speed = 1f, curl = 1f, share = 0f;
-        if (VenueIce.Enabled)
+        VenueIce.Identify(out int background, out int seed, out int venue, out int now);
+        string here = "IceRead_" + seed + "_" + venue;
+        VenueIce.KindIce(background, out float speed, out float curl);
+        float share = TeamRead.ShareNow();
+        if (share > 0f)
         {
-            VenueIce.Identify(out int background, out int seed, out int venue, out now);
-            here = "IceRead_" + seed + "_" + venue;
-            VenueIce.KindIce(background, out speed, out curl);
-            share = TeamRead.ShareNow();
-            if (share > 0f)
-            {
-                VenueIce.Current(out float realSpeed, out float realCurl);
-                speed = Mathf.Lerp(speed, realSpeed, share);
-                curl = Mathf.Lerp(curl, realCurl, share);
-            }
+            VenueIce.Current(out float realSpeed, out float realCurl);
+            speed = Mathf.Lerp(speed, realSpeed, share);
+            curl = Mathf.Lerp(curl, realCurl, share);
         }
         if (prepared && here == place && now == visit && Mathf.Approximately(share, teamShare)) return;
 
@@ -77,7 +62,7 @@ public static class PlayerRead
         StartCurl = Curl = curl;
         Remembered = false;
 
-        if (here == null || !TryUnpack(Load(here), out Note note)) return;
+        if (!TryUnpack(Load(here), out Note note)) return;
         Speed = note.speed;
         Curl = note.curl;
         Remembered = true;

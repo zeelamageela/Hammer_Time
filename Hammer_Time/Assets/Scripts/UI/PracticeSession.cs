@@ -68,7 +68,7 @@ public class PracticeSession : MonoBehaviour
     /// <summary>On an event's home screen, with the player's first game still to be played.</summary>
     static bool Due()
     {
-        if (!PracticeStones.Enabled || !SceneManager.GetActiveScene().name.StartsWith("Tourny_Home") || !IceConditions.Allowed)
+        if (!SceneManager.GetActiveScene().name.StartsWith("Tourny_Home") || !IceConditions.Allowed)
             return false;
         var gsp = GameSettingsPersist.instance;
         if (gsp == null || gsp.cashGame || gsp.debug) return false;

@@ -1,16 +1,25 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
-/// The dot on one career menu button (the "Menu Dot" prefab, a child of the button in Arena_Selector). What has been seen is kept
-/// for each career. The menu switches a button off while its screen is open, so MenuDotWatcher does the looking.
+/// The dot on one career menu button, or beside a line on a screen (the "Menu Dot" prefab, a child of the button or the line in
+/// Arena_Selector). What has been seen is kept for each career. The menu switches a button off while its screen is open, so
+/// MenuDotWatcher does the looking. The dot sits just after its label, vertically centred, wherever the label's words end.
 /// </summary>
+[ExecuteAlways]
 public class MenuDot : MonoBehaviour
 {
     public MenuSection section;
     [Tooltip("What is shown and hidden. Left on in the scene so it can be styled.")]
     public GameObject dot;
+    [Tooltip("The words the dot follows. Found as the parent's first child if left empty.")]
+    public Text label;
+    [Tooltip("Space between the last letter and the dot.")]
+    public float gap = 30f;
+    [Tooltip("Moves the dot from where it would sit.")]
+    public Vector2 nudge = Vector2.zero;
 
     TournySelector selector;
     SponsorManager sponsors;
@@ -18,18 +27,55 @@ public class MenuDot : MonoBehaviour
 
     void Awake()
     {
+        if (!Application.isPlaying) return;   // in the editor the dot stays as styled
         if (dot != null) dot.SetActive(false);
         MenuDotWatcher.Ensure();
+        Place();
+    }
+
+    void Update()
+    {
+        if (!Application.isPlaying) Place();
+    }
+
+    /// <summary>Puts the dot after the label's last letter. (The label is centred in its button, which is where the words end.)</summary>
+    public void Place()
+    {
+        if (label == null && transform.parent != null && transform.parent.childCount > 0)
+            label = transform.parent.GetChild(0).GetComponent<Text>();
+        var rect = transform as RectTransform;
+        if (label == null || rect == null || string.IsNullOrEmpty(label.text)) return;
+
+        // where the last letter ends, as drawn (the label's size shrinks to fit its button, so its width is measured, not guessed)
+        if (label.isActiveAndEnabled) label.Rebuild(CanvasUpdate.PreRender);   // as it is now, not as it was before the layout moved
+        var drawn = label.cachedTextGenerator;
+        float end = float.NegativeInfinity;
+        for (int i = 0; i < drawn.vertexCount; i++) end = Mathf.Max(end, drawn.verts[i].position.x);
+        float unit = 1f / label.pixelsPerUnit;
+        if (float.IsNegativeInfinity(end))   // not drawn yet: the words are centred, so half their size on from the middle
+        {
+            var settings = label.GetGenerationSettings(label.rectTransform.rect.size);
+            end = label.rectTransform.rect.center.x / unit + label.cachedTextGeneratorForLayout.GetPreferredWidth(label.text, settings) * 0.5f;
+        }
+        var button = (RectTransform)rect.parent;
+        Vector3 edge = button.InverseTransformPoint(label.rectTransform.TransformPoint(new Vector3(end * unit, label.rectTransform.rect.center.y, 0f)));
+        edge -= (Vector3)button.rect.center;   // from the button's middle, which is where the dot is anchored
+        float x = edge.x + gap + rect.rect.width * 0.5f;
+        float y = edge.y;
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = new Vector2(x, y) + nudge;
     }
 
     public void Look()
     {
+        Place();   // the words may have been drawn, or changed, since the last look
         if (career == null) career = FindFirstObjectByType<CareerManager>();
         if (selector == null) selector = FindFirstObjectByType<TournySelector>();
         if (career == null || selector == null) { Show(false); return; }
 
         List<string> keys = Keys();
         if (keys == null) { Show(false); return; }   // the screen is not set up yet
+        if (section == MenuSection.SkipSkills) { Show(keys.Count > 0); return; }   // stays until the points are spent
 
         string store = "MenuDots_" + career.IceSeed + "_" + section;
         var seen = new HashSet<string>(PlayerPrefs.GetString(store, "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
@@ -65,8 +111,23 @@ public class MenuDot : MonoBehaviour
             case MenuSection.Gear: return GearKeys();
             case MenuSection.Team: return TeamKeys();
             case MenuSection.Sponsors: return SponsorKeys();
+            case MenuSection.SkipSkills: return SkillKeys();
             default: return MenuDotRules.Training(career.trainingLevels, career.level, career.cash);
         }
+    }
+
+    /// <summary>Skill points waiting to be spent on the skip (the Team screen's Skip line).</summary>
+    int SkillPoints()
+    {
+        var xp = FindFirstObjectByType<XPManager>(FindObjectsInactive.Include);
+        return xp != null ? xp.skillPoints : career.skillPoints;
+    }
+
+    List<string> SkillKeys()
+    {
+        var keys = new List<string>();
+        if (SkillPoints() > 0) keys.Add("skills");
+        return keys;
     }
 
     /// <summary>Items on sale that beat what is equipped and can be paid for.</summary>
@@ -123,6 +184,8 @@ public class MenuDot : MonoBehaviour
                 break;
             }
         }
+        int points = SkillPoints();
+        if (points > 0) keys.Add("points" + points);   // more points than last seen
         return keys;
     }
 

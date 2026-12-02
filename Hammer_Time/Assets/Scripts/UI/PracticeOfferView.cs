@@ -4,7 +4,7 @@ using UnityEngine.UI;
 /// <summary>
 /// The look of the practice offer on an event's home screen: the button, and the window it opens. It is the Practice Offer prefab
 /// (Assets/Prefabs/UI), placed in each event home scene; move and restyle anything in it freely, keeping the links below filled.
-/// The game writes the subtitle, the ice readout (see IceReadout) and the Throw label's count; nothing else here is changed by it. When to show it, and what the Throw button leads to, are PracticeSession's business.
+/// The game writes the subtitle, the ice readout (see IceReadout), the marks of the pip list and the Throw label's count; nothing else here is changed by it. When to show it, and what the Throw button leads to, are PracticeSession's business.
 /// </summary>
 public class PracticeOfferView : MonoBehaviour
 {
@@ -19,14 +19,26 @@ public class PracticeOfferView : MonoBehaviour
     [Tooltip("The ice readout inside the window (the Ice Readout prefab).")]
     public IceReadout readout;
 
-    [Header("Subtitle: what earns the next Ice Read pip")]
+    [Header("Subtitle: what the next Ice Read pip will show")]
     public Text hintText;
-    public string throwHint = "Throw a stone to start reading this ice";
-    public string finishHint = "Finish this event for your next pip";
-    public string firstTrainingHint = "Train Release Drills for your next pip";
-    public string secondTrainingHint = "Train Pinpoint for your next pip";
+    [Tooltip("By the pip to be earned next: first to fourth.")]
+    public string[] nextHints =
+    {
+        "Next pip: how fast the ice is",
+        "Next pip: how much it curls",
+        "Next pip: rough numbers",
+        "Next pip: exact numbers",
+    };
     [Tooltip("Shown once every pip is earned.")]
     public string allEarnedHint = "Tune in your weight and line";
+
+    [Header("How to earn the pips: one mark and line each, in the order of IceKnowledge.Steps")]
+    public Image[] stepMarks;
+    public Text[] stepTexts;
+    public Color stepDone = new Color(0.95f, 0.91f, 0.87f);
+    public Color stepToDo = new Color(0.16f, 0.28f, 0.44f);
+    [Tooltip("How faded a finished line's words are.")]
+    [Range(0f, 1f)] public float doneFade = 0.5f;
 
     [Header("Throw button")]
     public Text throwLabel;
@@ -56,22 +68,28 @@ public class PracticeOfferView : MonoBehaviour
     void Open()
     {
         readout.ShowNow();
-        if (hintText != null) hintText.text = Hint(IceKnowledge.NextHere());
+        ShowSteps(IceKnowledge.StepsHere(), IceKnowledge.Here());
         if (throwLabel != null) throwLabel.text = showRocks ? "Throw (" + PracticeStones.Rocks + ")" : "Throw";
         shade.SetActive(true);
         card.SetActive(true);
         offerButton.gameObject.SetActive(false);
     }
 
-    string Hint(IceKnowledge.Step next)
+    /// <summary>The subtitle and the list: what is done is marked and faded, what is left stands out.</summary>
+    public void ShowSteps(bool[] done, int pips)
     {
-        switch (next)
+        if (hintText != null)
+            hintText.text = pips < nextHints.Length ? nextHints[pips] : allEarnedHint;
+        for (int i = 0; i < done.Length; i++)
         {
-            case IceKnowledge.Step.ThrowStone: return throwHint;
-            case IceKnowledge.Step.FinishEvent: return finishHint;
-            case IceKnowledge.Step.FirstTraining: return firstTrainingHint;
-            case IceKnowledge.Step.SecondTraining: return secondTrainingHint;
-            default: return allEarnedHint;
+            if (stepMarks != null && i < stepMarks.Length && stepMarks[i] != null)
+                stepMarks[i].color = done[i] ? stepDone : stepToDo;
+            if (stepTexts != null && i < stepTexts.Length && stepTexts[i] != null)
+            {
+                Color words = stepTexts[i].color;
+                words.a = done[i] ? doneFade : 1f;
+                stepTexts[i].color = words;
+            }
         }
     }
 

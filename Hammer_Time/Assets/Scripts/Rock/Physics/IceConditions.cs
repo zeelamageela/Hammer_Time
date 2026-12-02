@@ -8,8 +8,8 @@ using UnityEngine.SceneManagement;
 /// With curl at 1, any ice gives the same path to the same spot (only the weight and the timing change). Curl then scales the bend.
 /// The aim line, the AI and the clocks all follow, since they read the profile in force.
 ///
-/// Two tester options for now (pause menu): Venue Ice takes the numbers from where the game is being played (see VenueIce); Test
-/// Ice takes them from Quick Test's sliders. Venue Ice wins if both are on. Never in the tutorial or a release build.
+/// Games take the numbers from where they are being played (see VenueIce). Test Ice, a tester option (pause menu, development
+/// builds), takes them from Quick Test's sliders instead. Never in the tutorial or a story game.
 /// </summary>
 public static class IceConditions
 {
@@ -39,7 +39,6 @@ public static class IceConditions
     {
         get
         {
-            if (!DevOptions.Enabled) return false;
             // the tutorial and story games throw scripted shots that assume normal ice (asked by scene name: it is known
             // before the tutorial has set itself up)
             string scene = SceneManager.GetActiveScene().name;
@@ -59,10 +58,9 @@ public static class IceConditions
     public static bool InForce(out float speed, out float curl)
     {
         speed = curl = 1f;
-        bool venue = VenueIce.Enabled;
-        if ((!venue && !Enabled) || !Allowed) return false;
-        if (venue) VenueIce.Current(out speed, out curl);
-        else { speed = Speed; curl = Curl; }
+        if (!Allowed) return false;
+        if (Enabled && DevOptions.Enabled) { speed = Speed; curl = Curl; }
+        else VenueIce.Current(out speed, out curl);
         return true;
     }
 

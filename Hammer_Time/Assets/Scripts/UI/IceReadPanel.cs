@@ -3,8 +3,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The player's ice menu (see PlayerRead): an ICE button, there whenever the sheet is quiet (after a shot as much as before one),
-/// that opens speed and curl settings. Built in code so no scene has to contain it; move things by the numbers in Build.
+/// The player's ice menu (see PlayerRead): speed and curl settings for their read of the ice. It opens from the practice board's
+/// Adjust read button (see PracticeStones); there is no button for it in a game. Built in code so no scene has to contain it;
+/// move things by the numbers in Build.
 /// </summary>
 public class IceReadPanel : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class IceReadPanel : MonoBehaviour
 
     GameManager gm;
     static TMP_FontAsset font;
-    RectTransform openButton, panel;
+    RectTransform panel;
     Slider speedSlider, curlSlider;
     TMP_Text speedText, curlText;
     RectTransform iceBox;
@@ -25,7 +26,6 @@ public class IceReadPanel : MonoBehaviour
     /// <summary>Called as each turn starts.</summary>
     public static void OnTurn(GameManager game)
     {
-        PracticeStones.OnTurn();
         if (!PlayerRead.Active) return;
         PlayerRead.Prepare();
         if (instance == null)
@@ -41,7 +41,7 @@ public class IceReadPanel : MonoBehaviour
     {
         if (PracticeStones.Blocks(screen)) return true;
         if (instance == null) return false;
-        return Over(instance.openButton, screen) || Over(instance.panel, screen) || Over(instance.iceBox, screen);
+        return Over(instance.panel, screen) || Over(instance.iceBox, screen);
     }
 
     /// <summary>Whether the settings are open.</summary>
@@ -61,9 +61,6 @@ public class IceReadPanel : MonoBehaviour
         return state == GameState.REDTURN || state == GameState.YELLOWTURN || state == GameState.CHECKSCORE;
     }
 
-    /// <summary>Whether the ICE button is offered: during play, no rock running, and the player's own rock not in hand.</summary>
-    public static bool Offered(GameState state, bool inHand, bool rockMoving) { return InPlay(state) && !inHand && !rockMoving; }
-
     /// <summary>Whether this is a game in play that isn't paused. An open menu stays open as long as this holds.</summary>
     bool Playing() { return gm != null && PlayerRead.Active && Time.timeScale != 0f && InPlay(gm.state) && gm.rockList != null; }
 
@@ -82,25 +79,10 @@ public class IceReadPanel : MonoBehaviour
         return flick != null && (flick.isPressed || flick.springReleased);
     }
 
-    bool RockMoving()
-    {
-        foreach (var entry in gm.rockList)
-        {
-            if (entry.rock == null || !entry.rock.activeInHierarchy || !entry.rockInfo.released || entry.rockInfo.outOfPlay) continue;
-            var body = entry.rock.GetComponent<Rigidbody2D>();
-            if (body != null && body.linearVelocity.sqrMagnitude > 0.01f) return true;
-        }
-        return false;
-    }
-
     void Update()
     {
-        bool playing = Playing();
-        bool inHand = playing && InHand();
-        bool offered = playing && Offered(gm.state, inHand, RockMoving());
-        // once open it stays open through the other team's shot, until Done or the player picks up their rock
-        if (!playing || inHand) panel.gameObject.SetActive(false);
-        openButton.gameObject.SetActive(offered && !panel.gameObject.activeSelf && !PracticeStones.DialogOpen);
+        // open, it stays open until Done or the player picks up their rock
+        if (!Playing() || InHand()) panel.gameObject.SetActive(false);
     }
 
     void Open()
@@ -111,7 +93,6 @@ public class IceReadPanel : MonoBehaviour
         Relabel();
         readout.ShowNow();
         panel.gameObject.SetActive(true);
-        openButton.gameObject.SetActive(false);
     }
 
     void Changed(float unused)
@@ -154,9 +135,7 @@ public class IceReadPanel : MonoBehaviour
         scaler.matchWidthOrHeight = 0.5f;
         gameObject.AddComponent<GraphicRaycaster>();
 
-        Vector2 middle = new Vector2(0.5f, 0.5f), right = new Vector2(1f, 0.5f);
-
-        openButton = Press(transform, "ICE", right, new Vector2(-110f, 180f), new Vector2(180f, 120f), Open);
+        Vector2 middle = new Vector2(0.5f, 0.5f);
 
         // above the hack, so the rock and the room to pull it back stay clear
         panel = Box(transform, "Read", middle, new Vector2(0f, 380f), new Vector2(920f, 620f));
@@ -164,14 +143,13 @@ public class IceReadPanel : MonoBehaviour
         Words(panel, "button draw: hog to hog seconds, and feet of curl", new Vector2(0f, 207f), new Vector2(860f, 45f), 34f);
         speedText = Row(panel, 100f, IceUnits.MinSeconds, IceUnits.MaxSeconds, out speedSlider);
         curlText = Row(panel, -80f, IceUnits.MinFeet, IceUnits.MaxFeet, out curlSlider);
-        Press(panel, TeamRead.Enabled ? "Team's guess" : "Venue average", middle, new Vector2(-215f, -235f), new Vector2(400f, 100f), ResetToAverage);
+        Press(panel, TeamRead.ShareNow() > 0f ? "Team's guess" : "Venue average", middle, new Vector2(-215f, -235f), new Vector2(400f, 100f), ResetToAverage);
         Press(panel, "Done", middle, new Vector2(215f, -235f), new Vector2(400f, 100f), () => panel.gameObject.SetActive(false));
 
         // what the team can tell about this ice, above the settings (it opens and closes with them)
         iceBox = Box(panel, "Ice", middle, new Vector2(0f, 435f), new Vector2(920f, 240f));
         readout = Readout(iceBox, Vector2.zero, 0.65f);
 
-        openButton.gameObject.SetActive(false);
         panel.gameObject.SetActive(false);
     }
 

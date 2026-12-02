@@ -43,36 +43,7 @@ public class PauseMenu : MonoBehaviour
             BuildStopCurveButton();
         }
         IceConditions.Refresh();   // a new game scene: the tutorial plays on normal ice, the others on what is set
-        BuildExperimentToggle("Venue Ice Toggle", VenueIceLabel, () => VenueIce.Enabled, on => { VenueIce.Enabled = on; RefreshExperimentLabels(); });
         BuildExperimentToggle("Test Ice Toggle", TestIceLabel, () => IceConditions.Enabled, on => { IceConditions.Enabled = on; RefreshExperimentLabels(); });
-        BuildExperimentToggle("Adjustable Line Toggle", () => "Adjustable Line", () => PlayerRead.Enabled, on =>
-        {
-            PlayerRead.Enabled = on;
-            IceReadPanel.OnTurn(FindFirstObjectByType<GameManager>());
-            RefreshExperimentLabels();
-        });
-        BuildExperimentToggle("AI Read Toggle", () => "AI Reads Ice", () => AiRead.Enabled, on => { AiRead.Enabled = on; });
-        BuildExperimentToggle("Team Read Toggle", () => "Team Read", () => TeamRead.Enabled, on =>
-        {
-            TeamRead.Enabled = on;
-            if (on)   // it needs a venue to guess at and a line to show it
-            {
-                VenueIce.Enabled = true;
-                PlayerRead.Enabled = true;
-            }
-            PlayerRead.Prepare();
-            RefreshExperimentLabels();
-        });
-        BuildExperimentToggle("Practice Stones Toggle", () => "Practice Stones", () => PracticeStones.Enabled, on =>
-        {
-            PracticeStones.Enabled = on;
-            if (!on) return;
-            // practising is for reading the venue's ice: switch those on with it (their boxes show it next time the game loads)
-            VenueIce.Enabled = true;
-            PlayerRead.Enabled = true;
-            IceReadPanel.OnTurn(FindFirstObjectByType<GameManager>());
-            RefreshExperimentLabels();
-        });
         TidyMenu();
     }
 
@@ -82,19 +53,10 @@ public class PauseMenu : MonoBehaviour
     RectTransform experiments;   // the checkboxes, two to a row so the list can grow
     readonly List<KeyValuePair<Text, System.Func<string>>> experimentLabels = new List<KeyValuePair<Text, System.Func<string>>>();
 
-    static string VenueIceLabel()
-    {
-        if (!VenueIce.Enabled || PlayerRead.Enabled) return "Venue Ice";   // reading the ice: don't give it away
-        float speed, curl;
-        VenueIce.Current(out speed, out curl);
-        return "Venue Ice (" + ((VenueBackground)VenueIce.Background(FindFirstObjectByType<CareerManager>(), GameSettingsPersist.instance))
-            + " " + IceUnits.Describe(speed, curl) + ")";
-    }
-
     static string TestIceLabel()
     {
-        if (VenueIce.Enabled) return "Test Ice (venue wins)";
-        return PlayerRead.Enabled ? "Test Ice" : "Test Ice (" + IceUnits.Describe(IceConditions.Speed, IceConditions.Curl) + ")";
+        // the numbers would give away what the player is meant to read off the ice, so they show only while it is on
+        return IceConditions.Enabled ? "Test Ice (" + IceUnits.Describe(IceConditions.Speed, IceConditions.Curl) + ")" : "Test Ice";
     }
 
     /// <summary>A copy of the Debug checkbox in the experiments block under it.</summary>

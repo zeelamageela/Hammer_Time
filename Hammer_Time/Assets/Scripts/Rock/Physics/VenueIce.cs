@@ -8,26 +8,12 @@ public enum VenueBackground { Club = 0, Rink = 1, Bleachers = 2, Stadium = 3, Ou
 /// the kind of venue (outdoor ice is slow and straight, stadium ice fast and curly, the rest club ice), that event's own lasting
 /// character (set once per career), and a small shift for this visit (the same for every game of the event, new next season).
 /// Nothing is stored but the career's ice seed: the rest is worked out from it, so a reload finds the same sheet.
-///
-/// A tester option for now (pause menu: Venue Ice).
 /// </summary>
 public static class VenueIce
 {
-    const string Key = "VenueIce";
-
     // how far the event's character and the visit's shift can take speed and curl from the venue kind's
     public const float CharacterSpeed = 0.05f, CharacterCurl = 0.10f;
     public const float VisitSpeed = 0.02f, VisitCurl = 0.04f;
-
-    public static bool Enabled
-    {
-        get { try { return PlayerPrefs.GetInt(Key, 0) == 1; } catch { return false; } }
-        set
-        {
-            try { PlayerPrefs.SetInt(Key, value ? 1 : 0); PlayerPrefs.Save(); } catch { }
-            IceConditions.Refresh();
-        }
-    }
 
     /// <summary>Quick Test: play in this background instead of the career's (-1 = no), as this visit.</summary>
     public static int TestBackground = -1;

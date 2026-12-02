@@ -4,7 +4,7 @@ Last updated Nov 30 2026. Tick things off here; detail lives in `SESSION_HANDOFF
 
 ## 0. Blockers to decide or fix first
 
-- [ ] **Ice features only exist in development builds.** Decided Nov 30: Venue Ice ships. Venue Ice, Adjustable Line (the ICE button) and AI Reads Ice sit behind tester checkboxes. A release build has none of them. Decide which ship, and move those into the game proper.
+- [x] **Ice ships** (Dec 1): venue ice, computer teams reading the ice, team read and practice stones are in every build; the tester checkboxes are gone except Test Ice. Play test a release build.
 - [ ] **Win-loss records and standings are trustworthy** (section 1).
 
 ## 1. Career truth: records, standings, fields
@@ -68,14 +68,17 @@ Last updated Nov 30 2026. Tick things off here; detail lives in `SESSION_HANDOFF
     - [ ] Check the new championship purses (defaults: 5,000 / 3,000 / 60,000 / 200,000) and set a World location.
     - [ ] Remove the old schedule code: the game is unlaunched, so old careers need no support.
     - [ ] **Trophies** (audited Nov 28): the 24 events have their own cups, matching the cabinet (Nov 29). Play test that winning each lights the right one. Cups lit during earlier testing may be wrong.
-- [ ] **Practice stones** (built Nov 30, play test; tick **Practice Stones** in the pause menu, which also ticks Venue Ice and Adjustable Line): a **Practice stones** button on the event's home screen until your first shot of the event, up to four, with the ice board, then back to the event (`PracticeSession`). The read defaults to last time. **Ice Read** pips set what the team can tell you (+1 first stone at a venue, +1 a whole event there, +1 each for On-Ice Training 2 and 4; `IceKnowledge`), shown on the practice window (whose subtitle says how to earn the next one), ice board and ICE panel. **Team Read** checkbox: team consistency and cohesion start the aim line up to 60% of the way to the real ice. Coach prompt when the read stays well off. Computer teams count four practice rocks. Still to do: restyle (button and window: the Practice Offer prefab; readout: `Assets/Resources/Ice Readout.prefab`; ice board: `PracticeStones.Build`), and ship it with Venue Ice and Adjustable Line in release builds.
+- [ ] **Practice stones** (built Nov 30, shipped Dec 1, play test): a **Practice stones** button on the event's home screen until your first shot of the event, up to four, with the ice board and no sweepers, then back to the event (`PracticeSession`). The read defaults to last time. **Ice Read** pips set what the team can tell you (+1 first stone at a venue, +1 a whole event there, +1 each for On-Ice Training 2 and 4; `IceKnowledge`); the practice window lists the four and what the next one shows. Team consistency and cohesion start the aim line up to 60% of the way to the real ice. Computer teams count four practice rocks. Still to do: restyle the ice board (`PracticeStones.Build`).
 - [ ] **Daily puzzle:** set situations, one shot first, aim line with hit arrows by default, per-puzzle requirements, solvability check, attempts and streak.
 - [ ] **Career intro:** alternate takes the injured skip's two rocks in last year's final; a miss still moves on; skippable. Remove the old tutorial. Teach guards and sweeping with tips in the first event.
 - [ ] **Story mode, expanded** (user, Nov 30): beyond the intro, story beats through the career (suggested: first week, first club night, qualifying for each championship, season end), tied into the coach pop-up. Outline to agree first; the user approves names and lines.
 - [ ] **Main menu:** Career, Daily Puzzle, Options.
+- [ ] **Another season** (user, Dec 1; after the full game is in): keep playing after a season, keeping skills, training and equipment, with a new schedule and competition scaled up. High scores stay one season's.
+- [ ] **Rival** (user, Dec 1): Jarq Barkley, a clubmate and competitor; skip of the World Championship intro, hurt ankle.
+- [ ] **Skill points for the skip only** (user, Dec 1; balance pass): only the skip's stats can be raised with skill points (teammates come from the free-agent market), on a 1-10 scale of steps, each adding 10 to a stat that still balances out of 100. The screen could show ten pips like Training.
 - [ ] **Skins games** on the calendar: hammer needs two, the other team steals, otherwise carry over.
 - [ ] **Game Center awards:** pick them, create them in App Store Connect, add the code.
-- [ ] **Menu notification dots** (built Dec 1, play test): a blue dot on Team, Equipment, Training and Sponsors. It clears when the screen is opened and returns only for something new: a newly affordable training level, a better free agent or piece of gear within reach, a new sponsor or an ended contract (`MenuDot`, `MenuDotRules`; style `Menu Dot.prefab`). Decide whether unspent skill points get one too.
+- [ ] **Menu notification dots** (built Dec 1; dots sit just after each label): a blue dot on Team, Equipment, Training and Sponsors. It clears when the screen is opened and returns only for something new: a newly affordable training level, a better free agent or piece of gear within reach, a new sponsor or an ended contract (`MenuDot`, `MenuDotRules`; style `Menu Dot.prefab`). The Skip line on the Team screen has its own dot while skill points are unspent, and the Team button re-lights when you earn more.
     - [x] The starter Wooden Handle gave -40 sweep strength and endurance; set to zero (Dec 1).
 - [ ] **Club night screen** (built Nov 29, check it; restyle the `ClubRace` object in Tourny_Home_1): +/- in place of the next opponent, and the club championship race under tonight's standings, drawn with the same rows (Nov 30).
 - [ ] **No skipped weeks** (built Nov 30, play test): Tallinn moved beside the Club Championship (week 9); Late Season Championship moved to week 18; club nights in weeks 15-18 for anyone without a championship that week. Sit-out cards removed.
@@ -88,8 +91,8 @@ Last updated Nov 30 2026. Tick things off here; detail lives in `SESSION_HANDOFF
 
 ## 3. Ice
 
-- [ ] ICE button shows when it should on a phone: after your shot, before it, during the other team's turn; never blocks a throw or a sweep.
-- [ ] The ICE menu, practice offer, ice board and coach prompt fit every screen size.
+- [x] The in-game ICE button is gone (Dec 1): the read is set from the practice board (Adjust read), and carries into games. The coach prompt for a read that keeps missing went with it.
+- [ ] The practice offer, ice board and Adjust read panel fit every screen size.
 - [ ] Reads carry across ends, games, seasons and quit-and-resume.
 - [ ] AI Reads Ice play test: it should miss early and settle down.
 - [ ] Decide: how much ice reading matters; sliders or one-tap "faster / slower, more / less curl" after a shot.

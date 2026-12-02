@@ -24,23 +24,22 @@ public static class IceKnowledge
         return Pips(Has(key + Thrown), Has(key + Finished), TrainingAids.IceReadPips);
     }
 
-    /// <summary>What would earn the team its next pip.</summary>
-    public enum Step { ThrowStone, FinishEvent, FirstTraining, SecondTraining, Nothing }
-
-    public static Step Next(bool thrown, bool finished, int trainingPips)
+    /// <summary>
+    /// Which of the four ways to a pip are done, in the order the practice window lists them: a stone thrown here, an event
+    /// finished here, the first training level that gives one, the second. Each done is one pip.
+    /// </summary>
+    public static bool[] Steps(bool thrown, bool finished, int trainingPips)
     {
-        if (!thrown) return Step.ThrowStone;
-        if (!finished) return Step.FinishEvent;
-        return trainingPips < 1 ? Step.FirstTraining : trainingPips < 2 ? Step.SecondTraining : Step.Nothing;
+        return new[] { thrown, finished, trainingPips >= 1, trainingPips >= 2 };
     }
 
-    /// <summary>The next pip to be earned at the venue the game is at.</summary>
-    public static Step NextHere()
+    /// <summary>The steps done for the venue the game is at.</summary>
+    public static bool[] StepsHere()
     {
         TrainingAids.Refresh();
         string key = Key();
-        if (key == "" || !TrainingAids.Gated) return Step.Nothing;
-        return Next(Has(key + Thrown), Has(key + Finished), TrainingAids.IceReadPips);
+        if (key == "" || !TrainingAids.Gated) return Steps(true, true, 2);
+        return Steps(Has(key + Thrown), Has(key + Finished), TrainingAids.IceReadPips);
     }
 
     /// <summary>The player has thrown a stone at this venue.</summary>
@@ -77,20 +76,11 @@ public static class IceKnowledge
 /// The team's own feel for the ice: on a visit with no read of the player's yet, the aim line starts part of the way from the
 /// usual ice for that kind of rink toward the ice as it really is. How far depends on the team's consistency and cohesion,
 /// as totalled on the team screen (all four players, with gear and training).
-///
-/// A tester option for now (pause menu: Team Read).
 /// </summary>
 public static class TeamRead
 {
-    const string Key = "TeamRead";
     /// <summary>A team averaging this or less starts from the usual ice; one at GreatAt starts Most of the way to the real ice.</summary>
     public const float WeakAt = 90f, GreatAt = 300f, Most = 0.6f;
-
-    public static bool Enabled
-    {
-        get { try { return PlayerPrefs.GetInt(Key, 0) == 1; } catch { return false; } }
-        set { try { PlayerPrefs.SetInt(Key, value ? 1 : 0); PlayerPrefs.Save(); } catch { } }
-    }
 
     /// <summary>How far toward the real ice a team with these totals starts (0 to Most).</summary>
     public static float Share(float consistency, float cohesion)
@@ -98,10 +88,9 @@ public static class TeamRead
         return Most * Mathf.InverseLerp(WeakAt, GreatAt, (consistency + cohesion) * 0.5f);
     }
 
-    /// <summary>The share for the player's team now (0 when switched off or outside a career).</summary>
+    /// <summary>The share for the player's team now (0 outside a career).</summary>
     public static float ShareNow()
     {
-        if (!Enabled) return 0f;
         var career = Object.FindFirstObjectByType<CareerManager>();
         if (career == null || career.cStats == null) return 0f;
         CareerStats bonus = career.SkillBonus;

@@ -8,26 +8,15 @@ using UnityEngine.UI;
 /// Practice stones: before the player's first shot at an event, they may throw up to four rocks with the real controls and check
 /// their read of the ice against them (see PlayerRead). The offer is on the event's home screen (see PracticeSession). After each
 /// rock the ice board lists what the rocks did, with what the team can tell about the ice (see IceReadout). If the read
-/// is still well out, the coach says so, here or after three such throws in a game. The computer team always takes its four
-/// before the first game (see AiRead).
+/// is still well out, the coach says so. The computer team always takes its four before the first game (see AiRead).
 ///
 /// The practice rocks are thrown on a sheet of their own: nothing is scored or saved.
-/// Built in code so no scene has to contain it; move things by the numbers in Build. A tester option for now (pause menu:
-/// Practice Stones).
+/// Built in code so no scene has to contain it; move things by the numbers in Build. Nobody sweeps in practice (see
+/// SweeperManager), so a rock finishes where the ice takes it.
 /// </summary>
 public class PracticeStones : MonoBehaviour
 {
-    const string Key = "PracticeStones";
     public const int Rocks = 4;
-    /// <summary>Throws in a row, in a game, that a wrong read must miss before the coach speaks up.</summary>
-    public const int CoachAfter = 3;
-
-    public static bool Enabled
-    {
-        get { try { return PlayerPrefs.GetInt(Key, 0) == 1; } catch { return false; } }
-        set { try { PlayerPrefs.SetInt(Key, value ? 1 : 0); PlayerPrefs.Save(); } catch { } }
-    }
-
     /// <summary>A practice rock is being thrown: the turn ends here instead of going on to the next rock. (Never left over from a
     /// game that was left part way: the practice goes with its scene.)</summary>
     public static bool Throwing { get { return throwing && instance != null; } }
@@ -49,9 +38,6 @@ public class PracticeStones : MonoBehaviour
 
     static Aim lastAim;
     static bool haveAim;
-    static readonly List<Aim> gameThrows = new List<Aim>();
-    static string coachGame;       // the game the throws above belong to
-    static bool coached, coachWaiting;
 
     /// <summary>The player has let a rock go, aimed like this (before any shooter error).</summary>
     public static void NoteThrow(Vector2 launcher, Vector2 weightVelocity, bool inTurn)
@@ -61,16 +47,6 @@ public class PracticeStones : MonoBehaviour
         IceKnowledge.NoteThrow();   // practice or game, the team has now seen a stone on this ice
         if (Throwing || PracticeSession.Active) return;
         Mark("Shot");   // the first real shot at an event closes the practice offer
-        if (!Enabled || !PlayerRead.Active) return;
-
-        string game = GameKey();
-        if (game != coachGame) { coachGame = game; gameThrows.Clear(); coached = coachWaiting = false; }
-        gameThrows.Add(lastAim);
-        if (gameThrows.Count > CoachAfter) gameThrows.RemoveAt(0);
-        if (coached || gameThrows.Count < CoachAfter) return;
-        foreach (var aim in gameThrows)
-            if (Miss(aim) <= ReadGrade.CloseFeet) return;
-        coachWaiting = true;
     }
 
     /// <summary>How far, in feet, the read as it is now would be out on a throw.</summary>
@@ -136,7 +112,7 @@ public class PracticeStones : MonoBehaviour
     /// <summary>Practice rocks the computer team threw before this game (they count as watched in its read).</summary>
     public static int ComputerRocks(GameManager gm)
     {
-        if (!Enabled || gm == null) return 0;
+        if (gm == null) return 0;
         string first = Stored("First");
         return first != "" && first == (gm.aiTeamRed ? gm.redTeamName : gm.yellowTeamName) ? Rocks : 0;
     }
@@ -171,8 +147,6 @@ public class PracticeStones : MonoBehaviour
             haveAim = false;
             throwing = true;
             gm.rockCurrent = mine[n];
-            banner.text = "PRACTICE STONE " + (n + 1) + " OF " + mine.Count;
-            banner.gameObject.SetActive(true);
             if (red) gm.OnRedTurn(); else gm.OnYellowTurn();
 
             yield return new WaitUntil(() => atRest);
@@ -220,22 +194,9 @@ public class PracticeStones : MonoBehaviour
     /// <summary>The button draw the aim line is set for right now (the player's read).</summary>
     public static string DrawLine()
     {
-        if (!PlayerRead.Active) return "Turn on Adjustable Line to set a read of the ice.";
+        if (!PlayerRead.Active) return "";
         return "Button Draw - " + IceUnits.Seconds(PlayerRead.Speed).ToString("0.0") + "s hog-to-hog, "
             + IceUnits.Feet(PlayerRead.Curl).ToString("0.0") + " ft of curl";
-    }
-
-    // ---- the coach during a game ---------------------------------------------------------------------------------------------
-
-    /// <summary>Called as each turn starts: says anything the coach has been waiting to say.</summary>
-    public static void OnTurn()
-    {
-        if (!coachWaiting || coached || Throwing || !Enabled || !PlayerRead.Active) return;
-        if (GameKey() != coachGame) return;
-        coached = true;
-        coachWaiting = false;
-        var panel = Instance();
-        panel.coach.gameObject.SetActive(true);
     }
 
     /// <summary>The offer or the ice board is up.</summary>
@@ -248,9 +209,7 @@ public class PracticeStones : MonoBehaviour
     public static bool Blocks(Vector2 screen)
     {
         if (instance == null) return false;
-        if (DialogOpen) return true;
-        return instance.coach.gameObject.activeInHierarchy
-            && RectTransformUtility.RectangleContainsScreenPoint(instance.coach, screen, null);
+        return DialogOpen;
     }
 
     // ---- building ------------------------------------------------------------------------------------------------------------
@@ -260,7 +219,7 @@ public class PracticeStones : MonoBehaviour
     static PracticeStones instance;
     Choice choice;
     Canvas canvas;
-    RectTransform board, coach, adjustButton, nextButton, doneButton;
+    RectTransform board, adjustButton, nextButton, doneButton;
     TMP_Text boardText, boardRead, banner;
     IceReadout readout;
 
@@ -333,14 +292,7 @@ public class PracticeStones : MonoBehaviour
         doneButton = IceReadPanel.Press(board, "Done", middle, new Vector2(310f, -425f), new Vector2(290f, 110f),
             () => choice = Choice.Done);
 
-        coach = IceReadPanel.Box(transform, "Coach", middle, new Vector2(0f, 560f), new Vector2(960f, 330f));
-        IceReadPanel.Words(coach, "<b>Coach:</b> your line has missed three in a row. Tap ICE and fix your read.",
-            new Vector2(0f, 60f), new Vector2(880f, 170f), 48f);
-        IceReadPanel.Press(coach, "Got it", middle, new Vector2(0f, -95f), new Vector2(360f, 100f),
-            () => coach.gameObject.SetActive(false));
-
         banner.gameObject.SetActive(false);
         board.gameObject.SetActive(false);
-        coach.gameObject.SetActive(false);
     }
 }

@@ -85,9 +85,9 @@ public static class TrainingCatalog
         new[]
         {
             L("Target Practice",    "Cycling dots; the line reaches the far hog line",  1),
-            L("Release Drills",     "Split and hog-to-hog timing ranges",               2),
+            L("Release Drills",     "Timing ranges, +1 Ice Read",               2),
             L("Weight Control",     "The line reaches halfway to the house, +3 weight", 3, weight: 3),
-            L("Pinpoint",           "The full line, +3 weight, +3 aim",                 4, weight: 3, aim: 3),
+            L("Pinpoint",           "Full line, +3 weight and aim, +1 Ice Read",                 4, weight: 3, aim: 3),
         },
     };
 

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>The career menu screens that can have a dot on their button.</summary>
-public enum MenuSection { Gear = 0, Team = 1, Sponsors = 2, Training = 3 }
+public enum MenuSection { Gear = 0, Team = 1, Sponsors = 2, Training = 3, SkipSkills = 4 }
 
 /// <summary>
 /// When a menu button gets its dot. Each screen lists what there is to do on it as short keys ("this training level can be bought",

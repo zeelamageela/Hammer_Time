@@ -6,24 +6,15 @@ using UnityEngine;
 /// the other side's half), faster for a more skilled team. A weaker team never gets it quite right. Each game starts again.
 ///
 /// Worked out from how far the game has got, so there is nothing to save and a reload reads the same.
-/// A tester option for now (pause menu: AI Reads Ice); off, the computer knows the ice exactly.
 /// </summary>
 public static class AiRead
 {
-    const string Key = "AiReadsIce";
-
     // how much of what is left to learn one rock teaches, at skill 0 and 100
     public const float SlowLearning = 0.06f, QuickLearning = 0.30f;
     // how wrong a team with no skill stays, at worst
     public const float StubbornSpeed = 0.03f, StubbornCurl = 0.08f;
 
-    public static bool Enabled
-    {
-        get { try { return PlayerPrefs.GetInt(Key, 0) == 1; } catch { return false; } }
-        set { try { PlayerPrefs.SetInt(Key, value ? 1 : 0); PlayerPrefs.Save(); } catch { } }
-    }
-
-    public static bool Active { get { return Enabled && IceConditions.Allowed; } }
+    public static bool Active { get { return IceConditions.Allowed; } }
 
     /// <summary>
     /// One number of a read (speed or curl). start: where reads begin; truth: the ice; skill: 0..1; rocksSeen: rocks watched so far;
@@ -42,12 +33,8 @@ public static class AiRead
         if (!Active || gm == null || rockCurrent < 0 || rockCurrent >= gm.rockList.Count) return null;
 
         IceConditions.InForce(out float speed, out float curl);
-        float startSpeed = 1f, startCurl = 1f;
-        if (VenueIce.Enabled)
-        {
-            VenueIce.Identify(out int background, out _, out _, out _);
-            VenueIce.KindIce(background, out startSpeed, out startCurl);
-        }
+        VenueIce.Identify(out int background, out _, out _, out _);
+        VenueIce.KindIce(background, out float startSpeed, out float startCurl);
 
         // rocks thrown before this one (ends count from 0; a short game starts each end part way along the 16): each team has
         // thrown half of them

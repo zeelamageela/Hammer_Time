@@ -291,6 +291,9 @@ public class SweeperManager : MonoBehaviour
         sweeperR.sweep = false;
         sweeperR.hard = false;
         sweeperR.whoa = true;
+
+        // nobody sweeps in practice: the T-line sweepers go too (the others stay off until Release, which practice skips)
+        if (PracticeSession.Active) sweepSel.tSweepParent.SetActive(false);
     }
 
     // EquipmentManager only exists in the Arena_Selector scene, so during a match `em` is null and the tier has to
@@ -382,6 +385,8 @@ public class SweeperManager : MonoBehaviour
 
     public void Release(GameObject rock, bool aiTurn)
     {
+        if (PracticeSession.Active) return;   // a practice rock is left alone, to show what the ice does
+
         sweepSel.gameObject.SetActive(true);
 
         // Keep tSweepParent active for tap detection

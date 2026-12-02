@@ -35,18 +35,6 @@ public class PlayerReadTests
     }
 
     [Test]
-    public void TheIceButtonIsOfferedWheneverTheSheetIsQuiet()
-    {
-        Assert.IsTrue(IceReadPanel.Offered(GameState.REDTURN, false, false));
-        Assert.IsTrue(IceReadPanel.Offered(GameState.YELLOWTURN, false, false));
-        Assert.IsTrue(IceReadPanel.Offered(GameState.CHECKSCORE, false, false), "after a shot");
-        Assert.IsFalse(IceReadPanel.Offered(GameState.CHECKSCORE, false, true), "rocks still moving");
-        Assert.IsFalse(IceReadPanel.Offered(GameState.REDTURN, true, false), "rock in hand");
-        Assert.IsFalse(IceReadPanel.Offered(GameState.SCORE, false, false));
-        Assert.IsFalse(IceReadPanel.Offered(GameState.END, false, false));
-    }
-
-    [Test]
     public void IceWordsAndPips()
     {
         Assert.AreEqual(0, IceKnowledge.Pips(false, false, 0));
@@ -55,11 +43,8 @@ public class PlayerReadTests
         Assert.AreEqual(0, TrainingCatalog.IceReadPips(new[] { 0, 0, 1 }));
         Assert.AreEqual(1, TrainingCatalog.IceReadPips(new[] { 0, 0, 3 }));
         Assert.AreEqual(2, TrainingCatalog.IceReadPips(new[] { 0, 0, 4 }));
-        Assert.AreEqual(IceKnowledge.Step.ThrowStone, IceKnowledge.Next(false, true, 2));
-        Assert.AreEqual(IceKnowledge.Step.FinishEvent, IceKnowledge.Next(true, false, 0));
-        Assert.AreEqual(IceKnowledge.Step.FirstTraining, IceKnowledge.Next(true, true, 0));
-        Assert.AreEqual(IceKnowledge.Step.SecondTraining, IceKnowledge.Next(true, true, 1));
-        Assert.AreEqual(IceKnowledge.Step.Nothing, IceKnowledge.Next(true, true, 2));
+        CollectionAssert.AreEqual(new[] { false, true, true, true }, IceKnowledge.Steps(false, true, 2));
+        CollectionAssert.AreEqual(new[] { true, false, true, false }, IceKnowledge.Steps(true, false, 1));
         Assert.AreEqual(0f, TeamRead.Share(75f, 105f));   // a new career's team
         Assert.AreEqual(TeamRead.Most, TeamRead.Share(300f, 320f), 0.001f);
         Assert.AreEqual(TeamRead.Most / 2f, TeamRead.Share(200f, 190f), 0.001f);
