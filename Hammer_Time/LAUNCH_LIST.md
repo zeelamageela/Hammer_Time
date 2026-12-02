@@ -23,7 +23,7 @@ Last updated Nov 30 2026. Tick things off here; detail lives in `SESSION_HANDOFF
     - **The World Championship** (16 teams): the year's top money earners. (User's rule.)
     - **The Tour Championship** (6 teams): the year's top tour points. (User's rule.)
     - Club nights: lower-ranked teams. Local tournaments: a mix. Qualifiers: teams not yet qualified. World Tour and international events: the best. (Suggested; user agreed Nov 27.)
-- [ ] **Bug:** missing out on the money cut closes the Tour Championship instead of the World Championship (`TournySelector.SetActiveTournies`, `if (champQual) ... else tourChampionship.complete = true`, in both copies).
+- [x] **Bug (fixed Dec 2, old-schedule path only; the calendar path decides by field):** missing out on the money cut closed the Tour Championship instead of the World Championship (`TournySelector.SetActiveTournies`, `if (champQual) ... else tourChampionship.complete = true`, in both copies).
 - Confirmed Nov 27: the Tour Championship also requires the qualifier. `provQual` in code is really the **tour** qualifier.
 - [ ] Rename `provQual` to match.
 - [ ] **Entry requirements** (under discussion): some events open only to teams above an earnings or rank mark; the same rule picks the opponents.

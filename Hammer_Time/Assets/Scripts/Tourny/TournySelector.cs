@@ -1000,15 +1000,9 @@ public class TournySelector : MonoBehaviour
                         int place = global::Standings.Place(global::Standings.Money(cm.teams), cm.playerTeamIndex);
                         bool champQual = place > 0 && place <= 16;
 
-                        if (cm.tourQual)
-                            tourChampionship.complete = false;
-                        else
-                            tourChampionship.complete = true;
-
-                        if (champQual)
-                            provChampionship.complete = false;
-                        else
-                            tourChampionship.complete = true;
+                        // a championship stays open only for a team that qualified for it
+                        tourChampionship.complete = !cm.tourQual;
+                        provChampionship.complete = !champQual;
 
                         if (tourChampionship.complete & provChampionship.complete)
                         {
@@ -1261,15 +1255,9 @@ public class TournySelector : MonoBehaviour
                         int place = global::Standings.Place(global::Standings.Money(cm.teams), cm.playerTeamIndex);
                         bool champQual = place > 0 && place <= 16;
 
-                        if (cm.tourQual)
-                            tourChampionship.complete = false;
-                        else
-                            tourChampionship.complete = true;
-
-                        if (champQual)
-                            provChampionship.complete = false;
-                        else
-                            tourChampionship.complete = true;
+                        // a championship stays open only for a team that qualified for it
+                        tourChampionship.complete = !cm.tourQual;
+                        provChampionship.complete = !champQual;
 
                         if (tourChampionship.complete & provChampionship.complete)
                         {
