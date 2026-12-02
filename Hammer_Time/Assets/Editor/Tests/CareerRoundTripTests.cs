@@ -82,7 +82,7 @@ public class CareerRoundTripTests
     {
         var t = new Team
         {
-            id = id, name = "Team" + id, player = isPlayer,
+            id = id, name = "Team" + id, player = isPlayer, club = "Club" + id, country = "CAN",
             tournamentWins = 3 + id, tournamentLosses = 4 + id, tournamentEarnings = 1234.5f + id,
             rank = 5 + id, nextOpp = "Opp" + id, poolId = 1, pointDifferential = -7 - id,
             seasonWins = 8 + id, seasonLosses = 9 + id, seasonEarnings = 4321.5f + id,
@@ -100,7 +100,7 @@ public class CareerRoundTripTests
         Set(cm, "playerName", "Greezy");
         Set(cm, "teamName", "Rock Stars");
         Set(cm, "teamColour", new Color(0.25f, 0.5f, 0.75f, 1f));
-        Set(cm, "playerTeamIndex", 3);
+        Set(cm, "playerTeamIndex", 0);   // loading marks the player from this index, so it must name the team flagged player
         Set(cm, "week", 7);
         Set(cm, "season", 2);
         Set(cm, "cash", 4321.5f);
@@ -224,7 +224,8 @@ public class CareerRoundTripTests
         b.activeHandleTier = 0;
 
         var lost = Compare(a, b);
-        Assert.AreEqual(4, lost.Count, "expected week, teams, activePlayers and activeHandleTier to differ, got:\n" + string.Join("\n", lost));
+        // the tour list shares its team objects with the league (Standings.Link), so a change to a team shows in both
+        Assert.AreEqual(5, lost.Count, "expected week, teams, tourTeams, activePlayers and activeHandleTier to differ, got:\n" + string.Join("\n", lost));
     }
 
     [Test]
