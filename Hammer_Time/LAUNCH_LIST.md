@@ -21,10 +21,10 @@ Last updated Nov 30 2026. Tick things off here; detail lives in `SESSION_HANDOFF
 - [x] The rest of the league plays every week and keeps its results (`LeagueWeek.cs`, Nov 29).
 - [ ] Sponsor bonuses count in the profile earnings but not on the money list.
 - [ ] Profile rank display may read the wrong list and fail to open (`AUDIT.md` A-11).
-- [ ] **Right teams in each event.** Today, as the code reads: tour events take the first teams in the tour list, so the same field each time; everything else, championships included, draws at random from the whole league.
+- [x] **Right teams in each event** (built Dec 3, `EventFields.cs`): tour stops are the whole 16-team tour; qualifiers are teams off the tour; club nights are clubmates; championships are the qualified field. Open events: **local** (purse under $25,000) are a quarter tour teams and the rest not; **international** (purse $25,000 or more: Tallinn, Big Ben's, Spring Ring, Easter Spiel, Festival Cup) draw the other teams from the better two thirds of the league by rating, and the league's own simulation follows the same cut. The player is never restricted: they choose the stream each week (decided Dec 3). Still to do: the league's own local events are not capped (tour teams crowd them in weeks with no tour stop, which is deliberate for now); the World Tour and Tour Championship rules below are the earlier plan.
     - **The World Championship** (16 teams): the year's top money earners. (User's rule.)
     - **The Tour Championship** (6 teams): the year's top tour points. (User's rule.)
-    - Club nights: lower-ranked teams. Local tournaments: a mix. Qualifiers: teams not yet qualified. World Tour and international events: the best. (Suggested; user agreed Nov 27.)
+- [ ] **Big Ben's Big Cash $piel balance** (Dec 3): a $160,000 purse ($80,000 to the winner) for a $10,000 fee equals the Players' Championship and is open to anyone with the cash, in week 10. Suggested: purse $100,000, fee unchanged. Play test first.
 - [x] **Bug (fixed Dec 2, old-schedule path only; the calendar path decides by field):** missing out on the money cut closed the Tour Championship instead of the World Championship (`TournySelector.SetActiveTournies`, `if (champQual) ... else tourChampionship.complete = true`, in both copies).
 - Confirmed Nov 27: the Tour Championship also requires the qualifier. `provQual` in code is really the **tour** qualifier.
 - [ ] Rename `provQual` to match.

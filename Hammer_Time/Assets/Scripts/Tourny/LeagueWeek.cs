@@ -65,6 +65,7 @@ public static class LeagueWeek
             .ToList();
         var fields = open.ToDictionary(t => t, t => new List<Team>());
         var club = s.ClubTeams();
+        var strong = EventFields.Strong(s.league, s.rating);   // the big purses are for the better teams
         var atClub = new List<Team>();
 
         foreach (var team in Shuffled(s.league.Where(t => t != null && !busy.Contains(t.id)), random))
@@ -72,7 +73,8 @@ public static class LeagueWeek
             float[] likes = team.onTour ? TourTeam : club.Contains(team) ? Clubmate : Other;
 
             // the events this team could still get into, each weighted by how much it likes that sort
-            var choices = open.Where(t => fields[t].Count < t.teams && Eligible(team, t))
+            var choices = open.Where(t => fields[t].Count < t.teams && Eligible(team, t)
+                                          && (!EventFields.International(t) || strong.Contains(team.id)))
                 .Select(t => (t, weight: likes[(int)KindOf(t)])).ToList();
             foreach (Kind kind in new[] { Kind.Tour, Kind.Qualifier, Kind.Open })
             {

@@ -1354,31 +1354,11 @@ public class CareerManager : MonoBehaviour
 
             gsp.cashGame = false;   // cash games are gone: the locals are club nights (see ClubNight)
 
-            for (int i = 0; i < currentTourny.teams; i++)
-            {
-                currentTournyTeams[i] = teams[i];
-
-                if (teams[i].id == playerTeamIndex)
-                {
-                    GameLog.Info("PlayerTeam in list");
-                    inList = true;
-                }
-            }
-
-            if (!inList)
-            {
-                GameLog.Info("PlayerTeam not in list");
-                for (int i = 0; i < teams.Length; i++)
-                {
-                    if (teams[i].id == playerTeamIndex)
-                    {
-                        currentTournyTeams[0] = teams[i];
-                        currentTournyTeams[0].name = teamName;
-                        currentTournyTeams[0].id = playerTeamIndex;
-                        GameLog.Info("Not in List Player Team is " + playerTeamIndex);
-                    }
-                }
-            }
+            // local events are mostly teams off the tour; the big purses take the better teams (see EventFields)
+            var away = championshipBook != null ? championshipBook.InChampionship(week) : null;
+            var pool = teams.Where(t => t != null && (away == null || !away.Contains(t.id))).ToList();
+            currentTournyTeams = EventFields.Field(pool, playerTeamIndex, currentTourny, t => t.strength,
+                                                   n => UnityEngine.Random.Range(0, n));
         }
         
         //Shuffle(currentTournyTeams);
