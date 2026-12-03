@@ -286,15 +286,9 @@ public class PlayoffManager_SingleK : MonoBehaviour
                     {
                         playoffTeams[nextRoundStart + game] = gameX;
                         
-                        // Only increment wins/losses if this is NOT returning from a player game (playerGame != 99)
-                        // When playerGame == 99, it means we're simulating all games (OnSim button)
-                        // When playerGame is a specific game number, we're returning from player's game
-                        // and wins/losses were already updated in LoadAndAdvancePlayoffs
-                        if (playerGame == 99)
-                        {
-                            gameX.wins++;
-                            gameY.loss++;
-                        }
+                        // every game counts, the player's own one is counted where it is played (see LoadAndAdvance)
+                        gameX.wins++;
+                        gameY.loss++;
                         
                         gameX.rank = 0;
                         gameY.rank = eliminationRank;
@@ -303,12 +297,8 @@ public class PlayoffManager_SingleK : MonoBehaviour
                     {
                         playoffTeams[nextRoundStart + game] = gameY;
                         
-                        // Only increment wins/losses when simulating (playerGame == 99)
-                        if (playerGame == 99)
-                        {
-                            gameX.loss++;
-                            gameY.wins++;
-                        }
+                        gameX.loss++;
+                        gameY.wins++;
                         
                         gameX.rank = eliminationRank;
                         gameY.rank = 0;
@@ -1087,6 +1077,20 @@ public static class SharedTournamentLogic
 			return team1.id;
 		else
 			return team2.id;
+	}
+
+	/// <summary>
+	/// Plays a game nobody is playing by hand and puts it in both teams' records, like every other game
+	/// (a playoff game between two AI teams counts the same as the player's).
+	/// </summary>
+	public static Team PlayAndRecord(Team a, Team b)
+	{
+		bool aWins = Random.Range(0, a.strength) > Random.Range(0, b.strength);
+		Team winner = aWins ? a : b;
+		Team loser = aWins ? b : a;
+		winner.wins++;
+		loser.loss++;
+		return winner;
 	}
 
 	/// <summary>

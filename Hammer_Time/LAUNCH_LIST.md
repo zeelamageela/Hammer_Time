@@ -10,6 +10,8 @@ Last updated Nov 30 2026. Tick things off here; detail lives in `SESSION_HANDOFF
 ## 1. Career truth: records, standings, fields
 
 - [ ] Check every way a result is recorded. Simulated games in round robin, Page playoff, single knockout, and quit and continue passed automated play on Nov 29; games played by hand are still to check.
+- [x] **Playoff games between two AI teams were not in anyone's record** (fixed Dec 3: `SharedTournamentLogic.PlayAndRecord`; an automated career showed every playoff champion with 4-6 wins and league wins = losses; the hand-played Page and knockout paths still want a look) (found Dec 2 from a hand-played save): in an event the player plays, the player's own playoff games count and the simulated ones (`SharedTournamentLogic.SimulateMatch` in `PlayoffManager`, `_SingleK`, `_TripleK`) do not, so Saint-Pierre won the Rookie final and still shows 4-3. Events the league plays for itself (`LeagueWeek`) count every game. Decide one rule, then make both paths follow it. League wins still equal losses (62 = 62), so nothing is lopsided, only missing.
+- [x] Team screen Income showed "$-550" (sign flipped, Dec 2); the money was right.
 - [x] A playoff game counted twice: fixed; automated seasons showed no doubled records (Nov 29).
 - [x] Standings show season wins and losses (the tour table used a record that was never updated).
 - [x] Event records survive quitting mid-event (confirmed by automated play, Nov 29).

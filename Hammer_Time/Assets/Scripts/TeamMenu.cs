@@ -167,7 +167,7 @@ public class TeamMenu : MonoBehaviour
                 cm.costPerWeek = cm.activePlayers[0].cost + cm.activePlayers[1].cost + cm.activePlayers[2].cost + pm.costPerWeek;
 
                 float cost = cm.activePlayers[0].cost + cm.activePlayers[1].cost + cm.activePlayers[2].cost;
-                float income = pm.costPerWeek;
+                float income = -pm.costPerWeek;   // the sponsor manager keeps its weekly figure as a cost (negative when sponsors pay)
 
                 incomeText.text = "$" + income.ToString("n0");
                 costText.text = "$" + cost.ToString("n0");

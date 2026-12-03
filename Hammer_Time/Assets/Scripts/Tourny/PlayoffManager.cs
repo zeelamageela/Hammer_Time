@@ -466,7 +466,7 @@ public class PlayoffManager : MonoBehaviour
 				
 				if (!isGame1) // Simulate game 1 if player wasn't in it
 				{
-					if (SharedTournamentLogic.SimulateMatch(playoffTeams[0], playoffTeams[1]) == playoffTeams[0].id)
+					if (SharedTournamentLogic.PlayAndRecord(playoffTeams[0], playoffTeams[1]) == playoffTeams[0])
 					{
 						playoffTeams[4] = playoffTeams[0];
 						playoffTeams[5] = playoffTeams[1];
@@ -480,9 +480,7 @@ public class PlayoffManager : MonoBehaviour
 				
 				if (!isGame2) // Simulate game 2 if player wasn't in it
 				{
-					playoffTeams[6] = SharedTournamentLogic.SimulateMatch(playoffTeams[2], playoffTeams[3]) == playoffTeams[2].id
-						? playoffTeams[2]
-						: playoffTeams[3];
+					playoffTeams[6] = SharedTournamentLogic.PlayAndRecord(playoffTeams[2], playoffTeams[3]);
 				}
 				
 				StartCoroutine(SimPlayoff(isGame1, isGame2));
@@ -501,7 +499,7 @@ public class PlayoffManager : MonoBehaviour
 					GameLog.Info("[LoadAndAdvancePlayoffs] Player has BYE to finals");
 					
 					// Still need to simulate the 5v6 match if player wasn't in it
-					if (SharedTournamentLogic.SimulateMatch(playoffTeams[5], playoffTeams[6]) == playoffTeams[5].id)
+					if (SharedTournamentLogic.PlayAndRecord(playoffTeams[5], playoffTeams[6]) == playoffTeams[5])
 					{
 						playoffTeams[7] = playoffTeams[5];
 					}
@@ -818,7 +816,7 @@ public class PlayoffManager : MonoBehaviour
 					game1X = playoffTeams[0];
 					game1Y = playoffTeams[1];
 
-					if (Random.Range(0, game1X.strength) > Random.Range(0, game1Y.strength))
+					if (SharedTournamentLogic.PlayAndRecord(game1X, game1Y) == game1X)
 					{
 						playoffTeams[4] = game1X;
 						playoffTeams[5] = game1Y;
@@ -835,7 +833,7 @@ public class PlayoffManager : MonoBehaviour
 					game2X = playoffTeams[2];
 					game2Y = playoffTeams[3];
 
-					if (Random.Range(0, game2X.strength) > Random.Range(0, game2Y.strength))
+					if (SharedTournamentLogic.PlayAndRecord(game2X, game2Y) == game2X)
 					{
 						playoffTeams[6] = game2X;
 					}
@@ -866,7 +864,7 @@ public class PlayoffManager : MonoBehaviour
 				game1Y = playoffTeams[6];
 
 				// Simulate the 5v6 match - winner goes to position 7
-				if (Random.Range(0, game1X.strength) > Random.Range(0, game1Y.strength))
+				if (SharedTournamentLogic.PlayAndRecord(game1X, game1Y) == game1X)
 				{
 					playoffTeams[7] = game1X;
 				}
@@ -894,7 +892,7 @@ public class PlayoffManager : MonoBehaviour
 				game1X = playoffTeams[4];
 				game1Y = playoffTeams[7];
 
-				if (Random.Range(0, game1X.strength) > Random.Range(0, game1Y.strength))
+				if (SharedTournamentLogic.PlayAndRecord(game1X, game1Y) == game1X)
 				{
 					playoffTeams[8] = game1X;
 				}
