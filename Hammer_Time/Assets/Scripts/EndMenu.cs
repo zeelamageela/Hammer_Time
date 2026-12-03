@@ -228,45 +228,8 @@ public class EndMenu : MonoBehaviour
                 }
             }
 
-            if (gsp.playoffRound > 0)
-            {
-                if (gsp.KO3)
-                    draw.text = "Round " + gsp.playoffRound.ToString();
-                else if (gsp.KO1)
-                {
-                        if (gsp.playoffRound == 1)
-                        {
-                            draw.text = "Round of 16";
-                        }
-                        if (gsp.playoffRound == 2)
-                        {
-                            draw.text = "Quarterfinals";
-                        }
-                        if (gsp.playoffRound == 3)
-                        {
-                            draw.text = "Semifinals";
-                        }
-                        if (gsp.playoffRound == 4)
-                        {
-                            draw.text = "Finals";
-                        }
-                }
-                else
-                {
-                    draw.text = "Playoff Round " + gsp.playoffRound.ToString(); 
-                    if (gsp.playoffRound == 1)
-                    {
-                        if (gsp.redTeam.rank > 2 || gsp.yellowTeam.rank > 2)
-                            draw.text = "Page Playoff 3 vs 4";
-                        else
-                            draw.text = "Page Playoff 1 vs 2";
-                    }
-                    if (gsp.playoffRound == 2)
-                        draw.text = "Semifinal";
-                    if (gsp.playoffRound == 3)
-                        draw.text = "Final";
-                }
-            }
+            string playoffName = PlayoffName();
+            if (playoffName != null) draw.text = playoffName;
             //else
             //{
             //    weight.text = "Draw " + (gsp.weight + 1).ToString();
@@ -394,6 +357,24 @@ public class EndMenu : MonoBehaviour
         GameLog.Info("[EndMenu] Continue - set gameInProgress=true, loadGame=true, cleared inEndMenu, loading TournyGame");
 
         SceneManager.LoadScene("TournyGame");
+    }
+
+    /// <summary>What the playoff game is called on the scoreboard (null in a round robin or a cash game, which show the draw).</summary>
+    string PlayoffName()
+    {
+        int round = gsp.playoffRound;
+        if (round <= 0 || gsp.cashGame) return null;
+        if (gsp.KO3) return "Round " + round;
+        if (gsp.KO1)
+        {
+            string[] names = { "", "Round of 16", "Quarterfinals", "Semifinals", "Finals" };
+            return round < names.Length ? names[round] : null;
+        }
+        if (round == 1)
+            return gsp.redTeam.rank > 2 || gsp.yellowTeam.rank > 2 ? "Page Playoff 3 vs 4" : "Page Playoff 1 vs 2";
+        if (round == 2) return "Semifinals";
+        if (round == 3) return "Finals";
+        return "Playoff Round " + round;
     }
 
 	public void SimEnd()
@@ -643,7 +624,7 @@ public class EndMenu : MonoBehaviour
                 simButton.gameObject.SetActive(false);
                 contButton.transform.GetComponentInChildren<Text>().text = "Tourny Home>";
 
-                draw.text = "Draw " + (gsp.draw + 1).ToString();
+                draw.text = PlayoffName() ?? "Draw " + (gsp.draw + 1).ToString();
                 end.text = " ";
 
                 if (gsp.cashGame)
@@ -687,7 +668,7 @@ public class EndMenu : MonoBehaviour
                 endButton.gameObject.SetActive(false);
                 simButton.gameObject.SetActive(true);
 
-                draw.text = "Draw " + (gsp.draw + 1).ToString();
+                draw.text = PlayoffName() ?? "Draw " + (gsp.draw + 1).ToString();
 
                 if (gsp.cashGame)
                 {
