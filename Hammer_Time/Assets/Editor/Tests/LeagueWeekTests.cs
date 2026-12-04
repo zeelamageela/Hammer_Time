@@ -54,6 +54,7 @@ public class LeagueWeekTests
             var s = NewSeason(seed);
             var week = Week();
             week.left = Make(50, 8, qualifier: true);
+            var tourBefore = new HashSet<int>(s.league.Where(t => t.onTour).Select(t => t.id));   // the qualifier's winner joins the tour as it ends
             LeagueWeek.Run(s, 4, week, Night(), Random(seed));
             var entered = s.book.results.SelectMany(r => r.teams).ToList();
             CollectionAssert.AllItemsAreUnique(entered);
@@ -61,8 +62,8 @@ public class LeagueWeekTests
             foreach (var r in s.book.results)
             {
                 if (r.clubNight) Assert.IsTrue(r.teams.All(id => s.Find(id).club == "Gimli"));
-                else if (r.eventId == 20) Assert.IsTrue(r.teams.All(id => s.Find(id).onTour));
-                else if (r.eventId == 50) Assert.IsTrue(r.teams.All(id => !s.Find(id).onTour));
+                else if (r.eventId == 20) Assert.IsTrue(r.teams.All(id => tourBefore.Contains(id)));
+                else if (r.eventId == 50) Assert.IsTrue(r.teams.All(id => !tourBefore.Contains(id)));
                 if (r.eventId == 1) Assert.LessOrEqual(r.teams.Count, 12);
             }
         }

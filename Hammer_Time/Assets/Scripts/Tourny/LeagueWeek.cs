@@ -105,6 +105,7 @@ public static class LeagueWeek
             if (field.Count < 2) continue;
             var order = Play(s, field, t.ko1, random);
             Pay(order, t.prizeMoney, Shares(t));
+            if (t.qualifier) TourCards.Award(s.league, order[0].id, s.playerId, s.rating);   // the winner earns a tour card
             if (t.tour)
                 for (int i = 0; i < order.Count; i++)
                     order[i].tourPoints += TourPoints(i + 1);

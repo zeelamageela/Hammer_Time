@@ -1316,31 +1316,9 @@ public class CareerManager : MonoBehaviour
             gsp.KO3 = false;  // ? Tour events are NOT Triple Knockout anymore!
             gsp.KO1 = false;
             
-            for (int i = 0; i < currentTourny.teams; i++)
-            {
-                currentTournyTeams[i] = tourTeams[i];
-
-                if (tourTeams[i].id == playerTeamIndex)
-                {
-                    GameLog.Info("PlayerTeam in Tour list");
-                    inList = true;
-                }
-            }
-
-            if (!inList)
-            {
-                GameLog.Info("PlayerTeam not in Tour list");
-                for (int i = 0; i < tourTeams.Length; i++)
-                {
-                    if (tourTeams[i].id == playerTeamIndex)
-                    {
-                        currentTournyTeams[0] = tourTeams[i];
-                        currentTournyTeams[0].name = teamName;
-                        currentTournyTeams[0].id = playerTeamIndex;
-                        GameLog.Info("Added to List - Player Team is " + playerTeamIndex);
-                    }
-                }
-            }
+            // the tour teams who turn up, and the best of the rest invited to fill the places (see TourCards)
+            currentTournyTeams = TourCards.Stop(tourTeams, teams, playerTeamIndex, currentTourny.teams,
+                t => t.strength, () => UnityEngine.Random.value);
         }
         else
         {
@@ -1596,6 +1574,12 @@ public class CareerManager : MonoBehaviour
                     }
                 }
             }
+
+            // the best AI team at the qualifier earns a tour card too
+            var cardWinner = TourCards.BestAi(currentTournyTeams.Where(t => t != null).OrderBy(t => t.rank <= 0 ? int.MaxValue : t.rank),
+                playerTeamIndex);
+            if (cardWinner != null && TourCards.Award(teams, cardWinner.id, playerTeamIndex, t => t.strength) != null)
+                RefreshTour();
         }
 
         if (currentTourny.tour)
@@ -1818,6 +1802,16 @@ public class CareerManager : MonoBehaviour
         playerTeamIndex = teams[0].id;
         gsp.playerTeamIndex = playerTeamIndex;
         week++;
+    }
+
+    /// <summary>The tour list after cards change hands: the player first, then the tour teams.</summary>
+    public void RefreshTour()
+    {
+        if (teams == null) return;
+        tourTeams = teams.Where(t => t != null && t.onTour).OrderByDescending(t => t.id == playerTeamIndex)
+                         .Take(League.TourTeams).ToArray();
+        Standings.MarkPlayer(playerTeamIndex, teams, tourTeams);
+        RebuildRankLists();
     }
 
     public void NewSeason()

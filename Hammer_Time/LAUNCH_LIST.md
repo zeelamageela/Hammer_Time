@@ -30,7 +30,7 @@ Last updated Nov 30 2026. Tick things off here; detail lives in `SESSION_HANDOFF
 - [ ] Rename `provQual` to match.
 - [ ] **Entry requirements** (under discussion): some events open only to teams above an earnings or rank mark; the same rule picks the opponents.
 - [ ] Team strength grows sensibly across a season and matches event level.
-- [ ] **ACCURATE STANDINGS (user priority).** Built Nov 29 (`LeagueWeek.cs`), play test: after each week every other team enters at most one event, results and money are saved, no fees. Still to do: how AI teams earn tour places; how teams improve over the season.
+- [ ] **ACCURATE STANDINGS (user priority).** Built Nov 29 (`LeagueWeek.cs`), play test: after each week every other team enters at most one event, results and money are saved, no fees. Tour cards built Dec 3 (`TourCards.cs`): 16 cards, the player's reserved; the best AI team at each qualifier takes the card of the AI tour team lowest on tour points (weakest rating on ties), starting from 0 points; tour stops you play have each tour team away 15% of the time, with the best off-tour teams invited to fill the places. Still to do: how teams improve over the season; cards changing hands between seasons (waits on Another season).
 - [ ] **Weekly roundup** (built Nov 29, check it; restyle the `RoundupCard` object in Arena_Selector): shown on the first visit to the hub each week; one headline (title case, the player's name coloured) and the tournament winners (Nov 30; the user resized and renamed it Ring Round-Up), from `Assets/Resources/Headlines.csv`; a Roundup button on the standings screen reopens past weeks. The final week's results have no card before the season ends.
 
 ## 2. Features to build
@@ -75,6 +75,7 @@ Last updated Nov 30 2026. Tick things off here; detail lives in `SESSION_HANDOFF
 - [ ] **Career intro:** alternate takes the injured skip's two rocks in last year's final; a miss still moves on; skippable. Remove the old tutorial. Teach guards and sweeping with tips in the first event.
 - [ ] **Story mode, expanded** (user, Nov 30): beyond the intro, story beats through the career (suggested: first week, first club night, qualifying for each championship, season end), tied into the coach pop-up. Outline to agree first; the user approves names and lines.
 - [ ] **Main menu:** Career, Daily Puzzle, Options.
+- [x] **Season schedule as event assets** (Dec 3): `TournyAsset` events in `Assets/Events`, `TournySelector.schedule` holds the weeks as drag-and-drop slots, the game plays copies. After pulling: open Arena_Selector and run **Hammer Time > Move Events To Assets** once, then save the scene.
 - [ ] **Another season** (user, Dec 1; after the full game is in): keep playing after a season, keeping skills, training and equipment, with a new schedule and competition scaled up. High scores stay one season's.
 - [ ] **Rival** (user, Dec 1): Jarq Barkley, a clubmate and competitor; skip of the World Championship intro, hurt ankle.
 - [ ] **Skill points for the skip only** (user, Dec 1; balance pass): only the skip's stats can be raised with skill points (teammates come from the free-agent market), on a 1-10 scale of steps, each adding 10 to a stat that still balances out of 100. The screen could show ten pips like Training.

@@ -565,7 +565,8 @@ public class TournySelector : MonoBehaviour
             if (season.book.Played(w)) continue;
             Tourny night = locals != null && locals.Length > 0 ? locals[ClubNight.Pick(w, locals.Length)] : null;
             LeagueWeek.Run(season, w, calendar[w - 1], night, random);
-            cm.RebuildRankLists();
+            cm.RefreshTour();             // a qualifier may have changed who is on tour
+            season.tourTeams = cm.tourTeams;
         }
 
         // championships due this week: draw the fields (National before Late Season, which leaves its teams out) and
