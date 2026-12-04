@@ -40,4 +40,7 @@ public class Tourny
     public DialogueData thirdDialogue;
     public DialogueData notInPlayoffsDialogue;
     public DialogueData loseDialogue;
+
+    /// <summary>A copy to play with: the game changes complete and trophyWon, which must not reach the event's asset.</summary>
+    public Tourny Copy() => (Tourny)MemberwiseClone();
 }

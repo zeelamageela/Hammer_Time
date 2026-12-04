@@ -47,8 +47,10 @@ public class TournySelector : MonoBehaviour
 
     public GameObject playButton;
     [Header("Events")]
-    [Tooltip("The season week by week. Build it once with Hammer Time > Build Week Calendar.")]
-    public SeasonWeek[] calendar;
+    [Tooltip("The season week by week: drag events (Create > Hammer Time > Event) into the slots.")]
+    public WeekPlan[] schedule;
+    // what the game plays: copies of the scheduled events (or, in scenes not yet moved to events, the old inline calendar)
+    [HideInInspector] public SeasonWeek[] calendar;
     [Tooltip("Club night looks and fees, taking turns.")]
     public Tourny[] locals;
 
@@ -68,6 +70,12 @@ public class TournySelector : MonoBehaviour
     [HideInInspector] public Tourny nationalChampionship = new Tourny { name = "The National Championship", id = 104, teams = 12, championship = true };
     [HideInInspector] public Tourny worldChampionship = new Tourny { name = "The World Championship", id = 105, teams = 14, championship = true };
 
+    void OnValidate()
+    {
+        if (schedule != null)
+            for (int i = 0; i < schedule.Length; i++) schedule[i]?.Retitle(i + 1);
+    }
+
     void Awake()
     {
         ReadCalendar();
@@ -77,6 +85,7 @@ public class TournySelector : MonoBehaviour
     /// <summary>Fills the event lists from the calendar. Without a calendar the lists saved in the scene are used.</summary>
     void ReadCalendar()
     {
+        if (schedule != null && schedule.Length > 0) calendar = SeasonCalendar.FromPlans(schedule);
         if (calendar == null || calendar.Length == 0) return;
         tournies = SeasonCalendar.Regular(calendar);
         tour = SeasonCalendar.Tour(calendar);

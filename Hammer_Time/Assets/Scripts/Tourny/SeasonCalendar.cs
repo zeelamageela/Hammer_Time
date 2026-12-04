@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
 
 /// <summary>One week of the season: the three events on the selector, left to right. A blank name means nothing there.</summary>
 [Serializable]
@@ -12,6 +14,26 @@ public class SeasonWeek
     public Tourny right;
 
     public Tourny[] Slots => new[] { left, middle, right };
+}
+
+/// <summary>One week as set up in the inspector: events dragged into the three slots.</summary>
+[Serializable]
+public class WeekPlan
+{
+    [Tooltip("Filled in from the events")]
+    public string title;
+    [Tooltip("The home club's night goes in the left slot")]
+    public bool clubNight;
+    public TournyAsset left;
+    public TournyAsset middle;
+    public TournyAsset right;
+
+    public void Retitle(int number) =>
+        title = "Week " + number + (middle != null && middle.tourny != null && Scheduled(middle.tourny)
+            ? " - " + middle.tourny.name : " - Club night only")
+              + (right != null && right.tourny != null && Scheduled(right.tourny) ? " + " + right.tourny.name : "");
+
+    static bool Scheduled(Tourny t) => SeasonCalendar.Scheduled(t);
 }
 
 /// <summary>
@@ -27,6 +49,18 @@ public static class SeasonCalendar
 
     public const int TourChampionshipPlaces = 6;
     public const int PlayersChampionshipPlaces = 8;
+
+    /// <summary>The playing calendar from the inspector's plans. Each event is a copy, so playing never changes the assets.</summary>
+    public static SeasonWeek[] FromPlans(IEnumerable<WeekPlan> plans) => plans.Select(p => new SeasonWeek
+    {
+        title = p.title,
+        clubNight = p.clubNight,
+        left = Copy(p.left),
+        middle = Copy(p.middle),
+        right = Copy(p.right),
+    }).ToArray();
+
+    static Tourny Copy(TournyAsset a) => a != null && a.tourny != null ? a.tourny.Copy() : new Tourny();
 
     public static bool Scheduled(Tourny t) => t != null && !string.IsNullOrWhiteSpace(t.name);
 
