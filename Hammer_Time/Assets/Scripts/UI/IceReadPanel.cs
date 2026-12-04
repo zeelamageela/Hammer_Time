@@ -11,7 +11,7 @@ public class IceReadPanel : MonoBehaviour
 {
     static IceReadPanel instance;
 
-    static readonly Color Back = new Color(0.07f, 0.1f, 0.17f, 0.95f);
+    static readonly Color Back = new Color(0.07f, 0.1f, 0.17f, 1f);   // the practice offer's card
     static readonly Color ButtonColour = new Color(0.16f, 0.28f, 0.44f, 1f);
     static readonly Color Ink = new Color(0.95f, 0.91f, 0.87f, 1f);
 
@@ -195,11 +195,17 @@ public class IceReadPanel : MonoBehaviour
         rect.sizeDelta = size;
     }
 
+    /// <summary>The rounded panel the practice offer is drawn with, so the ice board and its buttons look the same.</summary>
+    static Sprite panelSprite;
+
     internal static RectTransform Box(Transform parent, string name, Vector2 anchor, Vector2 at, Vector2 size)
     {
         var go = new GameObject(name, typeof(RectTransform), typeof(Image));
         Place((RectTransform)go.transform, parent, anchor, at, size);
-        go.GetComponent<Image>().color = Back;
+        var image = go.GetComponent<Image>();
+        if (panelSprite == null) panelSprite = Resources.Load<Sprite>("UI/Panel_solid");
+        if (panelSprite != null) { image.sprite = panelSprite; image.type = Image.Type.Sliced; }
+        image.color = Back;
         return (RectTransform)go.transform;
     }
 
