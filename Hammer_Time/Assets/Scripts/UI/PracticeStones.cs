@@ -222,6 +222,7 @@ public class PracticeStones : MonoBehaviour
     RectTransform board, adjustButton, nextButton, doneButton;
     TMP_Text boardText, boardRead, banner;
     IceReadout readout;
+    float doneSide = 310f;   // where Done sits beside Next stone
 
     static PracticeStones Instance()
     {
@@ -258,7 +259,7 @@ public class PracticeStones : MonoBehaviour
 
         adjustButton.gameObject.SetActive(PlayerRead.Active);
         nextButton.gameObject.SetActive(!last);
-        doneButton.anchoredPosition = new Vector2(last ? 0f : 310f, doneButton.anchoredPosition.y);
+        doneButton.anchoredPosition = new Vector2(last ? 0f : doneSide, doneButton.anchoredPosition.y);
         board.gameObject.SetActive(true);
     }
 
@@ -278,6 +279,27 @@ public class PracticeStones : MonoBehaviour
         Vector2 middle = new Vector2(0.5f, 0.5f);
 
         banner = IceReadPanel.Words(transform, "", new Vector2(0f, 760f), new Vector2(900f, 80f), 56f);
+
+        var made = Resources.Load<IceBoardView>(IceBoardView.ResourceName);
+        if (made != null)
+        {
+            // the Ice Board prefab: restyle it there
+            var view = Instantiate(made, transform, false);
+            board = view.card;
+            boardText = view.results;
+            boardRead = view.read;
+            readout = view.readout;
+            adjustButton = (RectTransform)view.adjustButton.transform;
+            nextButton = (RectTransform)view.nextButton.transform;
+            doneButton = (RectTransform)view.doneButton.transform;
+            view.adjustButton.onClick.AddListener(() => choice = Choice.Adjust);
+            view.nextButton.onClick.AddListener(() => choice = Choice.Next);
+            view.doneButton.onClick.AddListener(() => choice = Choice.Done);
+            doneSide = doneButton.anchoredPosition.x;
+            banner.gameObject.SetActive(false);
+            board.gameObject.SetActive(false);
+            return;
+        }
 
         // high on the screen, so the house and the rock stay in view below it
         board = IceReadPanel.Box(transform, "Board", middle, new Vector2(0f, 430f), new Vector2(1000f, 1020f));
