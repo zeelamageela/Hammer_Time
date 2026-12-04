@@ -182,6 +182,7 @@ public class CareerSaveData
         
         // TOUR CUMULATIVE
         public float tourPoints;
+        public float growth;
         
         // LEGACY COMPATIBILITY (kept for backwards compatibility)
         public int wins

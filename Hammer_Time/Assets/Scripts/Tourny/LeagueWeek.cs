@@ -114,6 +114,9 @@ public static class LeagueWeek
 
         ClubNights(s, week, clubNight, atClub, random);
         s.book.Close(week, Standings.Money(s.league).Select(t => t.id));
+
+        // the week's experience: every AI team gets a little better, the winners more (see TeamGrowth)
+        TeamGrowth.Week(s.league, s.playerId, s.book.results.Where(r => r.week == week).Select(r => (IList<int>)r.teams));
     }
 
     static Kind KindOf(Tourny t) => t.tour ? Kind.Tour : t.qualifier ? Kind.Qualifier : Kind.Open;

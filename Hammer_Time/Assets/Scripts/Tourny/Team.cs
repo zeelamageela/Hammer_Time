@@ -31,6 +31,9 @@ public class Team
     
     // TOUR CUMULATIVE (across entire season)
     public float tourPoints;
+
+    // Experience gained through the season (see TeamGrowth): points added to each player's skill total when the league is rebalanced
+    public float growth;
     
     // LEGACY COMPATIBILITY (kept for backwards compatibility during transition)
     // These now map to seasonWins/seasonLosses for existing code

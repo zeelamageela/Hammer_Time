@@ -2103,8 +2103,8 @@ public class CareerManager : MonoBehaviour
         GameLog.Info($"[CareerManager] Week {week} opponent stats: {baseStatTotal}-{maxStatTotal} (Championship: {isChampionshipWeek})");
 
         // Find min and max strength in the league for scaling
-        int minStrength = teams.Min(t => t.strength);
-        int maxStrength = teams.Max(t => t.strength);
+        float minStrength = teams.Min(t => TeamGrowth.Base(t));
+        float maxStrength = teams.Max(t => TeamGrowth.Base(t));
 
         // Define weights for each role: [weight, aim, finesse, sweepStrength, sweepEnduro, sweepCohesion]
         float[][] roleWeights = new float[][]
@@ -2121,13 +2121,14 @@ public class CareerManager : MonoBehaviour
                 continue;
 
             float normalized = (maxStrength > minStrength)
-                ? (float)(teams[i].strength - minStrength) / (maxStrength - minStrength)
+                ? (TeamGrowth.Base(teams[i]) - minStrength) / (maxStrength - minStrength)
                 : 0.5f;
 
             // Calculate stat total based on normalized strength
             int statTotal = Mathf.RoundToInt(baseStatTotal + normalized * (maxStatTotal - baseStatTotal));
             statTotal += rand.Next(-5, 6);
             statTotal = Mathf.Clamp(statTotal, baseStatTotal, maxStatTotal);
+            statTotal += Mathf.RoundToInt(teams[i].growth);   // what the team has learned this season (see TeamGrowth)
 
             // Redistribute statTotal among all players using the same logic as NewSeason
             int[] allStats = new int[4 * 6];
@@ -3010,6 +3011,7 @@ public class CareerManager : MonoBehaviour
             
             // Tour
             tourPoints = team.tourPoints,
+            growth = team.growth,
             
             // Skills
             strength = team.strength,
@@ -3064,6 +3066,7 @@ public class CareerManager : MonoBehaviour
             seasonWins = data.seasonWins,
             seasonLosses = data.seasonLosses,
             seasonEarnings = data.seasonEarnings,
+            growth = data.growth,
             
             // Tour
             tourPoints = data.tourPoints,
